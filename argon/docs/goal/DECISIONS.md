@@ -186,3 +186,10 @@ Decisao do proprietario entra com `status: pendente` ate resposta.
   inventario com hashes, argon-recon/.
 - branch: `argon/dev` (integracao e padrao do repositorio); fases em `argon/f0-<item>`.
 - reversivel: parcialmente (historico publico nao se apaga com garantia).
+
+## D-25 — `argon/dev` publicada e definida como branch padrao do repositorio
+- data: 2026-12-10
+- feito: commit 83589c4 (README, AGENTS.md, argon/) enviado; `gh repo edit --default-branch argon/dev`.
+- motivo: o README da pagina inicial e o clone padrao precisam mostrar o ARGON; a `main` fica intocada
+  (os PRs #1..#14 do proprietario tem a `main` como base da pilha).
+- reverter: `gh repo edit LMPrado-DZ23/argon --default-branch main`.
