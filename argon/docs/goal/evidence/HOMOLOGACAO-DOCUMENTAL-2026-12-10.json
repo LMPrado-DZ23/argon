@@ -1,0 +1,91 @@
+{
+ "item": "HOMOLOGACAO-DOCUMENTAL-2026-12-10",
+ "titulo": "Congelamento V3.1: documentacao, estado, painel e pacote de retomada",
+ "status": "PASS",
+ "data": "2026-12-10T00:58:02-03:00",
+ "autor": "self-verified",
+ "comando": "python -I argon/painel/{inicializar-estado,gerar-painel,validar-painel,empacotar-retomada,gerar-manifesto}.py",
+ "exit_code": 0,
+ "saida": "painel gerado e validado: 13 secoes, 0 erro de JS, 6 capturas OK; estado com gate PENDING e autorizacao nao concedida; pacote de retomada completo",
+ "contagens": {
+  "documentos_auditoria": 38,
+  "arquivos_de_estado": 8,
+  "tarefas": 86,
+  "requisitos": 96,
+  "paridade": 64,
+  "superioridade": 32,
+  "provedores": 30,
+  "verificacoes_provedor": 360,
+  "frameworks": 20,
+  "supabase_capacidades": 26,
+  "supabase_auxiliares": 3,
+  "gates": 6
+ },
+ "progresso": {
+  "planejamento_pct": 100,
+  "implementacao_pct": 0,
+  "paridade": "0/64",
+  "superioridade": "0/32",
+  "gates": "0/6",
+  "provedores": "0/30",
+  "frameworks": "0/20"
+ },
+ "hashes": {
+  "painel-argon.html": "194b0389107050e97aa4c189b29be04be633f0ea904b4a86a98c2fd812ff037b",
+  "GOAL_STATE.json": "e20dd6d766c75a27052a7e8ab746260cf054275b875f20c9066f4d9769dcf35b",
+  "REQUIREMENTS_STATUS.json": "9869955cd313a624b4a225af7f6fd8eab2ffec00bd105d78e813221d9c015dec"
+ },
+ "pacote_retomada": [
+  {
+   "arquivo": "ARGON-retomada-2026-12-10.zip",
+   "sha256": "69ee2b9665a3b40017658ee92cbf6e5fc3ba16f2d6a89ac685209e6caa5404f5",
+   "bytes": 1683597
+  }
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "name": "PLAN_READY",
+   "state": "PENDING"
+  },
+  {
+   "id": "G2",
+   "name": "IMPLEMENTATION_READY",
+   "state": "PENDING"
+  },
+  {
+   "id": "G3",
+   "name": "STAGING_READY",
+   "state": "PENDING"
+  },
+  {
+   "id": "G4",
+   "name": "RELEASE_READY",
+   "state": "PENDING"
+  },
+  {
+   "id": "G5",
+   "name": "ABSOLUTE_TARGETS_VERIFIED",
+   "state": "PENDING"
+  },
+  {
+   "id": "G6",
+   "name": "COMPETITIVE_SUPERIORITY_VERIFIED",
+   "state": "PENDING",
+   "optional_for_technical_completion": true
+  }
+ ],
+ "autorizacao": {
+  "granted": false,
+  "required": "explicit, future, from the owner",
+  "note": "Nao iniciar sem autorizacao. F0 tambem e desenvolvimento."
+ },
+ "nao_provado": [
+  "auditoria dinamica do Nexus (B-01 sem VM isolada)",
+  "licenca do Nexus (B-02)",
+  "assinatura de codigo (B-03)",
+  "homologacao real de qualquer alvo de inferencia (0/360)",
+  "benchmark comparativo (G6 NOT_VERIFIED)"
+ ],
+ "nota": "O ZIP e um retrato do estado no momento do empacotamento; o manifesto fora do ZIP e o indice autoritativo do estado final."
+}

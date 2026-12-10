@@ -1,0 +1,32 @@
+ARGON — ÁRVORE ESPECIFICADA (V3.2.1)
+Repositório de planejamento: argon/ · repositório de código: ARGON/ (futuro).
+Especificação, não scaffold: nada foi criado em disco.
+
+ARGON/
+├─ package.json                 scripts, engines, packageManager
+├─ pnpm-workspace.yaml          workspaces: apps/*, packages/*, tools/*
+├─ pnpm-lock.yaml               lockfile versionado (integridade de build)
+├─ tsconfig.base.json           strict, paths por pacote
+├─ tsconfig.json                referências de projeto
+├─ eslint.config.js             lint (flat config)
+├─ .prettierrc.json             formatação
+├─ vitest.config.ts             testes unitários
+├─ playwright.config.ts         E2E
+├─ electron-builder.yml         empacotamento NSIS/DMG
+├─ .gitignore                   artefatos, dist, .env
+├─ .env.example                 chaves vazias, sem credencial
+├─ SECURITY.md                  política de segurança e reporte
+├─ LICENSE                      licença do produto
+├─ NOTICE                       atribuições de terceiros (gerado)
+├─ README.md                    visão geral e como rodar
+├─ AGENTS.md                    instruções agnósticas de harness
+├─ CHANGELOG.md                 histórico de versões
+├─ .github/workflows/ci.yml     lint, typecheck, test, build, size gate, SBOM, NOTICE
+├─ .github/workflows/release.yml assinatura, updater, publicação
+├─ apps/  packages/  tools/  test/  docs/  assets/  build/   (ver módulos)
+└─ infra/
+   ├─ docker/                   compose de dev (db, cache), perfis PARANOID
+   ├─ migrations/               SQL versionado (por backend)
+   └─ scripts/                  bootstrap, seed, reset
+
+Cada diretório de apps/packages/tools/test corresponde a um módulo M## da matriz.

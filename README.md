@@ -1,129 +1,109 @@
-# Open Lovable
+# ARGON — Universal AI App Builder by DZ23
 
-Chat with AI to build React apps instantly. An example app made by the [Firecrawl](https://firecrawl.dev/?ref=open-lovable-github) team. For a complete cloud solution, check out [Lovable.dev](https://lovable.dev/) ❤️.
+Aplicativo desktop em que uma pessoa sem conhecimento de programação cria, evolui, testa,
+versiona e publica aplicações reais conversando com uma IA, com o preview real ao lado do chat.
 
-<img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExbmZtaHFleGRsMTNlaWNydGdianI4NGQ4dHhyZjB0d2VkcjRyeXBucCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/ZFVLWMa6dVskQX0qu1/giphy.gif" alt="Open Lovable Demo" width="100%"/>
+> **Estado em 2026-12-10: em construção, Fase 0 (decisões e provas de risco).**
+> Nenhuma capacidade do ARGON está implementada ainda (0 de 64 requisitos de paridade, 0 de 32 de
+> superioridade, 0 de 6 gates). O que existe neste repositório é (1) o código herdado do Open
+> Lovable, que é a base, e (2) o planejamento completo do ARGON na pasta [`argon/`](argon/README.md).
+> Este README descreve o **destino** e como chegar lá — não um produto pronto.
 
-## Projetos salvos e conexões de IA
+Se você é uma IA ou um agente de código: leia [`AGENTS.md`](AGENTS.md) antes de qualquer coisa.
 
-A área `/projects` acrescenta projetos persistentes em SQLite, importação ZIP, edição de código, propostas de IA revisáveis, prévia React e restauração de versões. `/settings/ai` permite cadastrar e editar conexões com chaves cifradas no servidor. O construtor cloud anterior continua disponível separadamente.
+---
 
-Para experimentar as alterações deste PR, use a branch `fix/security-foundation-20260922`; a `main` não recebe mudanças automaticamente. Leia [o guia de projetos persistentes](docs/durable-projects.md), incluindo os limites de preview, exportação e backup. Esta é uma instalação de operador único, não uma plataforma multiusuário homologada.
+## O que o ARGON vai ser
 
-A área persistente não exige Firecrawl/E2B/Vercel para importar, editar, compilar e exportar arquivos. Para gerar com IA, configure um provedor real. As instruções cloud abaixo continuam aplicáveis ao fluxo anterior por URL.
+- **Desktop (Electron), Windows primeiro.** Chat à esquerda (~30%), preview real à direita (~70%),
+  divisor redimensionável, projetos em abas, tema escuro e claro.
+- **Um orquestrador único.** O usuário conversa com um agente; por trás, especialistas e provedores
+  diferentes. Modos: Conversar, Planejar, Construir, Auditar, Executar Goal.
+- **Projetos reais, full-stack.** Arquivos no disco do usuário, dev server local supervisionado,
+  preview real, edição visual e por código, Git, bancos (Supabase e outros), testes e deploy.
+- **Broker de ferramentas.** O modelo nunca recebe acesso direto a disco ou shell. Toda leitura,
+  escrita e execução passa por ferramentas com autorização por modo, aprovação, checkpoint e
+  auditoria. Desfazer uma tarefa inteira volta os arquivos byte a byte.
+- **Isolamento fail-closed.** Sem o isolamento exigido pelo perfil do projeto, a operação é
+  bloqueada — nunca degradada em silêncio.
+- **IA universal.** 30 alvos de inferência em quatro famílias: CLI oficial delegado, SDK, API HTTP
+  e modelo local. O login é sempre o do próprio provedor; o ARGON nunca lê credencial de outro app.
 
-## Setup
+Requisitos, arquitetura e ameaças estão em [`argon/`](argon/README.md).
 
-1. **Clone & Install**
-```bash
-git clone https://github.com/LMPrado-DZ23/open-lovable.git
-cd open-lovable
-npm ci --ignore-scripts
-```
+## De onde parte
 
-2. **Add `.env.local`**
+Este repositório é um fork de [firecrawl/open-lovable](https://github.com/firecrawl/open-lovable)
+(MIT), evoluído por uma pilha de PRs até a branch `feat/connectors` (commit `e50c9b3`), que é a
+**base** do ARGON. A base é um app **Next.js com servidor**, não o desktop descrito acima.
 
-```env
-# =================================================================
-# REQUIRED
-# =================================================================
-FIRECRAWL_API_KEY=your_firecrawl_api_key    # https://firecrawl.dev
+| A base já tem | Onde |
+|---|---|
+| Projetos persistentes em SQLite, com revisões e restauração | `lib/projects`, `lib/persistence` |
+| Worker durável com fila, lease e journal | `lib/runs`, `workers/` |
+| Aprovação de execução por digest | `lib/approvals` |
+| Credenciais cifradas (AES-GCM) | `lib/settings`, `lib/security` |
+| Catálogo de provedores, com IA local (Ollama, LM Studio) | `lib/ai` |
+| Preview virtual em origem isolada | `lib/projects/preview.ts` |
+| Templates que compilam | `templates/react-vite`, `templates/react-supabase` |
+| Testes: ~414 de unidade/contrato e 35 E2E com provedor determinístico | `tests/` |
 
-# =================================================================
-# AI PROVIDER - Choose your LLM
-# =================================================================
-GEMINI_API_KEY=your_gemini_api_key        # https://aistudio.google.com/app/apikey
-ANTHROPIC_API_KEY=your_anthropic_api_key  # https://console.anthropic.com
-OPENAI_API_KEY=your_openai_api_key        # https://platform.openai.com
-GROQ_API_KEY=your_groq_api_key            # https://console.groq.com
+| A base ainda tem, e o ARGON remove ou refaz | Situação |
+|---|---|
+| Rotas HTTP que executam comando e instalam pacote | saem no primeiro commit de produto |
+| Tag `<command>` da resposta do modelo virando execução | idem |
+| Sandbox só em nuvem (E2B, Vercel); nenhum sandbox local | substituído pelo sandbox local do ADR-002 |
+| SQL do modelo aplicado no Supabase; conectores expostos | em quarentena até passar pelo broker |
+| Servidor Next como transporte | substituído por RPC tipado no processo main |
 
-# =================================================================
-# FAST APPLY (Optional - for faster edits)
-# =================================================================
-MORPH_API_KEY=your_morphllm_api_key    # https://morphllm.com/dashboard
+Detalhe com `arquivo:linha`: [`argon/docs/handoff/05-auditoria-delta-ponta-da-pilha.md`](argon/docs/handoff/05-auditoria-delta-ponta-da-pilha.md).
+O README anterior, do app herdado, está em [`docs/README-open-lovable-legado.md`](docs/README-open-lovable-legado.md).
 
-# =================================================================
-# SANDBOX PROVIDER - Choose ONE: Vercel (default) or E2B
-# =================================================================
-SANDBOX_PROVIDER=vercel  # or 'e2b'
+## Como rodar o que existe hoje (a base herdada)
 
-# Option 1: Vercel Sandbox (default)
-# Choose one authentication method:
-
-# Method A: OIDC Token (recommended for development)
-# Run `vercel link` then `vercel env pull` to get VERCEL_OIDC_TOKEN automatically
-VERCEL_OIDC_TOKEN=auto_generated_by_vercel_env_pull
-
-# Method B: Personal Access Token (for production or when OIDC unavailable)
-# VERCEL_TEAM_ID=team_xxxxxxxxx      # Your Vercel team ID 
-# VERCEL_PROJECT_ID=prj_xxxxxxxxx    # Your Vercel project ID
-# VERCEL_TOKEN=vercel_xxxxxxxxxxxx   # Personal access token from Vercel dashboard
-
-# Option 2: E2B Sandbox
-# E2B_API_KEY=your_e2b_api_key      # https://e2b.dev
-```
-
-3. **Run**
-```bash
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000)
-
-## License
-
-MIT
-
-## Security foundation (single operator)
-
-Use Node.js 22.18+ or 24 and npm. `package-lock.json` is the supported lockfile;
-old Bun/pnpm lockfiles were removed because they selected stale dependencies.
-Read [SECURITY.md](SECURITY.md) before deployment. Development binds to loopback.
-Production is fail-closed until `OPEN_LOVABLE_APP_ORIGIN` and a strong
-`OPEN_LOVABLE_PASSWORD` are configured. The browser shows an HTTP Basic login;
-`OPEN_LOVABLE_USERNAME` defaults to `admin`. Public access requires HTTPS.
+Requer Node ≥ 22.18 e npm ≥ 10.
 
 ```bash
-npm run lint
-npm run typecheck
-npm test
-npm run security:audit
-npm run build
-npx --no-install playwright install chromium
-npm run test:e2e
+git clone https://github.com/LMPrado-DZ23/argon.git
+cd argon
+git switch argon/dev
+npm ci
+npm run check        # admissão + lint + typecheck + testes + build (~5 min)
+npm run dev          # sobe o studio herdado em 127.0.0.1
 ```
 
-The tests do not consume AI/scraping/sandbox credits. Browser smoke uses a separate,
-loopback-only server and test-only credentials. Live integrations must be verified
-separately. This is not a multi-tenant release: the legacy cloud builder still shares runtime state. Durable project APIs keep independent files, conversations, versions and proposals per project.
-The implementation plan is in `docs/security-foundation-plan.md`.
+Baseline medida em `e50c9b3` (Windows 11, Node 26.13): `npm run check` verde, 414 testes;
+E2E 34 passam e **1 falha já existente** (`tests/e2e/visual-workflow.spec.ts:9`, só na suíte
+completa). Evidência: [`argon/docs/goal/evidence/BASELINE-PONTA-e50c9b3.json`](argon/docs/goal/evidence/BASELINE-PONTA-e50c9b3.json).
 
-## Selective Classe A+ integration
+Aviso de segurança: enquanto as rotas de execução existirem, rode só em `127.0.0.1`, com senha de
+operador configurada, e nunca exponha a porta na rede.
 
-The optional model gateway, shared model selectors and `/settings/ai` diagnostics connect this builder to Ollama / Classe A+ without merging the products. Generation, edit planning and completion resolve an explicit model; failed requests never switch to an unrelated provider.
+## Caminho de construção
 
-See [configuration and boundaries](docs/classe-a-plus-integration.md) and [source attribution](THIRD_PARTY_NOTICES.md). API keys remain server-side. Credential-shaped content in ordinary source files is checked before outbound AI and export. A successful model probe does not certify generated-app correctness.
+| Fase | Entrega | Gate |
+|---|---|---|
+| F0 | 5 ADRs e 6 spikes (preview, path jail, checkpoint+journal, isolamento, protocolo de CLI, benchmark) | G1 |
+| F1 | Monorepo `apps/desktop` + `packages/*` dentro deste repositório, RPC tipado, estado, shell do chat | — |
+| F2 | Broker + agente + chat; **MV-1**: criar página, pedir mudança, ver no preview, desfazer | G2 |
+| F3–F9 | Preview multi-serviço, edição visual, histórico, Git, multiprovedor, backends, anexos/voz/skills | G3 |
+| F10–F12 | Testes, acessibilidade, deploy, orquestração, instalador e release | G4, G5 |
 
-Durable project revisions and encrypted connection settings are now implemented in `/projects` and `/settings/ai`. Multi-user tenancy, a full mission runtime, arbitrary backend execution and live-provider qualification remain separate work. No production deployment is implied by a passing build.
+Estimativa do plano: 271–363 dev-dias. Não é compromisso de prazo.
+Onde o trabalho está agora: [`argon/docs/goal/NEXT_ACTION.md`](argon/docs/goal/NEXT_ACTION.md).
 
-## Visual references and Plan mode
+## Contribuir
 
-The durable workspace now accepts PNG/JPEG/WebP references and sends explicitly selected images as actual multimodal input to the chosen provider. Plan mode stores a plan without modifying application files. Both use the existing project isolation, run idempotency and revision approvals.
+- Branch de integração: `argon/dev`. Nunca commitar direto na `main` nem na `argon/dev`.
+- Trabalho em `argon/f<fase>-<item>`, com PR para `argon/dev`.
+- Quem implementa não é o único revisor. Nenhum item é dado como pronto sem teste executado e
+  evidência em `argon/docs/goal/evidence/`.
+- Regras completas, inclusive para agentes de IA: [`AGENTS.md`](AGENTS.md).
 
-Read [visual-reference usage and limits](docs/visual-references.md) and the [independent functional parity map](docs/lovable-functional-parity.md). These changes do not claim full Lovable parity or real-provider visual quality certification.
+## Licença e atribuição
 
-
-### F00 stabilization increment
-
-Connection edits no longer silently retain a saved key when the endpoint changes. Re-enter the key for the new destination or explicitly clear it. Raster uploads and provider image parts are validated separately from textual secret checks.
-
-See `docs/evidence/f00-scope.md` for the exact delivery scope and the still-open recovery work; `docs/admission/README.md` documents optional third-party code admission. These changes do not make the application multi-tenant or production-certified.
-
-
-## Verified individual recovery
-
-The operator-only `npm run recovery -- create|verify|restore ...` workflow is documented in [docs/recovery-guide.md](docs/recovery-guide.md). It uses the original key and a consistent SQLite snapshot, verifies schema/content/connection integrity, and never overwrites an existing restore destination. It does not switch production configuration, schedule off-host backups or cover application backends. See the guide for limits and interrupted-operation handling.
-
-## Contas e equipes (opt-in)
-
-O modo de contas adiciona login, recuperacao, workspaces, membros e convites vinculados a e-mail, sem compartilhar a senha do operador. Consulte [docs/identity-guide.md](docs/identity-guide.md) antes de ativar. O perfil individual permanece o padrao; nao houve mudanca automatica de banco ou publicacao. O registro em [docs/execution-ledger.md](docs/execution-ledger.md) distingue implementacao, testes locais e homologacao externa.
+MIT — ver [`LICENSE`](LICENSE). Derivado de [firecrawl/open-lovable](https://github.com/firecrawl/open-lovable);
+o aviso de copyright original é mantido. Atribuições de código reaproveitado em
+[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). ARGON é desenvolvido em clean room em relação a
+produtos proprietários usados como referência funcional: nenhum código, prompt, marca ou asset deles
+entra neste repositório.

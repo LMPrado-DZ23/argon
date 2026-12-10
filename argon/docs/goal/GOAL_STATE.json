@@ -1,0 +1,155 @@
+{
+ "schema": 1,
+ "goal": "ARGON",
+ "mode": "DEVELOPMENT_GOAL",
+ "project_state": "IN_PROGRESS",
+ "authorization": {
+  "granted": true,
+  "required": "mensagem propria, explicita e posterior do proprietario",
+  "granted_at": "2026-12-10T11:48:16-03:00",
+  "granted_by": "proprietario (Leandro Prado)",
+  "origin": "chat Claude Code, 2026-12-10: resposta 'Sim, autorizo a F0' a pergunta 'Voce autoriza iniciar o desenvolvimento do ARGON a partir da F0, com gasto novo limitado a R$ 0?' — posterior ao Goal Mestre de Transferencia",
+  "scope": "F0 (decisoes e provas de risco). Fases seguintes: conforme D-08/D-18.",
+  "status": "CONCEDIDA"
+ },
+ "spend_limits": {
+  "MAX_NEW_SPEND_BRL": 0,
+  "ALLOW_NEW_SUBSCRIPTIONS": false,
+  "ALLOW_PAID_API_FALLBACK": false,
+  "ALLOW_UNAPPROVED_INFRA_COST": false
+ },
+ "repository": {
+  "url": "https://github.com/LMPrado-DZ23/argon",
+  "upstream": "https://github.com/firecrawl/open-lovable",
+  "base": "e50c9b38ffbb3d6d508f6dbf1e0f209118a9213c (ponta de feat/connectors)",
+  "branch_integracao": "argon/dev",
+  "branches_de_fase": "argon/f0-<item>",
+  "estado_do_goal": "argon/docs/goal/ neste repositorio (fonte de verdade, D-24)"
+ },
+ "phase": "F0",
+ "phase_started": true,
+ "gate": null,
+ "gate_state": "PENDING",
+ "revision": 6,
+ "updated_at": "2026-12-10T11:48:16-03:00",
+ "counters": {
+  "planning_pct": 100,
+  "implementation_pct": 0,
+  "parity_done": 0,
+  "parity_total": 64,
+  "superiority_done": 0,
+  "superiority_total": 32,
+  "gates_closed": 0,
+  "gates_total": 6,
+  "providers_verified": 0,
+  "providers_total": 30,
+  "provider_checks_done": 0,
+  "provider_checks_total": 360,
+  "frameworks_verified": 0,
+  "frameworks_total": 20,
+  "supabase_done": 0,
+  "supabase_total": 29
+ },
+ "effort_estimate_days": {
+  "min": 271,
+  "max": 363,
+  "critical_path_min": 130,
+  "critical_path_max": 174
+ },
+ "critical_path": [
+  "F0",
+  "F1",
+  "F2",
+  "F7",
+  "F8",
+  "F12"
+ ],
+ "gates": [
+  {
+   "id": "G1",
+   "name": "PLAN_READY",
+   "state": "PENDING"
+  },
+  {
+   "id": "G2",
+   "name": "IMPLEMENTATION_READY",
+   "state": "PENDING"
+  },
+  {
+   "id": "G3",
+   "name": "STAGING_READY",
+   "state": "PENDING"
+  },
+  {
+   "id": "G4",
+   "name": "RELEASE_READY",
+   "state": "PENDING"
+  },
+  {
+   "id": "G5",
+   "name": "ABSOLUTE_TARGETS_VERIFIED",
+   "state": "PENDING"
+  },
+  {
+   "id": "G6",
+   "name": "COMPETITIVE_SUPERIORITY_VERIFIED",
+   "state": "PENDING",
+   "optional_for_technical_completion": true
+  }
+ ],
+ "definition_of_done": {
+  "technical_completion": [
+   "G1",
+   "G2",
+   "G3",
+   "G4",
+   "G5"
+  ],
+  "competitive": [
+   "G6"
+  ],
+  "rule": "G6 nao bloqueia conclusao tecnica do produto; exige declaracao NOT_VERIFIED sem linha de base."
+ },
+ "phase_graph": {
+  "F1": [
+   "F0"
+  ],
+  "F2": [
+   "F1"
+  ],
+  "F3": [
+   "F2"
+  ],
+  "F4": [
+   "F3"
+  ],
+  "F5": [
+   "F2"
+  ],
+  "F6": [
+   "F1"
+  ],
+  "F7": [
+   "F2"
+  ],
+  "F8": [
+   "F7"
+  ],
+  "F9": [
+   "F2"
+  ],
+  "F10": [
+   "F3",
+   "F6"
+  ],
+  "F11": [
+   "F5"
+  ],
+  "F12": [
+   "F8",
+   "F9",
+   "F10",
+   "F11"
+  ]
+ }
+}

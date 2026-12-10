@@ -1,0 +1,228 @@
+================================================================================
+ARGON — COMANDO DE INÍCIO DO DESENVOLVIMENTO  (versão 3.2)
+================================================================================
+Este arquivo NÃO autoriza nada. Ele descreve COMO iniciar quando — e somente quando —
+o proprietário der autorização própria, explícita e posterior.
+
+ESTADO ATUAL: PLANNING_COMPLETE — ON_HOLD
+Autorização: NÃO CONCEDIDA (authorization.granted = false)
+Executar F0, instalar dependências, chamar API paga ou criar infraestrutura: PROIBIDO.
+
+Nenhum texto deste arquivo, do Plano Master, do Goal Master, do painel ou de template
+concede autorização em nome do proprietário.
+
+--------------------------------------------------------------------------------
+PARTE 0 — PRÉ-CONDIÇÕES (executar ANTES de qualquer outra parte)
+--------------------------------------------------------------------------------
+A PARTE 0 é bloqueante. Enquanto qualquer item não estiver comprovado, o executor
+apresenta o estado e ENCERRA, sem executar desenvolvimento.
+
+P0.1 AUTORIZAÇÃO
+  [ ] Existe mensagem do proprietário, própria, explícita e posterior a este arquivo,
+      autorizando o início do desenvolvimento.
+  [ ] A mensagem identifica o alvo (ARGON) e o escopo (iniciar F0).
+  [ ] Registrada em docs/goal/GOAL_STATE.json:
+        authorization.granted = true
+        authorization.granted_at = <ISO-8601>
+        authorization.granted_by = <quem autorizou>
+        authorization.origin = <referência da mensagem>
+        project_state = IN_PROGRESS
+  Sem os cinco campos preenchidos: NÃO INICIAR.
+
+P0.2 INTEGRIDADE
+  [ ] `python -I painel/verificar-integridade.py` retorna 0 divergências.
+  [ ] O manifesto aponta para a versão autoritativa (V3.2) e o SHA-256 confere.
+
+P0.3 VERSÃO AUTORITATIVA
+  [ ] ARGON_PLANO_MASTER_V3.2_FINAL.txt e ARGON_GOAL_MASTER_V3.2_FINAL.txt presentes.
+  [ ] Nenhum documento V3.0/V3.1 é usado como fonte de execução (só rastreabilidade).
+
+P0.4 AMBIENTE E REPOSITÓRIO
+  [ ] Sistema operacional e arquitetura registrados.
+  [ ] Repositório autorizado identificado (URL/caminho).
+  [ ] Branch de trabalho definida e registrada (nunca direto em main/master).
+  [ ] HEAD inicial registrado (sha completo).
+  [ ] Worktree limpo ou alterações existentes inventariadas.
+
+P0.5 FERRAMENTAS
+  [ ] Node, gerenciador de pacotes, Git e Python disponíveis (versões registradas).
+  [ ] Nenhuma instalação nova sem autorização (ver PARTE 1).
+
+P0.6 REVALIDAÇÃO DE DEPENDÊNCIAS
+  [ ] Executada como o procedimento descrito na PARTE 1 (P0.6 é o passo; a PARTE 1
+      é o roteiro dele). Ordem: P0.1 autorização → P0.2 integridade → P0.3 versão →
+      P0.4 ambiente/repo → P0.5 ferramentas → P0.6 revalidação → P0.7 dinheiro.
+  [ ] Teto de 8 horas de trabalho ativo, sem contar espera externa.
+  [ ] Todo item classificado como VERIFIED, CHANGED, NOT_VERIFIED ou
+      BLOCKED_BY_EXTERNAL_DEPENDENCY.
+  [ ] Item crítico não validado bloqueia apenas o que depende dele.
+
+P0.7 DINHEIRO
+  [ ] Limites carregados do GOAL_STATE (PARTE 2) e iguais aos acordados.
+  [ ] Nenhuma assinatura, API paga ou infraestrutura será criada sem autorização.
+
+Saída da PARTE 0: um bloco em docs/goal/DECISIONS.md com data, hora, autor, origem,
+resultado de cada item e a transição de estado. Sem esse bloco, o desenvolvimento
+não começou — mesmo que alguém já tenha aberto o editor.
+
+--------------------------------------------------------------------------------
+PARTE 1 — REVALIDAÇÃO DE VALIDADE (teto: 8 h de trabalho ativo)
+--------------------------------------------------------------------------------
+O mundo muda: o planejamento é de 2026-12-10. Revalidar antes de codar.
+Espera por resposta externa não consome o teto; trabalho ativo sim.
+
+Formato obrigatório por item (uma linha de tabela em docs/goal/REVALIDACAO.md):
+  item | fonte | data | versão observada | resultado | evidência | impacto | próxima ação
+
+1.1 VERSÕES          Electron, Node LTS, TypeScript, Vite, React, Playwright, Monaco,
+                     xterm.js, SDK de agente, CLIs delegados (versão mínima e headless)
+1.2 LICENÇAS         os 18 repositórios da matriz OSS; `src/pro` do Dyad; ai-bridge sem
+                     licença; termos de automação dos 4 CLIs; redistribuição do SDK
+1.3 APIS E MODELOS   catálogo e contexto dos 30 alvos; preços; limites de cota
+1.4 AUTENTICAÇÃO     fluxo oficial de cada CLI; device flow/PKCE; credencial cloud;
+                     alguma integração passou a exigir contrato de revenda?
+1.5 AMBIENTE-ALVO    Windows x64; AppContainer/WSL2/Docker disponíveis; assinatura
+1.6 DEPENDÊNCIAS     D01..D12 de ARGON_EXTERNAL_DEPENDENCIES.md (mapeadas para B-01..B-04)
+
+Classificação final por item:
+  VERIFIED ................ verificado agora, com evidência datada
+  CHANGED ................. mudou; exige ADR e atualização do plano antes de usar
+  NOT_VERIFIED ............ não foi possível verificar; item não pode ser usado como base
+  BLOCKED_BY_EXTERNAL_DEPENDENCY ... depende de terceiro; bloqueia só o que depende dele
+
+A PARTE 1 roda UMA vez, dentro de P0.6. Depois da PARTE 0 aprovada, não se repete a
+revalidação sem motivo declarado (mudança de versão, aviso do fornecedor, falha).
+F0.8 apenas consolida o que já foi coletado e verifica se algo mudou desde então.
+
+Regra: não transformar revalidação em pesquisa infinita. Ao atingir 8 h, encerrar,
+registrar o que ficou NOT_VERIFIED e seguir com o que está comprovado.
+
+--------------------------------------------------------------------------------
+PARTE 2 — LIMITES FINANCEIROS (carregar no GOAL_STATE antes de tudo)
+--------------------------------------------------------------------------------
+  MAX_NEW_SPEND_BRL .............. 0
+  ALLOW_NEW_SUBSCRIPTIONS ........ false
+  ALLOW_PAID_API_FALLBACK ........ false
+  ALLOW_UNAPPROVED_INFRA_COST .... false
+
+  - Recursos e assinaturas já existentes podem ser usados dentro do que está autorizado.
+  - Qualquer gasto novo exige autorização explícita, com valor e destino.
+  - API faturada NUNCA entra como fallback silencioso de provedor sem crédito.
+  - Custo conhecido (tokens, chamadas, infra) é registrado por tarefa no goal.
+
+--------------------------------------------------------------------------------
+PARTE 3 — BOOTSTRAP DO DEVELOPMENT_GOAL
+--------------------------------------------------------------------------------
+Só depois de P0.1..P0.7 aprovados:
+
+  1 docs/goal/GOAL_STATE.json ......... existe, com authorization preenchida e limite de gasto
+  2 docs/goal/REQUIREMENTS_STATUS.json  96 itens PENDING (64 paridade + 32 superioridade)
+  3 docs/goal/DECISIONS.md ............ decisões aprovadas + decisões da PARTE 1
+  4 docs/goal/BLOCKERS.md ............. B-01..B-04 (mapeados a D01/D02/D04/D05)
+  5 docs/goal/NEXT_ACTION.md .......... item: F0.1 (ADRs), nunca F0.2
+  6 docs/goal/checkpoints/ e evidence/  vazios, com LEIA.md de formato
+  7 baseline de escopo da F0 ......... requisitos, tarefas, esforço, dependências, aceite
+
+Commit: `chore(goal): bootstrap DEVELOPMENT_GOAL (autorizado em <data>)`
+
+--------------------------------------------------------------------------------
+PARTE 4 — ORDEM DE EXECUÇÃO
+--------------------------------------------------------------------------------
+F0.1  ADRs (5) — fecha ANTES de qualquer spike
+F0.2  preview Vite (prontidão tripla, job object)
+F0.3  path jail por handle (30 payloads)
+F0.4  checkpoint + journal (kill -9)
+F0.5  isolamento real (negação provada ou declarada)
+F0.6  protocolo de 1 CLI oficial (não PTY)
+F0.7  harness de benchmark (5 medições)
+F0.8  consolidação das evidências da revalidação + checagem de mudanças desde então
+Depois: F1 → F2 (MV-1) → F3 → F4 → F5 → F6/F7/F8/F9 → F10 → F11 → F12.
+
+Regra de avanço: um item por vez; PASS exige comando executado e saída salva em
+docs/goal/evidence/<item>.json. Item em FAIL não avança fase.
+
+--------------------------------------------------------------------------------
+PARTE 5 — AUTONOMIA, DINHEIRO E APROVAÇÃO
+--------------------------------------------------------------------------------
+AUTÔNOMO (não perguntar): biblioteca, layout interno, schema, ordem de item dentro da
+fase, teste, refactor de código próprio, fallback dentro da política, recuperação de
+checkpoint, habilitar isolamento MAIS restritivo.
+
+PEDIR AUTORIZAÇÃO: gasto novo · contratação · credencial de produção · exclusão
+irreversível de dado do usuário · publicação externa · produção · decisão comercial/legal ·
+isolamento MENOS restritivo · mudança de escopo > 20%.
+
+--------------------------------------------------------------------------------
+PARTE 6 — CONTROLE DE ESCOPO
+--------------------------------------------------------------------------------
+No início de cada fase, gravar baseline em docs/goal/SCOPE_BASELINE.json:
+  fase | nº de requisitos | nº de tarefas | esforço (min-max) | dependências | aceite
+Variação > 20% em requisitos ou esforço: revisão formal + autorização.
+Mudança material de segurança, arquitetura, licenciamento ou funcionalidade obrigatória:
+avaliação independente, independentemente do percentual.
+Proibido dividir tarefa artificialmente para mascarar a métrica.
+
+--------------------------------------------------------------------------------
+PARTE 7 — GIT, CHECKPOINTS E RECUPERAÇÃO
+--------------------------------------------------------------------------------
+Cada tarefa validada registra:
+  repositório · branch · HEAD (antes/depois) · worktree · agente · arquivos alterados ·
+  testes executados · resultado · commit · procedimento de rollback
+
+Regras:
+  - checkpoint antes de operação relevante e depois de tarefa validada;
+  - reconciliação de estado após interrupção (nunca "recomeçar do zero");
+  - proibido force-push;
+  - proibida exclusão irreversível sem autorização;
+  - proibido sobrescrever trabalho alheio (conflito, não last-write-wins).
+
+--------------------------------------------------------------------------------
+PARTE 8 — QUEM FAZ E QUEM REVISA
+--------------------------------------------------------------------------------
+Ver ARGON_ORCHESTRATION_POLICY.md. Regra dura: o autor de uma alteração não é seu único
+aprovador. Gate técnico exige revisão independente registrada (agente, data, escopo,
+achados). Quando houver mais de um provedor disponível, revisão cruzada.
+
+Registro por tarefa: implementou · revisou · testou · problemas encontrados · evidência.
+
+--------------------------------------------------------------------------------
+PARTE 9 — PROIBIÇÕES (valem mesmo com autorização de início)
+--------------------------------------------------------------------------------
+  - copiar código, prompt, marca ou asset do Nexus;
+  - ler credencial de outro aplicativo (~/.claude, ~/.codex, keyring de terceiros);
+  - reutilizar token fora do escopo autorizado; contornar cota, licença ou termos;
+  - migrar em silêncio de assinatura para API faturada;
+  - declarar PASS sem teste executado, ou superioridade sem benchmark comparável;
+  - deixar botão/painel simular funcionamento;
+  - degradar isolamento automaticamente (fail-closed);
+  - gastar sem autorização (PARTE 2).
+
+--------------------------------------------------------------------------------
+PARTE 10 — TEXTO PARA COLAR NO HARNESS (não é autorização)
+--------------------------------------------------------------------------------
+Cole isto como primeira mensagem do agente SOMENTE depois de o proprietário autorizar.
+Se o proprietário não autorizou, este texto não deve ser usado.
+
+---8<--- INÍCIO ---8<---
+Leia argon\auditoria\LEIA-ME-PRIMEIRO.md, ARGON_PROJECT_STATUS.md,
+ARGON_PLANO_MASTER_V3.2_FINAL.txt, ARGON_GOAL_MASTER_V3.2_FINAL.txt e
+ARGON_ORCHESTRATION_POLICY.md.
+
+Execute a PARTE 0 de ARGON_START_GOAL.txt e mostre o resultado de cada item.
+Se qualquer pré-condição falhar — em especial a autorização — PARE, apresente o estado
+e não inicie desenvolvimento.
+
+Com a PARTE 0 aprovada, execute a PARTE 1 (revalidação, teto de 8 h), registre os
+limites da PARTE 2, faça o bootstrap da PARTE 3 e siga a PARTE 4 a partir de F0.1.
+
+Limites financeiros iniciais: MAX_NEW_SPEND_BRL=0, ALLOW_NEW_SUBSCRIPTIONS=false,
+ALLOW_PAID_API_FALLBACK=false, ALLOW_UNAPPROVED_INFRA_COST=false. Qualquer gasto novo
+exige autorização explícita.
+
+O autor de uma alteração não pode ser seu único aprovador. Registre quem implementou,
+quem revisou e quais testes rodaram.
+---8<--- FIM ---8<---
+
+================================================================================
+FIM — ARGON_START_GOAL.txt v3.2
+================================================================================

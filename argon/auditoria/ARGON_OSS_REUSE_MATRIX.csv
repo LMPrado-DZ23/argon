@@ -1,0 +1,40 @@
+﻿ID;Projeto;Módulo/Arquivo;Caminho;O que resolve;Licença;Decisão;Como integrar;Verificação;Risco
+M01;dyad;console do preview;src/preview_console;captura de console do preview;Apache-2.0;ADAPT;portar a ideia (buffer+filtro por frame) para packages/preview/console;VERIFICADO (path na API 2026-12-09);"código muda; adaptar, não colar"
+M02;dyad;screenshot do preview;src/screenshot;captura de tela do app em execução;Apache-2.0;ADAPT;adaptar para CaptureWorker (full page + diff);VERIFICADO;nenhum
+M03;dyad;preview por versão;src/version_preview;preview de versão histórica;Apache-2.0;ADAPT;base do time-travel de preview (S09);VERIFICADO;acoplado a iframe
+M04;dyad;preview em iframe;src/preview_iframe;preview via iframe;Apache-2.0;REFERENCE_ONLY;"ARGON usa WebContentsView; serve só de comparação";VERIFICADO;modelo diferente
+M05;dyad;streaming de chat;src/chat_stream;streaming de mensagens do agente;Apache-2.0;ADAPT;modelo de eventos para o AgentSupervisor;VERIFICADO;acoplado ao provider deles
+M06;dyad;handoff de plano;src/plan_handoff;passagem de plano para execução;Apache-2.0;ADAPT;base do handoff estruturado (S22);VERIFICADO;validar com nosso contrato
+M07;dyad;máquinas de estado;src/state_machines;estado de tarefa/execução;Apache-2.0;ADAPT;base do TaskState (S10);VERIFICADO;casar com journal próprio
+M08;dyad;admin Supabase;src/supabase_admin;operações administrativas Supabase;Apache-2.0;ADAPT;base das 26 capacidades (F8);VERIFICADO;revisar escopo de token
+M09;dyad;admin Neon;src/neon_admin;gestão Neon;Apache-2.0;ADAPT;adaptador Neon (S26);VERIFICADO;dependência de API externa
+M10;dyad;deploy Coolify;src/coolify_deploy;deploy self-host;Apache-2.0;ADAPT;alvo Coolify do DeployService (F10);VERIFICADO;credencial por projeto
+M11;dyad;setup Coolify;src/coolify_setup;provisionamento Coolify;Apache-2.0;ADAPT;configuração assistida (F10);VERIFICADO;requer servidor
+M12;dyad;deploy Cloudflare;src/cloudflare_deploy;deploy em Cloudflare;Apache-2.0;ADAPT;alvo Cloudflare (F10);VERIFICADO;token e conta
+M13;dyad;operações GitHub;src/github_ops;repos, PR, branch;Apache-2.0;ADAPT;base do GitService/GithubClient (F6);VERIFICADO;device flow próprio
+M14;dyad;integração de workspace;src/workspace_integration;workspace do usuário;Apache-2.0;REFERENCE_ONLY;nosso isolamento é por worktree+container;VERIFICADO;modelo diferente
+M15;dyad;OAuth de MCP;src/mcp_oauth;OAuth para servidores MCP;Apache-2.0;REUSE_LIBRARY;dependência direta para MCP do usuário (F9);VERIFICADO;fluxos por provedor
+M16;dyad;backup manager;src/backup_manager.ts;backup de projeto;Apache-2.0;REFERENCE_ONLY;nosso checkpoint é content-addressed;VERIFICADO;—
+M17;dyad;camada de dados;src/db;schema e acesso a dados;Apache-2.0;REFERENCE_ONLY;ARGON tem schema próprio em SQLite;VERIFICADO;—
+M18;dyad;prompts;src/prompts;textos de prompt do produto;Apache-2.0 (código);REFERENCE_ONLY;"obra autoral: NÃO copiar texto; escrever prompts próprios";VERIFICADO;risco jurídico se copiado
+M19;dyad;diretório pro;src/pro;funcionalidades comerciais;**licença própria**;REFERENCE_ONLY;"**PROIBIDO COPIAR**; consultar apenas para entender interface";VERIFICADO (LICENSE raiz);violação de licença
+M20;bolt.diy;orquestração de LLM;app/lib/.server/llm;pipeline de mensagens e tools;MIT;ADAPT;referência de loop de tool-calling;"path público; confirmar F0";acoplado a WebContainer
+M21;bolt.diy;runner de ações;app/lib/runtime;execução de ações no ambiente;MIT;REFERENCE_ONLY;nosso runner é nativo, não browser;path a confirmar;modelo diferente
+M22;bolt.diy;stores do editor;app/lib/stores;file tree e editor;MIT;ADAPT;ideias para file tree (F4);path a confirmar;React state próprio
+M23;bolt.diy;UI de chat;app/components/chat;artefatos e mensagens;MIT;REFERENCE_ONLY;design próprio;path a confirmar;marca diferente
+M24;bolt.diy;catálogo de providers;app/lib/provider;multi-provedor no browser;MIT;ADAPT;padrão de catálogo declarativo (P01..P30);path a confirmar;sem credencial de servidor
+M25;bolt.diy;deploy Cloudflare;functions/;função de deploy;MIT;REFERENCE_ONLY;nosso deploy é client-side;path a confirmar;—
+M26;codex;protocolo app-server;codex-rs/app-server;interface estruturada do CLI;Apache-2.0;REUSE_LIBRARY;integração por protocolo, não PTY (P03);VERIFICADO (repo 2026-12-09);mudança entre versões
+M27;gemini-cli;autenticação CLI;(auth interno);login Google do CLI;Apache-2.0 [a confirmar];REUSE_LIBRARY;delegação de auth (P04);A_VERIFICAR_F0;termos de uso
+M28;opencode;sessão multi-provedor;—;padrão de sessão/provedor;a confirmar;REFERENCE_ONLY;referência de design (P05);A_VERIFICAR_F0;repo pode ser sst/opencode
+M29;playwright;automação e E2E;—;testes reais e geração;Apache-2.0;REUSE_LIBRARY;S13/F10;VERIFICADO;peso de browsers
+M30;monaco-editor;editor e diff;—;código e diff;MIT;REUSE_LIBRARY;F4;VERIFICADO;bundle
+M31;litellm;gateway multi-provedor;—;normalização de protocolos;MIT [a confirmar];REUSE_LIBRARY opcional;P24;A_VERIFICAR_F0;Python no app
+M32;whisper.cpp;transcrição local;—;voz;MIT;REUSE_DIRECT;F9 com hash pinado;VERIFICADO;modelo/hardware
+M33;xterm.js;terminal;—;terminal embutido;MIT;REUSE_LIBRARY;F3;VERIFICADO;pty nativo
+M34;rea;auditoria de artefatos;—;ferramenta interna;MIT;REUSE_LIBRARY;auditar builds do ARGON;VERIFICADO;fora do produto
+M35;dz23-arsenal;skills de engenharia;—;skills do agente;MIT;REUSE_DIRECT;F11;VERIFICADO;curadoria
+M36;ai-bridge;ponte CLI↔provedor;—;referência de ponte;**SEM LICENÇA**;REFERENCE_ONLY;"só leitura; sem incorporação";VERIFICADO (repo sem license);direitos reservados
+M37;dz23-subagents-universal-mcp;MCP de subagentes;—;orquestração;não confirmado;AUTORIZACAO_NECESSARIA;"pedir autorização expressa ao proprietário; se concedida, avaliar módulo";A_VERIFICAR_F0;sem licença pública não se assume permissão
+M38;arena;comparação/consenso;—;revisão independente;não confirmado;AUTORIZACAO_NECESSARIA;idem M37;A_VERIFICAR_F0;idem
+M39;smart-web-search;busca web;—;contexto do agente;não confirmado;AUTORIZACAO_NECESSARIA;idem M37;A_VERIFICAR_F0;idem

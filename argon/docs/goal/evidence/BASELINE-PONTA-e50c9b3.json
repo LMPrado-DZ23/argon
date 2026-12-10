@@ -1,0 +1,243 @@
+{
+  "item": "BASELINE-PONTA",
+  "titulo": "Baseline da suite na ponta da pilha (feat/connectors e50c9b3)",
+  "status": "PARTIAL",
+  "data": "2026-12-10T15:32:54.354Z",
+  "ambiente": {
+    "so": "Windows 11 Pro 10.0.26300 x64",
+    "node": "v26.13.0",
+    "npm": "11.20.0",
+    "docker": "29.10.1",
+    "worktree": "D:\\IA-Workspace\\Claude Desktop\\projects\\open-lovable\\open-lovable-tip (caminho com espaco)",
+    "head": "e50c9b3 (detached, feat/connectors)",
+    "logical_cpus": 32,
+    "playwright": "1.63.0",
+    "next": "15.5.26",
+    "ci_referencia": ".github/workflows/ci.yml usa Node 22 em ubuntu-latest; baseline aqui e Node 26 em Windows (diferenca declarada)",
+    "postgres_usado": "postgres:17-alpine local (CI usa postgres:18-alpine por digest; nao puxado para evitar download) - diferenca declarada",
+    "variaveis_de_credencial": "nenhuma definida; nenhum .env criado"
+  },
+  "comandos": [
+    {
+      "cmd": "npm ci",
+      "exit_code": 0,
+      "duracao_s": 46,
+      "resumo": "645 pacotes; 20 vulnerabilidades reportadas (10 moderate, 8 high, 2 critical); avisos: node-domexception e glob@10.5.0 deprecated; npm 11.20 avisou que esbuild@0.28.2 e unrs-resolver@1.11.1 tem postinstall NAO coberto por allowScripts (nao verificado se rodaram; build/worker com esbuild funcionou). Engines (node>=22.18) satisfeito pelo Node 26.13.0: sem erro de engines. Sem --ignore-scripts.",
+      "saida": "npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead\nnpm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\n\nadded 645 packages, and audited 646 packages in 45s\n\n185 packages are looking for funding\n  run `npm fund` for details\n\n20 vulnerabilities (10 moderate, 8 high, 2 critical)\n\nTo address issues that do not require attention, run:\n  npm audit fix\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force\n\nRun `npm audit` for details.\nnpm warn install-scripts 2 packages have install scripts not yet covered by allowScripts:\nnpm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)\nnpm warn install-scripts   unrs-resolver@1.11.1 (postinstall: napi-postinstall unrs-resolver 1.11.1 check)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow."
+    },
+    {
+      "cmd": "npm run check:admission",
+      "exit_code": 0,
+      "duracao_s": 1.9,
+      "resumo": "passed=true, 14 candidatos allowed, 0 issues",
+      "saida": "\"status\": \"allowed\",\n      \"issues\": []\n    },\n    {\n      \"id\": \"npm-split2\",\n      \"status\": \"allowed\",\n      \"issues\": []\n    }\n  ],\n  \"note\": \"Only submitted artifacts and their referenced review records are verified; this is not independent security certification.\"\n}"
+    },
+    {
+      "cmd": "npm run lint",
+      "exit_code": 0,
+      "duracao_s": 14.4,
+      "resumo": "eslint . --max-warnings 0: 0 erros, 0 avisos",
+      "saida": "> open-lovable@0.1.0 lint\n> eslint . --max-warnings 0"
+    },
+    {
+      "cmd": "npm run typecheck",
+      "exit_code": 0,
+      "duracao_s": 25.1,
+      "resumo": "tsc --noEmit sem erros",
+      "saida": "> open-lovable@0.1.0 typecheck\n> tsc --noEmit"
+    },
+    {
+      "cmd": "npm run build:worker",
+      "exit_code": 0,
+      "duracao_s": 1.1,
+      "resumo": ".open-lovable-build/agent-worker.cjs 235.1kb",
+      "saida": "> open-lovable@0.1.0 build:worker\n> node scripts/build-worker.mjs\n\n\n  .open-lovable-build\\agent-worker.cjs  235.1kb\n\nDone in 124ms"
+    },
+    {
+      "cmd": "npm test",
+      "exit_code": 0,
+      "duracao_s": 195.5,
+      "resumo": "275 tests/*.test.ts (275 pass, 0 fail, 0 skip) + roadmap TS 131/131 + roadmap MJS 8/8 = 414 pass, 0 fail, 0 skip",
+      "saida": "✔ P60 blocks local-only cloud egress, cross-tenant cache/usage and insufficient preflight resources (0.5637ms)\n✔ P61 replays an ordered mission ledger with pending approval and cost state (1.0417ms)\n✔ P61 rejects duplicate/out-of-order/foreign room events and does not fabricate progress (0.5639ms)\n✔ P62 activates an approved operation pack as a deduplicated draft without external effect (1.0328ms)\n✔ P62 rejects expired, foreign, over-budget, unapproved and kill-switched operations (0.2665ms)\n✔ P63 starts a bounded consented session and performs scoped human handoff (0.9662ms)\n✔ P63 blocks no-consent/provider-mismatch cases and deduplicates callbacks (1.0104ms)\n✔ P64 creates an identifiable native/web plan with API auth contract and no bundled secrets (1.6679ms)\n✔ P64 rejects insecure origin, privileged device permissions and unsafe native offline plan (0.7576ms)\n✔ P65 creates a release-bound draft deliverable with licensed asset provenance (1.7978ms)\n✔ P65 blocks unverified public claims, unlicensed assets, secrets and invalid release binding (0.707ms)\n✔ P66 installs an admitted extension into quarantine then activates and disables it (1.1579ms)\n✔ P66 rejects tampered source, hidden privileged permission and unreviewed admission (0.6952ms)\n✔ P67 admits a fully authorized isolated experiment with reproducible manifest digest (0.9515ms)\n✔ P67 remains blocked without authorized hardware, dataset or budget and never claims optimization (0.6098ms)\nℹ tests 131\nℹ suites 0\nℹ pass 131\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 17161.4345\n✔ P00-A: complete gates and actual log hashes pass (43.095ms)\n✔ P00-B: outer process success cannot mask a real failed child (268.5308ms)\n✔ P00: missing and duplicate gates fail closed (50.242ms)\n✔ P00: timeout and lost exit code are failures (46.6966ms)\n✔ P00: changed or missing logs invalidate evidence (47.2098ms)\n✔ P00: evidence from another commit cannot certify the head (45.0964ms)\n✔ P00: malformed manifests and escaping paths are rejected (99.2397ms)\n✔ P00: CLI returns failure despite a declared allPassed flag (139.0631ms)\nℹ tests 8\nℹ suites 0\nℹ pass 8\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 751.1865"
+    },
+    {
+      "cmd": "npm run test:api",
+      "exit_code": 0,
+      "duracao_s": 6.4,
+      "resumo": "12 testes, 12 pass",
+      "saida": "✔ production APIs fail closed until operator credentials are configured (4.3436ms)\n✔ ZIP export works with the active provider without requiring the legacy SDK global (38.3674ms)\n✔ an explicit package version is installed and a failed install never becomes a successful completion (4040.1682ms)\nℹ tests 12\nℹ suites 0\nℹ pass 12\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 4924.1952"
+    },
+    {
+      "cmd": "npm run test:code",
+      "exit_code": 0,
+      "duracao_s": 2.4,
+      "resumo": "12 testes, 12 pass",
+      "saida": "✔ unsafe paths and secret files are rejected (2.519ms)\n✔ registry package names and versions are validated without shell or URL input (1.9939ms)\n✔ malformed, nonobject and oversized JSON are rejected (43.9011ms)\nℹ tests 12\nℹ suites 0\nℹ pass 12\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 870.5915"
+    },
+    {
+      "cmd": "npm run test:integration",
+      "exit_code": 0,
+      "duracao_s": 5.3,
+      "resumo": "1 teste, 1 pass",
+      "saida": "> tsx --import ./tests/setup.mjs --test tests/integration.test.ts\n\n✔ every exported API handler rejects unauthenticated production requests before side effects (3309.0308ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 3600.6898"
+    },
+    {
+      "cmd": "npm run test:roadmap",
+      "exit_code": 0,
+      "duracao_s": 16.9,
+      "resumo": "131 TS + 8 MJS, todos pass",
+      "saida": "✔ P00: timeout and lost exit code are failures (53.8298ms)\n✔ P00: changed or missing logs invalidate evidence (56.0581ms)\n✔ P00: evidence from another commit cannot certify the head (53.7688ms)\n✔ P00: malformed manifests and escaping paths are rejected (94.7187ms)\n✔ P00: CLI returns failure despite a declared allPassed flag (130.702ms)\nℹ tests 8\nℹ suites 0\nℹ pass 8\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 683.5919"
+    },
+    {
+      "cmd": "npm run build",
+      "exit_code": 0,
+      "duracao_s": 97,
+      "resumo": "next build 15.5.26 compilado em 44s; rotas geradas; build:worker ao final; middleware 34.8 kB",
+      "saida": "├ ○ /icon.svg                                0 B            0 B\n├ ○ /integrations                        4.81 kB         115 kB\n├ ○ /invite                              2.96 kB         109 kB\n├ ○ /login                               2.14 kB         108 kB\n├ ƒ /p/[projectId]                         254 B         103 kB\n├ ○ /projects                            5.55 kB         116 kB\n├ ƒ /projects/[id]                       41.5 kB         153 kB\n├ ○ /settings                              254 B         103 kB\n├ ○ /settings/ai                         9.37 kB         120 kB\n├ ○ /settings/connectors                 3.28 kB         114 kB\n├ ○ /settings/data                       2.14 kB         113 kB\n├ ○ /settings/general                    1.79 kB         112 kB\n├ ○ /settings/integrations               2.95 kB         113 kB\n├ ○ /settings/knowledge                  2.52 kB         113 kB\n├ ○ /settings/preferences                2.33 kB         113 kB\n├ ○ /settings/security                   2.13 kB         113 kB\n├ ○ /settings/templates                   2.4 kB         113 kB\n├ ○ /settings/usage                      2.57 kB         113 kB\n├ ○ /templates                           3.77 kB         114 kB\n└ ○ /workspaces                           4.6 kB         110 kB\n+ First Load JS shared by all             102 kB\n  ├ chunks/1255-0046eeb68b7d2d4d.js      46.1 kB\n  ├ chunks/4bd1b696-100b9d70ed4e49c1.js  54.2 kB\n  └ other shared chunks (total)          2.17 kB\n\n\nƒ Middleware                             34.8 kB\n\n○  (Static)   prerendered as static content\nƒ  (Dynamic)  server-rendered on demand\n\n\n> open-lovable@0.1.0 build:worker\n> node scripts/build-worker.mjs\n\n\n  .open-lovable-build\\agent-worker.cjs  235.1kb\n\nDone in 33ms"
+    },
+    {
+      "cmd": "npm run security:audit",
+      "exit_code": 1,
+      "duracao_s": 10.6,
+      "resumo": "npm audit --audit-level=low: 27 vulnerabilidades (17 moderate, 8 high, 2 critical). Criticas: next (cache poisoning SSG/ISR self-hosted) e cross-spawn (injecao de comando no Windows, transitiva). Altas: @mendable/firecrawl-js, @vercel/sandbox, zod, zod-to-json-schema (via zod), sharp (librsvg), undici (EventSource DoS), follow-redirects, source-map-js. Exit 1 e o comportamento esperado do script; o CI do repo roda este passo. Contagem difere do npm ci (20) porque o banco de avisos mudou entre as chamadas.",
+      "saida": "node_modules/@ai-sdk/groq\n    @ai-sdk/openai  2.0.127\n    Depends on vulnerable versions of @ai-sdk/provider-utils\n    node_modules/@ai-sdk/openai\n\nzod  <4.6.6\nSeverity: high\nZod can exhaust memory while validating oversized constrained collections - https://github.com/advisories/GHSA-mrhx-c7xc-m3w5\nfix available via `npm audit fix --force`\nWill install zod@4.6.7, which is a breaking change\nnode_modules/@vercel/sandbox/node_modules/zod\nnode_modules/zod\n  @mendable/firecrawl-js  0.0.17-beta.1 - 4.51.0\n  Depends on vulnerable versions of zod\n  node_modules/@mendable/firecrawl-js\n  @vercel/sandbox  <=2.2.0-beta.0\n  Depends on vulnerable versions of zod\n  node_modules/@vercel/sandbox\n  zod-to-json-schema  <=3.24.6\n  Depends on vulnerable versions of zod\n  node_modules/zod-to-json-schema\n\n27 vulnerabilities (17 moderate, 8 high, 2 critical)\n\nTo address issues that do not require attention, run:\n  npm audit fix\n\nTo address all issues (including breaking changes), run:\n  npm audit fix --force"
+    },
+    {
+      "cmd": "npx playwright install chromium",
+      "exit_code": 0,
+      "duracao_s": 47.3,
+      "resumo": "baixou chromium-headless-shell v1243 (114.6 MiB) para %LOCALAPPDATA%\\ms-playwright (fora do repo); chromium completo ja tinha revisoes 1228/1254/1255 mas nao a 1243 exigida pelo playwright 1.63.0",
+      "saida": "Downloading Chrome Headless Shell 153.0.8010.12 (playwright chromium-headless-shell v1243) from https://cdn.playwright.dev/builds/cft/153.0.8010.12/win64/chrome-headless-shell-win64.zip\nChrome Headless Shell 153.0.8010.12 (playwright chromium-headless-shell v1243) downloaded to C:\\Users\\lmpra\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1243"
+    },
+    {
+      "cmd": "npm run test:e2e (execucao 1)",
+      "exit_code": 1,
+      "duracao_s": 140.8,
+      "resumo": "35 testes: 34 passed, 1 failed (visual-workflow desktop)",
+      "saida": "ok 34 tests\\e2e\\visual-workflow.spec.ts:9:2 › visual references survive reload and feed a reviewed proposal on mobile (6.6s)\n  ok 35 tests\\e2e\\visual-workflow.spec.ts:38:1 › planning has no file side effect and copying a plan does not start paid generation (3.9s)\n\n\n  1) tests\\e2e\\visual-workflow.spec.ts:9:2 › visual references survive reload and feed a reviewed proposal on desktop \n\n    Error: expect(locator).toBeVisible() failed\n\n    Locator: getByRole('button', { name: 'Aprovar revisão', exact: true })\n    Expected: visible\n    Timeout: 5000ms\n    Error: element(s) not found\n\n    Call log:\n      - Expect \"toBeVisible\" getByRole('button', { name: 'Aprovar revisão', exact: true }) with timeout 5000ms\n      - waiting for getByRole('button', { name: 'Aprovar revisão', exact: true })\n\n\n      22 |   await page.getByLabel('Confirmo suporte a imagens no modelo escolhido',{exact:true}).check();\n      23 |   await page.getByRole('button',{name:'Gerar proposta',exact:true}).click();\n    > 24 |   await expect(page.getByRole('button',{name:'Aprovar revisão',exact:true})).toBeVisible();\n         |                                                                              ^\n      25 |   await expect(page.getByTestId('project-version')).toHaveText('Revisão 1');\n      26 |   await page.getByLabel('Comparar com referência',{exact:true}).check();\n      27 |   await expect(page.getByRole('img',{name:'Referência: layout.png',exact:true})).toBeVisible();\n        at D:\\IA-Workspace\\Claude Desktop\\projects\\open-lovable\\open-lovable-tip\\tests\\e2e\\visual-workflow.spec.ts:24:78\n\n    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────\n    test-results\\visual-workflow-visual-ref-9aa86-eviewed-proposal-on-desktop\\test-failed-1.png\n    ────────────────────────────────────────────────────────────────────────────────────────────────\n\n    Error Context: test-results\\visual-workflow-visual-ref-9aa86-eviewed-proposal-on-desktop\\error-context.md\n\n    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────\n    test-results\\visual-workflow-visual-ref-9aa86-eviewed-proposal-on-desktop\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\visual-workflow-visual-ref-9aa86-eviewed-proposal-on-desktop\\trace.zip\n\n    ────────────────────────────────────────────────────────────────────────────────────────────────\n\n  1 failed\n    tests\\e2e\\visual-workflow.spec.ts:9:2 › visual references survive reload and feed a reviewed proposal on desktop \n  34 passed (2.3m)"
+    },
+    {
+      "cmd": "npx playwright test tests/e2e/visual-workflow.spec.ts (isolado, 1a vez)",
+      "exit_code": 0,
+      "duracao_s": 39.1,
+      "resumo": "3 passed (inclui o teste desktop que falhou na suite completa)",
+      "saida": "[WebServer] (node:32672) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.\n[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)\n  ok 1 tests\\e2e\\visual-workflow.spec.ts:9:2 › visual references survive reload and feed a reviewed proposal on desktop (7.4s)\n  ok 2 tests\\e2e\\visual-workflow.spec.ts:9:2 › visual references survive reload and feed a reviewed proposal on mobile (7.8s)\n  ok 3 tests\\e2e\\visual-workflow.spec.ts:38:1 › planning has no file side effect and copying a plan does not start paid generation (4.4s)\n\n  3 passed (36.1s)"
+    },
+    {
+      "cmd": "npx playwright test tests/e2e/visual-workflow.spec.ts (isolado, 2a vez)",
+      "exit_code": 0,
+      "duracao_s": 39.6,
+      "resumo": "3 passed",
+      "saida": "[WebServer] (node:50220) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.\n[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)\n  ok 1 tests\\e2e\\visual-workflow.spec.ts:9:2 › visual references survive reload and feed a reviewed proposal on desktop (5.7s)\n  ok 2 tests\\e2e\\visual-workflow.spec.ts:9:2 › visual references survive reload and feed a reviewed proposal on mobile (6.6s)\n  ok 3 tests\\e2e\\visual-workflow.spec.ts:38:1 › planning has no file side effect and copying a plan does not start paid generation (3.9s)\n\n  3 passed (34.9s)"
+    },
+    {
+      "cmd": "npm run test:e2e (execucao 2, completa)",
+      "exit_code": 1,
+      "duracao_s": 146.4,
+      "resumo": "35 testes: 34 passed, 1 failed - a MESMA falha da execucao 1 (determinista na ordem completa)",
+      "saida": "- waiting for getByRole('button', { name: 'Aprovar revisão', exact: true })\n\n\n      22 |   await page.getByLabel('Confirmo suporte a imagens no modelo escolhido',{exact:true}).check();\n      23 |   await page.getByRole('button',{name:'Gerar proposta',exact:true}).click();\n    > 24 |   await expect(page.getByRole('button',{name:'Aprovar revisão',exact:true})).toBeVisible();\n         |                                                                              ^\n      25 |   await expect(page.getByTestId('project-version')).toHaveText('Revisão 1');\n      26 |   await page.getByLabel('Comparar com referência',{exact:true}).check();\n      27 |   await expect(page.getByRole('img',{name:'Referência: layout.png',exact:true})).toBeVisible();\n        at D:\\IA-Workspace\\Claude Desktop\\projects\\open-lovable\\open-lovable-tip\\tests\\e2e\\visual-workflow.spec.ts:24:78\n\n    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────\n    test-results\\visual-workflow-visual-ref-9aa86-eviewed-proposal-on-desktop\\test-failed-1.png\n    ────────────────────────────────────────────────────────────────────────────────────────────────\n\n    Error Context: test-results\\visual-workflow-visual-ref-9aa86-eviewed-proposal-on-desktop\\error-context.md\n\n    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────\n    test-results\\visual-workflow-visual-ref-9aa86-eviewed-proposal-on-desktop\\trace.zip\n    Usage:\n\n        npx playwright show-trace test-results\\visual-workflow-visual-ref-9aa86-eviewed-proposal-on-desktop\\trace.zip\n\n    ────────────────────────────────────────────────────────────────────────────────────────────────\n\n  1 failed\n    tests\\e2e\\visual-workflow.spec.ts:9:2 › visual references survive reload and feed a reviewed proposal on desktop \n  34 passed (2.4m)"
+    },
+    {
+      "cmd": "npm run test:postgres (Docker local postgres:17-alpine descartavel, 127.0.0.1 porta efemera) - 1a",
+      "exit_code": 0,
+      "duracao_s": 7.3,
+      "resumo": "11 testes, 11 pass",
+      "saida": "✔ P05 identity storage is denied to the project runtime role (167.8874ms)\n✔ P05 migration 2 upgrades a real v1 database without rewriting its migration history (415.363ms)\n✔ PostgreSQL import preserves previously uncertain outcomes while invalidating newly pending work (685.3597ms)\nℹ tests 11\nℹ suites 0\nℹ pass 11\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 5551.9345"
+    },
+    {
+      "cmd": "npm run test:postgres - 2a (repetibilidade no mesmo banco, como o CI)",
+      "exit_code": 0,
+      "duracao_s": 5.2,
+      "resumo": "11 testes, 11 pass",
+      "saida": "✔ P05 identity storage is denied to the project runtime role (171.4848ms)\n✔ P05 migration 2 upgrades a real v1 database without rewriting its migration history (458.7277ms)\n✔ PostgreSQL import preserves previously uncertain outcomes while invalidating newly pending work (587.9208ms)\nℹ tests 11\nℹ suites 0\nℹ pass 11\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 3880.8968"
+    },
+    {
+      "cmd": "ciclo rapido: lint && typecheck && test:api && test:code && test:integration && test:roadmap",
+      "exit_code": 0,
+      "duracao_s": 74.6,
+      "resumo": "tudo verde",
+      "saida": "ℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 833.4941"
+    },
+    {
+      "cmd": "npm run check (ciclo completo: admission+lint+typecheck+test+build)",
+      "exit_code": 0,
+      "duracao_s": 299.6,
+      "resumo": "tudo verde",
+      "saida": "> open-lovable@0.1.0 build:worker\n> node scripts/build-worker.mjs\n\n\n  .open-lovable-build\\agent-worker.cjs  235.1kb\n\nDone in 47ms"
+    }
+  ],
+  "resumo_testes": {
+    "npm_test": {
+      "testes": 414,
+      "passaram": 414,
+      "falharam": 0,
+      "pulados": 0,
+      "detalhe": "275 (tests/*.test.ts) + 131 (roadmap TS) + 8 (roadmap MJS)"
+    },
+    "e2e": {
+      "testes": 35,
+      "passaram_exec1": 34,
+      "falharam_exec1": 1,
+      "passaram_exec2": 34,
+      "falharam_exec2": 1,
+      "pulados": 0
+    },
+    "postgres": {
+      "testes": 11,
+      "passaram": 11,
+      "falharam": 0,
+      "pulados": 0
+    },
+    "auditoria_npm": {
+      "moderate": 17,
+      "high": 8,
+      "critical": 2,
+      "total": 27
+    }
+  },
+  "tempos_ciclo": {
+    "completo_npm_run_check_s": 299.6,
+    "rapido_lint_typecheck_testes_s": 74.6,
+    "soma_etapas_check_s": 334.8,
+    "test_sozinho_s": 195.5,
+    "build_s": 97,
+    "e2e_completo_s": "140.8-146.4",
+    "nota": "ciclo completo medido de verdade com npm run check; 32 CPUs logicas; as suites rodam com --test-concurrency=1 e Playwright com 1 worker, entao paralelizar agentes que rodam verificacao compete por portas 3100-3103 (e2e) e CPU (build/tsc)."
+  },
+  "falhas_preexistentes": [
+    {
+      "suite": "e2e (Playwright) tests/e2e/visual-workflow.spec.ts:9",
+      "teste": "visual references survive reload and feed a reviewed proposal on desktop",
+      "erro": "expect(getByRole('button',{name:'Aprovar revisão'})).toBeVisible() timeout 5000ms; error-context mostra a UI ainda em 'Lendo o projeto e planejando…' com a caixa de texto desabilitada (proposta nao concluiu em 5s). Falhou em 2/2 execucoes da suite completa; passou em 2/2 execucoes isoladas do arquivo (e a variante mobile e a de 'planning' passam na suite completa).",
+      "classe": "ambiente",
+      "causa_provavel": "dependente de ordem/carga: o 1o teste de geracao via gateway fixture apos varios testes anteriores excede o expect de 5s (worker/fila no Windows com Node 26). Nao e credencial. Defeito do codigo NAO confirmado: nao foi investigada a fila/worker; tratar como falha preexistente flaky-por-ordem no baseline."
+    }
+  ],
+  "avisos_nao_falha": [
+    "e2e: [WebServer] uncaughtException ECONNRESET (10 ocorrencias no log) em /api/run-command-v2 durante smoke.spec.ts, sem falhar teste; ExperimentalWarning localStorage do Node 26.",
+    "npm audit: 27 vulnerabilidades (2 criticas: next, cross-spawn) - score de seguranca preexistente, nao regressao de teste."
+  ],
+  "nao_provado": [
+    "npm run test:auth-server: NOT_TESTED - exige imagem GoTrue de docs/admission/auth-ci-image.json (nao presente localmente; puxar imagem de terceiros nao foi autorizado) e JWT secret/ambiente especificos do CI.",
+    "CI Linux/Node 22 e jobs portability macOS/Windows do ci.yml: NOT_TESTED (aqui so Windows + Node 26).",
+    "Postgres 18 (versao do CI): NOT_TESTED; usado 17-alpine local.",
+    "Execucao dos postinstall de esbuild/unrs-resolver: nao verificada (npm avisou nao cobertos por allowScripts); esbuild funcionou no build.",
+    "Providers reais (Firecrawl, E2B/Vercel Sandbox, OpenAI/Anthropic/Gemini/Groq, Supabase, GitHub): NOT_TESTED/BLOCKED - sem credencial; e2e usa gateway fixture local.",
+    "npm run dev / verify:baseline / recovery / postgres:admin: nao exercitados.",
+    "Causa raiz da falha e2e visual-workflow desktop: nao investigada (somente reproduzida e classificada)."
+  ],
+  "estado_final": {
+    "git_status_short": "vazio (nenhum arquivo versionado alterado; package-lock.json intacto)",
+    "ignorados_criados": [
+      ".next/",
+      ".open-lovable-build/",
+      "next-env.d.ts",
+      "node_modules/",
+      "playwright-report/",
+      "test-results/",
+      "tsconfig.tsbuildinfo"
+    ],
+    "processos": "servidores do Playwright encerrados pelo proprio runner; portas 3100-3103 sem LISTENING; container Docker ol-baseline-pg-* parado e removido; containers de terceiros (mdfe-ev-pg, mdfe-ev-redis etc.) nao tocados"
+  },
+  "autor": "self-verified"
+}

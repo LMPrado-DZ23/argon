@@ -1,0 +1,371 @@
+================================================================================
+ARGON — PLANO MASTER V3.2 FINAL
+Versão: 3.2 · 2026-12-10 · Consolida V3.1 com as revisões ChatGPT e Qwen.
+Supersede V3.1 para execução. V1/V2/V3.0/V3.1 preservados no diretório para rastreabilidade.
+================================================================================
+
+NAO INICIAR SEM AUTORIZACAO
+--------------------------------------------------------------------------------
+Este documento e PLANEJAMENTO. O projeto esta PLANNING_COMPLETE — ON_HOLD.
+Executar F0 — ou qualquer fase — exige autorizacao FUTURA e EXPLICITA do proprietario.
+Ler este arquivo, isoladamente, NAO autoriza implementacao, instalacao de dependencias,
+contratacao de servico, publicacao externa nem geracao de custo.
+
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+0. PATCH V3.2 — CONSOLIDAÇÃO (revisões ChatGPT + Qwen)
+--------------------------------------------------------------------------------
+P11 PRÉ-CONDIÇÕES OBRIGATÓRIAS. O comando de início executa a PARTE 0 antes de tudo:
+    autorização explícita, integridade (manifesto SHA-256), versão autoritativa,
+    ambiente, repositório, branch, HEAD, ferramentas e revalidação de dependências.
+    Nenhuma pré-condição é presumida. Ver ARGON_START_GOAL.txt.
+
+P12 LIMITES FINANCEIROS. Estado inicial do goal:
+      MAX_NEW_SPEND_BRL = 0
+      ALLOW_NEW_SUBSCRIPTIONS = false
+      ALLOW_PAID_API_FALLBACK = false
+      ALLOW_UNAPPROVED_INFRA_COST = false
+    Recursos e assinaturas já existentes podem ser usados dentro do que está autorizado.
+    Qualquer gasto novo exige autorização explícita e é registrado no estado.
+
+P13 REVALIDAÇÃO COM LIMITE. Máximo de 8 horas de trabalho ativo para revalidar
+    (versões, licenças, APIs, autenticações) antes de qualquer código. Espera por
+    resposta externa não conta. Cada item registra fonte, data, versão, resultado,
+    evidência, impacto e próxima ação, classificado como VERIFIED, CHANGED,
+    NOT_VERIFIED ou BLOCKED_BY_EXTERNAL_DEPENDENCY. Não se transforma pesquisa em
+    loop: item crítico não validado bloqueia apenas o que depende dele.
+
+P14 CONTROLE DE ESCOPO. No início de cada fase grava-se um baseline: nº de requisitos,
+    nº de tarefas, esforço, dependências e critérios. Variação > 20% em requisitos ou
+    esforço exige revisão formal e autorização. Proibido dividir tarefa artificialmente
+    para burlar a métrica. Mudança material de segurança, arquitetura, licenciamento ou
+    funcionalidade obrigatória exige avaliação independentemente do percentual.
+
+P15 ORQUESTRAÇÃO E CREDENCIAIS. Papéis, revisão independente e registro de autoria em
+    ARGON_ORCHESTRATION_POLICY.md. Arquitetura de credenciais (cofre, SO, criptografia,
+    rotação, revogação, isolamento, redação, filhos, preview/MCP, auditoria, testes de
+    vazamento) na seção 9 do Goal Master.
+
+P16 CHECKPOINTS E GIT. Cada tarefa validada grava repositório, branch, HEAD, worktree,
+    agente, arquivos, testes, resultado, commit e rollback. Proibido force-push,
+    exclusão irreversível e sobrescrita de trabalho alheio sem autorização.
+
+P17 AUTORIZAÇÃO. Nenhum documento concede autorização em nome do proprietário. Sem
+    mensagem própria, explícita e posterior, o estado é PLANNING_COMPLETE — ON_HOLD.
+    A transição para IN_PROGRESS grava data, hora, origem e autor.
+
+--------------------------------------------------------------------------------
+0.1 PATCH V3.1 — O QUE FOI CORRIGIDO
+--------------------------------------------------------------------------------
+P1  CRONOGRAMA. A V3 dizia "210–285 dev-dias" mas a soma das fases F0–F12 é
+    **271–363 dev-dias**. Somado e conferido: 271 (mínimo) / 363 (máximo).
+    A V3.1 separa esforço total, duração de calendário, trabalho paralelizável,
+    dependências e caminho crítico — e trata tudo como ESTIMATIVA, não compromisso.
+
+P2  DOIS GOALS. Criada a distinção explícita:
+      DEVELOPMENT_GOAL  como o harness constrói o ARGON (arquivos do repo, zero dependência
+                        de app ou SQLite; funciona desde o primeiro minuto)
+      PRODUCT_GOAL      estado durável interno do ARGON para o usuário final (SQLite)
+
+P3  GATES. Seis gates, com ABSOLUTE_TARGETS_VERIFIED separado de
+    COMPETITIVE_SUPERIORITY_VERIFIED. Meta absoluta atingida não prova superioridade.
+
+P4  OSS POR MÓDULO. A matriz deixou de classificar projeto inteiro. 39 linhas em nível de
+    módulo/arquivo: Dyad investigado em `src/*` (Apache-2.0 fora de `src/pro`), bolt.diy em
+    `app/*` e `functions/*`. Repositórios DZ23 sem licença pública passam a
+    `AUTORIZACAO_NECESSARIA` (pedir autorização expressa), não a descarte.
+
+P5  FAIL-CLOSED. Nenhuma degradação de isolamento aumenta permissão automaticamente.
+    Sem o sandbox exigido, a operação é BLOQUEADA; só o comprovadamente seguro segue;
+    modo menos restritivo exige autorização explícita e mostra os riscos.
+
+P6  HOMOLOGAÇÃO. Testar 4 famílias prova o contrato arquitetural, não os 30 alvos.
+    Cada alvo tem 12 testes próprios e classificação VERIFIED/PARTIAL/UNSUPPORTED/BLOCKED.
+    PENDING não conta como funcional.
+
+P7  EXECUÇÃO CONTÍNUA. O Goal autoriza F0→F12 sem aprovação por fase. Gates são
+    verificações técnicas, não pedidos de permissão.
+
+P8  FATIA VERTICAL. MV-1 entregue ao final de F2, com 11 capacidades reais, para validar a
+    experiência central antes de expandir. MV-1 não é o produto.
+
+P9  RASTREABILIDADE FINA. 26 capacidades Supabase com rastreio individual, 20 frameworks com
+    critério de aceite, 30 alvos com homologação.
+
+P10 CONSISTÊNCIA. Matrizes e documentos conferidos por script; contradições residuais da V2
+    no CSV competitivo corrigidas e reverificadas.
+
+--------------------------------------------------------------------------------
+1. NÚMEROS CANÔNICOS (fonte única)
+--------------------------------------------------------------------------------
+  Paridade (F-*) ............. 64
+  Superioridade (S*) ......... 32
+  Alvos de inferência (P*) ... 30  (4 CLI delegados + 1 SDK + 25 endpoints)
+  Servidores MCP ............. 2+  (não são provedores de inferência)
+  Frameworks homologáveis .... 20
+  Bancos ..................... 8   (nativo / via MCP / via código gerado)
+  Capacidades Supabase ....... 26 ferramentas + 3 auxiliares locais = 29 linhas rastreadas
+  Fases ...................... F0..F12
+  Esforço total .............. **271–363 dev-dias** (soma conferida)
+  Gates ...................... 6
+
+Qualquer documento com número divergente está desatualizado.
+
+--------------------------------------------------------------------------------
+2. ESFORÇO, CALENDÁRIO, PARALELISMO E CAMINHO CRÍTICO  (correção P1)
+--------------------------------------------------------------------------------
+2.1 Esforço por fase (dev-dias, 1 pessoa)
+
+  F0   Decisões e provas de risco ................. 10–14
+  F1   Fundação ................................... 14–18
+  F2   Broker + agente + chat ..................... 30–40
+  F3   Preview e sandbox .......................... 25–35
+  F4   Edição visual e código ..................... 20–26
+  F5   Histórico, time-travel, recuperação ........ 16–22
+  F6   Git, GitHub e worktrees .................... 18–24
+  F7   Multiprovedor e roteamento ................. 24–32
+  F8   Backends (Supabase + adaptadores) .......... 30–40
+  F9   Anexos, voz, skills, extensões ............. 18–24
+  F10  Testes, acessibilidade e deploy ............ 24–32
+  F11  Orquestração DZ23 e PRODUCT_GOAL ........... 20–26
+  F12  Distribuição, hardening e release .......... 22–30
+  ------------------------------------------------------------
+  TOTAL ........................................... 271–363
+
+2.2 Caminho crítico (calculado do grafo real de fases)
+
+  Grafo: F0→F1→F2; F3←F2; F4←F3; F5←F2; F6←F1; F7←F2; F8←F7; F9←F2;
+  F10←F3,F6; F11←F5; F12←F8,F9,F10,F11.
+
+  O caminho mais longo é:
+  F0 → F1 → F2 → F7 → F8 → F12
+  Esforço do caminho crítico: 130–174 dev-dias
+
+  Conferência (mínimos): 10+14+30+24+30+22 = 130
+  Conferência (máximos): 14+18+40+32+40+30 = 174
+  F3→F4→F5 NÃO está no caminho: F5 depende de F2, não de F4 (correção V3.2.1).
+  Esforço total (271–363) é a soma de todas as fases, não o caminho.
+
+2.3 Fora do caminho crítico (paralelizável com 2+ pessoas, após F2)
+
+  F6 (depende de F1) ................. 18–24
+  F7 (depende de F2) ................. 24–32
+  F8 (depende de F2, F7) ............. 30–40
+  F9 (depende de F2) ................. 18–24
+  F10 (depende de F3, F6) ............ 24–32
+  F11 (depende de F5) ................ 20–26
+  ---------------------------------------------------
+  Fora do crítico .................... 134–178
+
+  Nota: F5 depende de F2, então pode rodar em paralelo com F3/F4. Ele permanece no caminho
+  crítico porque F11 depende de F5 e F12 depende de todas — a cadeia mais longa passa por ele.
+
+2.4 Duração de calendário (ESTIMATIVA, não compromisso)
+
+  | Equipe | Dias úteis | Meses (≈21,7 du/mês) | Observação |
+  |---|---|---|---|
+  | 1 sênior | 271–363 | 12,5–16,7 | sequencial, sem paralelismo real |
+  | 2 pessoas | 190–255 | 8,8–11,7 | overhead de coordenação ~15% |
+  | 3 pessoas | 150–200 | 6,9–9,2 | overhead ~25%; interfaces primeiro |
+
+  Nenhum prazo é prometido. A medição real (F0) pode alterar as fases seguintes em ±20%.
+
+2.5 Dependências entre fases
+
+  F1 ← F0            F2 ← F1            F3 ← F2 (e ADR de isolamento)
+  F4 ← F3            F5 ← F2 (journal)  F6 ← F1
+  F7 ← F2            F8 ← F2, F7        F9 ← F2
+  F10 ← F3, F6       F11 ← F5           F12 ← todas
+  Sem ciclo. Verificação de ciclo em 2026-12-09: OK.
+
+2.6 F0 em detalhe (mesma lista do Goal Master, §3)
+
+  F0.1  ADRs de fundação (5): arquitetura de processos/RPC · isolamento e perfis ·
+        contrato de runtime · preview multi-serviço · estado e journal
+  F0.2  spike de preview Vite (prontidão tripla, job object) → 5 medições
+  F0.3  spike de path jail por handle → 30 payloads, 0 escape
+  F0.4  spike de checkpoint + journal → kill -9 no meio, restore byte-a-byte
+  F0.5  spike de isolamento real → provar negação (AppContainer/WSL2/Docker) ou declarar
+  F0.6  spike de protocolo de 1 CLI oficial (não PTY) → streaming e cancelamento
+  F0.7  spike do harness de benchmark → 5 medições, mediana e p95
+  F0.8  revalidação de validade (versões, licenças, APIs, autenticações)
+
+  São 7 spikes + 5 ADRs. Ordem obrigatória: F0.1 fecha antes de qualquer spike;
+  F0.2..F0.7 antes de F0.8. Isso corrige a divergência anterior, em que o comando de
+  início citava um spike de benchmark que não constava da lista do Goal.
+
+--------------------------------------------------------------------------------
+3. OS DOIS GOALS  (correção P2)
+--------------------------------------------------------------------------------
+3.1 DEVELOPMENT_GOAL — como o ARGON é construído
+  Vive em arquivos versionáveis do repositório. Não usa app, não usa SQLite, não usa nada
+  que ainda será implementado. Funciona desde o primeiro commit.
+
+  docs/goal/
+    GOAL_STATE.json            estado da fase/item, revisão, timestamp
+    REQUIREMENTS_STATUS.json   status por requisito (F-*, S-*, P*, FW*, SB*)
+    DECISIONS.md               decisões com data, alternativas e justificativa
+    BLOCKERS.md                bloqueios com recurso, alternativa e desde quando
+    NEXT_ACTION.md             exatamente o próximo passo executável
+    checkpoints/FXX-<item>.json evidência por item
+    evidence/                  saídas reais de comando
+
+  Regras: qualquer harness (Codex, Claude Code, DSH) lê esses arquivos e continua.
+  Nenhuma etapa exige ler o app, o banco ou a UI.
+
+3.2 PRODUCT_GOAL — funcionalidade durável do ARGON para o usuário
+  Vive em SQLite dentro do app (`goal`, `goal_item`, `checkpoint`, `decision`, `blocked`).
+  É a funcionalidade descrita em GOAL_MASTER V3.1 §7. Só existe a partir de F5/F11.
+  Não é pré-requisito para construir o produto.
+
+--------------------------------------------------------------------------------
+4. GATES (6)  (correção P3)
+--------------------------------------------------------------------------------
+  G1 PLAN_READY                      fim de F0
+  G2 IMPLEMENTATION_READY            fim de F2 (+ MV-1 entregue)
+  G3 STAGING_READY                   fim de F9
+  G4 RELEASE_READY                   fim de F12
+  G5 ABSOLUTE_TARGETS_VERIFIED       metas absolutas do produto (tamanho, tempo, RAM,
+                                     a11y, segurança) — não compara com concorrente
+  G6 COMPETITIVE_SUPERIORITY_VERIFIED benchmark comparável executado; sem linha de base,
+                                     a comparação específica é NOT_VERIFIED e o gate NÃO fecha
+
+  Regra: G5 pode fechar com G4. G6 exige banco de comparação real. Ausência de VM/licença
+  do Nexus bloqueia G6 e nada mais — o desenvolvimento segue.
+
+Detalhe binário em ARGON_RELEASE_GATES.md.
+
+--------------------------------------------------------------------------------
+5. FATIA VERTICAL MV-1  (correção P8)
+--------------------------------------------------------------------------------
+Entregue ao fim de F2, com estas 11 capacidades funcionando de verdade:
+
+  1  App Electron instalável em dev
+  2  Chat à esquerda (~30%)
+  3  Preview real à direita (~70%) com WebContentsView
+  4  Um agente oficial autenticado (runtime delegado OU API)
+  5  Uma API externa configurada e testável ("testar conexão")
+  6  Criação e alteração de arquivos reais via broker
+  7  Execução do projeto (dev server supervisionado)
+  8  Atualização automática do preview após salvar
+  9  Checkpoint antes de cada mutação
+  10 Restauração de uma tarefa (desfazer)
+  11 Teste real com Playwright provando o fluxo
+
+  Critério: um usuário leigo cria uma página, pede mudança de texto, vê a mudança no preview,
+  desfaz e volta ao estado anterior — tudo registrado com evidência.
+
+  MV-1 NÃO é o produto: não tem Git, Supabase, deploy, multi-serviço, skills, voz,
+  edição visual completa. É a prova de que a experiência central funciona.
+
+  Reordenação interna: dentro de F1, priorizar ProjectStore → RPC → tema/chat → preview mínimo;
+  importar projeto, i18n completo e ajustes de UI ficam para depois de MV-1, ainda em F1/F2.
+
+--------------------------------------------------------------------------------
+6. ARQUITETURA (inalterada em relação à V3, com ênfase em isolamento)
+--------------------------------------------------------------------------------
+  apps/desktop/main: rpc, projects, agent, runtime, broker, sandbox, preview, visual,
+                     backends, git, deploy, testing, orchestration, state
+  apps/admin (web, separado)          packages/{shared,broker-core,preview-core,
+                                      runtime-contract,sandbox-contract,ui}
+  tools/ (NOTICE, SBOM, matrizes, release)
+
+  Isolamento em 8 camadas (L1 processo, L2 filesystem, L3 rede, L4 credencial, L5 projeto,
+  L6 preview, L7 MCP, L8 agente delegado) — ver ARGON_THREAT_MODEL_V3.md.
+
+--------------------------------------------------------------------------------
+7. FAIL-CLOSED  (correção P5)
+--------------------------------------------------------------------------------
+  Princípio: permissão nunca sobe sozinha.
+
+  Se o isolamento exigido não estiver disponível:
+    a) BLOQUEAR a operação que exige aquele isolamento (não "seguir com aviso e rodar")
+    b) PERMITIR o que é comprovadamente seguro (ex.: leitura dentro do jail, edição de
+       arquivo de texto sem execução)
+    c) OFERECER configuração assistida (habilitar WSL2/Docker/AppContainer passo a passo)
+    d) EXIBIR risco e limitação em linguagem clara
+    e) EXIGIR autorização explícita, por projeto, para um perfil menos restritivo
+
+  Consequência: `project_script`, `project_action`, execução de build e preview de projeto
+  com dependências nativas exigem perfil compatível. Sem ele → BLOCKED, não degraded.
+
+  Job Object, path jail e EgressGuard NÃO são garantias universais: cada um cobre uma camada
+  e é declarado como tal na UI e no threat model.
+
+--------------------------------------------------------------------------------
+8. HOMOLOGAÇÃO DE PROVEDORES  (correção P6)
+--------------------------------------------------------------------------------
+  As 4 famílias (runtime delegado, SDK, API HTTP, local/compatível) provam o CONTRATO.
+  Cada um dos 30 alvos precisa de 12 testes individuais:
+    conexão · autenticação · inferência real · streaming · cancelamento · tool calling ·
+    MCP · retomada · falha de autenticação · limites/cota · tratamento de erro ·
+    redação de credencial
+
+  Classificação final: VERIFIED (todos os aplicáveis PASS) · PARTIAL (algum falha ou não
+  suportado, documentado) · UNSUPPORTED (provedor não oferece) · BLOCKED (externo).
+  PENDING não é classe final e não conta como funcional.
+
+  Matriz viva: ARGON_PROVIDER_HOMOLOGATION.csv (30 linhas, hoje todas PENDING).
+
+--------------------------------------------------------------------------------
+9. OSS EM NÍVEL DE MÓDULO  (correção P4)
+--------------------------------------------------------------------------------
+  ARGON_OSS_REUSE_MATRIX.csv — 39 linhas de módulo/arquivo, com decisão por módulo:
+  REUSE_DIRECT · REUSE_LIBRARY · ADAPT · REWRITE · REFERENCE_ONLY · AUTORIZACAO_NECESSARIA.
+
+  Dyad (Apache-2.0 fora de `src/pro`): `preview_console`, `screenshot`, `version_preview`,
+  `chat_stream`, `plan_handoff`, `state_machines`, `supabase_admin`, `neon_admin`,
+  `coolify_deploy`, `coolify_setup`, `cloudflare_deploy`, `github_ops`, `mcp_oauth` →
+  ADAPT/REUSE_LIBRARY. `src/pro` → PROIBIDO. `src/prompts` → REFERENCE_ONLY (obra).
+  bolt.diy (MIT): orquestração de LLM, stores, catálogo de providers → ADAPT; runner e UI →
+  REFERENCE_ONLY.
+  DZ23 sem licença pública (`dz23-subagents-universal-mcp`, `arena`, `smart-web-search`) →
+  AUTORIZACAO_NECESSARIA: pedir autorização expressa ao proprietário; não descartar.
+
+--------------------------------------------------------------------------------
+10. FULL-STACK, BACKENDS, DEPLOY (inalterado)
+--------------------------------------------------------------------------------
+  26 capacidades Supabase obrigatórias (rastreio individual em
+  ARGON_SUPABASE_CAPABILITY_TRACE.csv) + adaptadores Postgres/SQLite/MySQL/Redis/Mongo/
+  Firebase/Neon com classe de integração declarada.
+  Deploy: Vercel, Netlify, Cloudflare, Coolify, Docker/Compose, SSH/VPS — com pré-flight,
+  smoke test e rollback ensaiado.
+
+--------------------------------------------------------------------------------
+11. METAS ABSOLUTAS (G5 — medida, não prometida)
+--------------------------------------------------------------------------------
+  Instalador Windows x64 ≤ 260 MB (teto provisório; ajustado após medir em F1)
+  Instalado ≤ 650 MB · Startup ≤ 3,0 s p95 · RAM ≤ 600 MB com 1 projeto
+  Primeira prévia ≤ 75 s p95 · save→repaint ≤ 400 ms p95 · diagnóstico ≤ 2,5 s
+  axe: 0 violação séria/crítica · 0 escape nas suítes T1..T4, T11, T13
+
+  Nota: assinatura digital não garante ausência de alerta SmartScreen.
+
+--------------------------------------------------------------------------------
+12. RISCOS
+--------------------------------------------------------------------------------
+  R1 termos de CLI delegado → fallback API (não bloqueia F0–F5)
+  R2 isolamento forte indisponível na máquina → fail-closed + configuração assistida
+  R3 qualidade de modelo local → híbrido com aviso
+  R4 custo de inferência → teto por tarefa (S19)
+  R5 edição visual em stack arbitrária → escopo por framework + fallback conversacional
+  R6 escopo crescer → fases futuras, sem prometer no 1.0
+  R7 dependência de pessoa única → documentação e testes como contrato
+
+--------------------------------------------------------------------------------
+13. GOVERNANÇA
+--------------------------------------------------------------------------------
+  Execução contínua autorizada de F0 a F12. Sem aprovação por fase.
+  Aprovação humana só para: custo relevante, contratação, credencial sensível, exclusão
+  irreversível de dado, publicação externa, produção, decisão comercial/legal material.
+  Bloqueio localizado: registra e continua o que é independente.
+
+--------------------------------------------------------------------------------
+14. PRÓXIMO PASSO
+--------------------------------------------------------------------------------
+  Iniciar F0 e criar `docs/goal/` com os seis arquivos de estado. F0 termina em G1
+  (PLAN_READY). O Goal Master V3.1 é o documento executável.
+
+================================================================================
+FIM — ARGON PLANO MASTER V3.1 FINAL
+================================================================================

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "fases": [
+    {
+      "fase": "F0",
+      "gravado_em": "2026-12-10T11:50:00-03:00",
+      "requisitos": 2,
+      "requisitos_ids": ["S03", "S29"],
+      "nota_requisitos": "F0 prova riscos; so S03 e S29 (isolamento, tarefa F0-05) fecham aqui. S04 e medido no spike F0-02 mas pertence a F3-03.",
+      "tarefas": 8,
+      "tarefas_ids": ["F0-01", "F0-02", "F0-03", "F0-04", "F0-05", "F0-06", "F0-07", "F0-08"],
+      "esforco_dev_dias": {"min": 10, "max": 14},
+      "dependencias": ["autorizacao (D-12)", "revalidacao PARTE 1 (docs/goal/REVALIDACAO.md)"],
+      "aceite": "G1 PLAN_READY: 5 ADRs revisados por revisor independente; 6 spikes com evidencia em docs/goal/evidence/F0-0X.json; licencas revalidadas; dependencias externas com impacto e alternativa; metas marcadas como provisorias",
+      "regra": "variacao > 20% em requisitos ou esforco exige revisao formal e autorizacao (START_GOAL PARTE 6)"
+    }
+  ]
+}

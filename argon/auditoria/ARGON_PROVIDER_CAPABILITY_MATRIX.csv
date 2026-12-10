@@ -1,0 +1,31 @@
+﻿ID;Provedor/Runtime;Tipo;Autenticação;Tool calling;Streaming;Imagens;MCP;Sessão/Retomada;Cancelamento;Contexto;Reasoning;Custo;Limites;Verificação;Observação
+P01;Claude Code;runtime delegado;login oficial da assinatura OU API key;SIM;SIM;SIM;SIM (via CLI);SIM;SIM;por modelo;por modelo;assinatura;plano;A_VERIFICAR_F0;"delegar; nunca ler credencial"
+P02;Claude Agent SDK;SDK de agente;API key;SIM;SIM;SIM;SIM;SIM;SIM;por modelo;por modelo;API;plano;VERIFICADO (SDK no alvo);"embarca binário; checar licença"
+P03;OpenAI Codex CLI;runtime delegado;login ChatGPT OU API key;SIM;SIM;SIM;SIM (via CLI);SIM;SIM;por modelo;por modelo;assinatura;plano;A_VERIFICAR_F0;usar protocolo, não só PTY
+P04;Gemini CLI;runtime delegado;login Google OU API key;SIM;SIM;SIM;SIM (via CLI);SIM;SIM;por modelo;por modelo;assinatura;plano;A_VERIFICAR_F0;auth oficial do CLI
+P05;OpenCode;runtime delegado;provedores conectados no próprio CLI;SIM;SIM;PARCIAL;SIM;SIM;SIM;por modelo;por modelo;por provedor;por provedor;A_VERIFICAR_F0;catálogo varia por versão
+P06;Anthropic API;API;API key + header de workspace;SIM;SIM;SIM;SIM (cliente);NÃO (stateless);SIM;por modelo;SIM;por token;por plano;VERIFICADO (uso no alvo);padrão de referência
+P07;OpenAI API;API;Bearer;SIM;SIM;SIM;SIM (cliente);NÃO;SIM;por modelo;SIM;por token;por plano;A_VERIFICAR_F0;
+P08;Gemini API;API;API key;SIM;SIM;SIM;SIM (cliente);NÃO;SIM;por modelo;SIM;por token;por plano;A_VERIFICAR_F0;campos divergem do padrão OpenAI
+P09;DeepSeek;API compatível;API key;SIM;SIM;NÃO;SIM (cliente);NÃO;SIM;por modelo;SIM;por token;por plano;A_VERIFICAR_F0;
+P10;OpenRouter;gateway;Bearer;SIM;SIM;SIM;SIM (cliente);NÃO;SIM;por modelo;por modelo;por modelo;por modelo;A_VERIFICAR_F0;preço e política variam por modelo
+P11;Ollama Local;local;nenhuma;PARCIAL (por modelo);SIM;POR MODELO;SIM (cliente);SIM;SIM;por modelo;POR MODELO;zero;hardware;A_VERIFICAR_F0;tool calling depende do modelo
+P12;Ollama Cloud;local/cloud;API key;PARCIAL;SIM;POR MODELO;SIM;SIM;SIM;por modelo;POR MODELO;por token;plano;A_VERIFICAR_F0;
+P13;Groq;API compatível;Bearer;SIM;SIM;NÃO;SIM;NÃO;SIM;por modelo;SIM;por token;por plano;A_VERIFICAR_F0;
+P14;Qwen / DashScope;API compatível;API key;SIM;SIM;SIM;SIM;NÃO;SIM;por modelo;SIM;por token;por plano;A_VERIFICAR_F0;modo compatível tem subconjunto
+P15;xAI;API compatível;Bearer;SIM;SIM;SIM;SIM;NÃO;SIM;por modelo;SIM;por token;por plano;A_VERIFICAR_F0;
+P16;Mistral;API compatível;Bearer;SIM;SIM;SIM;SIM;NÃO;SIM;por modelo;NÃO;por token;por plano;A_VERIFICAR_F0;
+P17;NVIDIA NIM;API compatível;Bearer;SIM;SIM;SIM;SIM;NÃO;SIM;por modelo;SIM;por token;por plano;A_VERIFICAR_F0;catálogo amplo
+P18;Cerebras;API compatível;Bearer;SIM;SIM;NÃO;SIM;NÃO;SIM;por modelo;SIM;por token;por plano;A_VERIFICAR_F0;
+P19;Together AI;API compatível;Bearer;SIM;SIM;SIM;SIM;NÃO;SIM;por modelo;SIM;por token;por plano;A_VERIFICAR_F0;
+P20;Fireworks AI;API compatível;Bearer;SIM;SIM;SIM;SIM;NÃO;SIM;por modelo;SIM;por token;por plano;A_VERIFICAR_F0;
+P21;Hugging Face;API compatível;Bearer;PARCIAL;SIM;SIM;SIM;NÃO;SIM;por modelo;POR MODELO;por token;por plano;A_VERIFICAR_F0;inferência e roteamento variam
+P22;LM Studio;local;nenhuma;PARCIAL;SIM;POR MODELO;SIM (cliente);SIM;SIM;por modelo;POR MODELO;zero;hardware;A_VERIFICAR_F0;servidor local compatível
+P23;llama.cpp server;local;opcional;PARCIAL;SIM;POR MODELO;SIM (cliente);SIM;SIM;por modelo;POR MODELO;zero;hardware;A_VERIFICAR_F0;
+P24;LiteLLM;gateway;configurável;SIM;SIM;SIM;SIM;NÃO;SIM;por modelo;SIM;por provedor;por provedor;A_VERIFICAR_F0;normaliza protocolos
+P25;Azure OpenAI;cloud API;API key ou identidade gerenciada;SIM;SIM;SIM;SIM;NÃO;SIM;por modelo;SIM;por token;por cota;A_VERIFICAR_F0;deploy name por modelo
+P26;AWS Bedrock;cloud API;credencial AWS / IAM;SIM;SIM;SIM;SIM;NÃO;SIM;por modelo;SIM;por token;por cota;A_VERIFICAR_F0;assinatura SigV4
+P27;Google Vertex AI;cloud API;service account / ADC;SIM;SIM;SIM;SIM;NÃO;SIM;por modelo;SIM;por token;por cota;A_VERIFICAR_F0;OAuth de serviço
+P28;Endpoint OpenAI-compatible;compatível;baseURL + chave;CONFIGURÁVEL;CONFIGURÁVEL;CONFIGURÁVEL;SIM;NÃO;SIM;declarado;declarado;declarado;declarado;VERIFICADO (classe);capacidades descobertas, não presumidas
+P29;Endpoint Anthropic-compatible;compatível;baseURL + chave + headers;CONFIGURÁVEL;CONFIGURÁVEL;CONFIGURÁVEL;SIM;NÃO;SIM;declarado;declarado;declarado;declarado;VERIFICADO (classe);
+P30;Provedor personalizado;plugin;definida pelo plugin;declarado;declarado;declarado;declarado;declarado;declarado;declarado;declarado;declarado;declarado;VERIFICADO (contrato);manifesto obrigatório

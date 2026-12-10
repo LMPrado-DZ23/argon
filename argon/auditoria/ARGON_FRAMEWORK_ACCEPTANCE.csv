@@ -1,0 +1,21 @@
+﻿ID;Stack;Tipo;Comando de dev;Padrão de rota;Critério de aceite;Detecção;Prontidão;Homologado;Fase
+FW01;Vite + React;SPA;script dev + porta;rota por history;paint+console limpo;package.json/lockfile + assinatura de arquivo;probe tripla;NÃO;F3
+FW02;Next.js;meta;script dev;app/pages router;rota dinâmica resolve;package.json/lockfile + assinatura de arquivo;probe tripla;NÃO;F3
+FW03;Vue 3;SPA;script dev;vue-router;paint+console limpo;package.json/lockfile + assinatura de arquivo;probe tripla;NÃO;F3
+FW04;Nuxt;meta;script dev;file-based routing;rota dinâmica resolve;package.json/lockfile + assinatura de arquivo;probe tripla;NÃO;F3
+FW05;Angular;SPA;script dev;angular router;paint+console limpo;package.json/lockfile + assinatura de arquivo;probe tripla;NÃO;F3
+FW06;Svelte/SvelteKit;SPA/meta;script dev;svelte routing;paint+console limpo;package.json/lockfile + assinatura de arquivo;probe tripla;NÃO;F3
+FW07;Astro;meta;script dev;file-based routing;ilhas hidratam;package.json/lockfile + assinatura de arquivo;probe tripla;NÃO;F3
+FW08;HTML estático;estático;servidor embutido;arquivo = rota;serve index e assets;package.json/lockfile + assinatura de arquivo;probe tripla;NÃO;F3
+FW09;Express;backend;script start;rotas Express;health responde;package.json/lockfile + assinatura de arquivo;probe tripla;NÃO;F10
+FW10;Fastify;backend;script start;rotas Fastify;health responde;package.json/lockfile + assinatura de arquivo;probe tripla;NÃO;F10
+FW11;NestJS;backend;script start;controllers;health responde;package.json/lockfile + assinatura de arquivo;probe tripla;NÃO;F10
+FW12;FastAPI;backend;venv + uvicorn;rotas OpenAPI;/docs abre;package.json/lockfile + assinatura de arquivo;probe tripla;NÃO;F10
+FW13;Django;backend;manage.py runserver;urls.py;admin abre;package.json/lockfile + assinatura de arquivo;probe tripla;NÃO;F10
+FW14;Flask;backend;flask run;blueprints;health responde;package.json/lockfile + assinatura de arquivo;probe tripla;NÃO;F10
+FW15;Laravel;backend;php artisan serve;routes/web.php;página responde;package.json/lockfile + assinatura de arquivo;probe tripla;NÃO;F10
+FW16;Go net/http;backend;go run;mux;health responde;package.json/lockfile + assinatura de arquivo;probe tripla;NÃO;F10
+FW17;Rust axum;backend;cargo run;router;health responde;package.json/lockfile + assinatura de arquivo;probe tripla;NÃO;F10
+FW18;.NET ASP.NET;backend;dotnet run;controllers;health responde;package.json/lockfile + assinatura de arquivo;probe tripla;NÃO;F10
+FW19;Docker Compose;multi-serviço;docker compose up;serviços mapeados;3 serviços saudáveis;package.json/lockfile + assinatura de arquivo;probe tripla;NÃO;F10
+FW20;Expo (web);mobile-web;expo start --web;expo-router;bundle web carrega;package.json/lockfile + assinatura de arquivo;probe tripla;NÃO;F10

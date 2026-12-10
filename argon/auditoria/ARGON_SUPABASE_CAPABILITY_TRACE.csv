@@ -1,0 +1,30 @@
+﻿ID;Ferramenta;Capacidade;Classe de risco;Feature;Rollback possível?;Dry-run;Aprovação;Teste;Status
+SB01;supabase_projects;listar projetos alcançáveis;leitura;F-SB-01;PARCIAL;N/A;POLÍTICA;T-supabase_projects;PLANNED
+SB02;supabase_link;vincular projeto ao workspace;escrita local;F-SB-02;SIM;N/A;POLÍTICA;T-supabase_link;PLANNED
+SB03;supabase_save_link;persistir vínculo;escrita local;F-SB-02;SIM;N/A;POLÍTICA;T-supabase_save_link;PLANNED
+SB04;supabase_clear_link;remover vínculo;escrita local;F-SB-02;SIM;N/A;POLÍTICA;T-supabase_clear_link;PLANNED
+SB05;supabase_schema;ler tabelas/colunas/RLS/policies;leitura;F-SB-03;PARCIAL;N/A;POLÍTICA;T-supabase_schema;PLANNED
+SB06;supabase_read_sql;SQL somente leitura;leitura;F-SB-04;PARCIAL;N/A;POLÍTICA;T-supabase_read_sql;PLANNED
+SB07;supabase_apply_sql;SQL de escrita em transação;escrita externa;F-SB-05;PARCIAL;SIM;SIM;T-supabase_apply_sql;PLANNED
+SB08;supabase_auth_config;ler config de Auth;leitura;F-SB-06;PARCIAL;N/A;POLÍTICA;T-supabase_auth_config;PLANNED
+SB09;supabase_update_auth;alterar config de Auth;escrita externa;F-SB-06;PARCIAL;SIM;SIM;T-supabase_update_auth;PLANNED
+SB10;supabase_list_users;listar usuários;leitura;F-SB-06;PARCIAL;N/A;POLÍTICA;T-supabase_list_users;PLANNED
+SB11;supabase_create_user;criar usuário sem senha;escrita externa;F-SB-06;PARCIAL;SIM;SIM;T-supabase_create_user;PLANNED
+SB12;supabase_update_user_profile;alterar metadados públicos;escrita externa;F-SB-06;PARCIAL;SIM;SIM;T-supabase_update_user_profile;PLANNED
+SB13;supabase_set_user_password;definir senha em janela isolada;escrita externa;F-SB-06;PARCIAL;SIM;SIM;T-supabase_set_user_password;PLANNED
+SB14;supabase_ban_user;banir/desbanir;escrita externa;F-SB-06;PARCIAL;SIM;SIM;T-supabase_ban_user;PLANNED
+SB15;supabase_delete_user;apagar usuário (irreversível);irreversível;F-SB-06;NÃO;N/A;SIM;T-supabase_delete_user;PLANNED
+SB16;supabase_project_keys;URL + chave publicável;leitura;F-SB-10;PARCIAL;N/A;POLÍTICA;T-supabase_project_keys;PLANNED
+SB17;supabase_buckets;listar buckets;leitura;F-SB-07;PARCIAL;N/A;POLÍTICA;T-supabase_buckets;PLANNED
+SB18;supabase_bucket_save;criar/alterar bucket;escrita externa;F-SB-07;PARCIAL;SIM;SIM;T-supabase_bucket_save;PLANNED
+SB19;supabase_bucket_delete;apagar bucket vazio;escrita externa;F-SB-07;PARCIAL;SIM;SIM;T-supabase_bucket_delete;PLANNED
+SB20;supabase_list_objects;listar objetos;leitura;F-SB-07;PARCIAL;N/A;POLÍTICA;T-supabase_list_objects;PLANNED
+SB21;supabase_upload_object;enviar arquivo;escrita externa;F-SB-07;PARCIAL;SIM;SIM;T-supabase_upload_object;PLANNED
+SB22;supabase_download_object;baixar arquivo;leitura;F-SB-07;PARCIAL;N/A;POLÍTICA;T-supabase_download_object;PLANNED
+SB23;supabase_delete_objects;apagar até 100 objetos;irreversível;F-SB-07;NÃO;N/A;SIM;T-supabase_delete_objects;PLANNED
+SB24;supabase_functions;listar Edge Functions;leitura;F-SB-08;PARCIAL;N/A;POLÍTICA;T-supabase_functions;PLANNED
+SB25;supabase_deploy_function;publicar função;escrita externa;F-SB-08;PARCIAL;SIM;SIM;T-supabase_deploy_function;PLANNED
+SB26;supabase_delete_function;remover função;escrita externa;F-SB-08;PARCIAL;SIM;SIM;T-supabase_delete_function;PLANNED
+SB27;supabase_secret_names;listar nomes de secrets;leitura;F-SB-09;PARCIAL;N/A;POLÍTICA;T-supabase_secret_names;PLANNED
+SB28;supabase_delete_secrets;apagar secrets (irreversível);irreversível;F-SB-09;NÃO;N/A;SIM;T-supabase_delete_secrets;PLANNED
+SB29;supabase_request_secret;pedir segredo em janela isolada;escrita local;F-SB-09;SIM;N/A;POLÍTICA;T-supabase_request_secret;PLANNED

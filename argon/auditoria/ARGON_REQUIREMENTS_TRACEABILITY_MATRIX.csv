@@ -1,0 +1,97 @@
+﻿Req ID;Requisito;Tipo;Módulo de implementação;Teste de aceite;Artefato de evidência;Fase;Gate;Status;Origem
+F-PRJ-01;Criar projeto;PARITY_REQUIRED;packages/projects;T-F-PRJ-01;auditoria/evidencias/F-PRJ-01.json;F1;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-PRJ-02;Clonar repositório;PARITY_REQUIRED;packages/projects;T-F-PRJ-02;auditoria/evidencias/F-PRJ-02.json;F1;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-PRJ-03;Selecionar projeto;PARITY_REQUIRED;packages/projects;T-F-PRJ-03;auditoria/evidencias/F-PRJ-03.json;F1;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-PRJ-04;Renomear/remover;PARITY_REQUIRED;packages/projects;T-F-PRJ-04;auditoria/evidencias/F-PRJ-04.json;F1;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-PRJ-05;Rascunho de projeto;PARITY_REQUIRED;packages/projects;T-F-PRJ-05;auditoria/evidencias/F-PRJ-05.json;F1;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-PRJ-06;Definir modelo do projeto;PARITY_REQUIRED;packages/projects;T-F-PRJ-06;auditoria/evidencias/F-PRJ-06.json;F1;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-PRJ-07;Confiança do projeto;PARITY_REQUIRED;packages/projects;T-F-PRJ-07;auditoria/evidencias/F-PRJ-07.json;F1;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-CHT-01;Iniciar tarefa;PARITY_REQUIRED;packages/agent/task;T-F-CHT-01;auditoria/evidencias/F-CHT-01.json;F2;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-CHT-02;Cancelar tarefa;PARITY_REQUIRED;packages/agent/task;T-F-CHT-02;auditoria/evidencias/F-CHT-02.json;F2;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-CHT-03;Fila de tarefas;PARITY_REQUIRED;packages/agent/task;T-F-CHT-03;auditoria/evidencias/F-CHT-03.json;F2;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-CHT-04;Modos Conversar/Planejar/Construir;PARITY_REQUIRED;packages/agent/task;T-F-CHT-04;auditoria/evidencias/F-CHT-04.json;F2;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-CHT-05;Aprovação de ação;PARITY_REQUIRED;packages/agent/task;T-F-CHT-05;auditoria/evidencias/F-CHT-05.json;F2;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-CHT-06;Histórico de tarefas;PARITY_REQUIRED;packages/agent/task;T-F-CHT-06;auditoria/evidencias/F-CHT-06.json;F2;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-CHT-07;Restaurar tarefa;PARITY_REQUIRED;packages/agent/task;T-F-CHT-07;auditoria/evidencias/F-CHT-07.json;F2;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-CHT-08;Sons de comando;PARITY_REQUIRED;packages/agent/task;T-F-CHT-08;auditoria/evidencias/F-CHT-08.json;F2;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-CHT-09;Copiar resposta / abrir link;PARITY_REQUIRED;packages/agent/task;T-F-CHT-09;auditoria/evidencias/F-CHT-09.json;F2;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-AGT-01;Sessão retomável;PARITY_REQUIRED;packages/broker;T-F-AGT-01;auditoria/evidencias/F-AGT-01.json;F2/F7;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-AGT-02;Streaming de eventos;PARITY_REQUIRED;packages/broker;T-F-AGT-02;auditoria/evidencias/F-AGT-02.json;F2/F7;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-AGT-03;Broker de ferramentas;PARITY_REQUIRED;packages/broker;T-F-AGT-03;auditoria/evidencias/F-AGT-03.json;F2/F7;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-AGT-04;Checkpoints por ferramenta;PARITY_REQUIRED;packages/broker;T-F-AGT-04;auditoria/evidencias/F-AGT-04.json;F2/F7;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-AGT-05;Anexos;PARITY_REQUIRED;packages/broker;T-F-AGT-05;auditoria/evidencias/F-AGT-05.json;F2/F7;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-AGT-06;Skills do projeto;PARITY_REQUIRED;packages/broker;T-F-AGT-06;auditoria/evidencias/F-AGT-06.json;F2/F7;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-AGT-07;Compartilhar skills;PARITY_REQUIRED;packages/broker;T-F-AGT-07;auditoria/evidencias/F-AGT-07.json;F2/F7;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-PRV-01;Iniciar prévia;PARITY_REQUIRED;packages/preview;T-F-PRV-01;auditoria/evidencias/F-PRV-01.json;F3;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-PRV-02;Bounds do preview;PARITY_REQUIRED;packages/preview;T-F-PRV-02;auditoria/evidencias/F-PRV-02.json;F3;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-PRV-03;Navegar/voltar/recarregar;PARITY_REQUIRED;packages/preview;T-F-PRV-03;auditoria/evidencias/F-PRV-03.json;F3;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-PRV-04;Detecção de rotas;PARITY_REQUIRED;packages/preview;T-F-PRV-04;auditoria/evidencias/F-PRV-04.json;F3;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-PRV-05;Diagnóstico;PARITY_REQUIRED;packages/preview;T-F-PRV-05;auditoria/evidencias/F-PRV-05.json;F3;PARITY;PLANNED;INFERIDO
+F-PRV-06;Captura e capa;PARITY_REQUIRED;packages/preview;T-F-PRV-06;auditoria/evidencias/F-PRV-06.json;F3;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-PRV-07;Abrir no navegador;PARITY_REQUIRED;packages/preview;T-F-PRV-07;auditoria/evidencias/F-PRV-07.json;F3;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-PRV-08;Edição visual de textos;PARITY_REQUIRED;packages/preview;T-F-PRV-08;auditoria/evidencias/F-PRV-08.json;F3;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-GIT-01;Inicializar repositório;PARITY_REQUIRED;packages/git;T-F-GIT-01;auditoria/evidencias/F-GIT-01.json;F6;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-GIT-02;Revisar mudanças;PARITY_REQUIRED;packages/git;T-F-GIT-02;auditoria/evidencias/F-GIT-02.json;F6;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-GIT-03;Commit e envio;PARITY_REQUIRED;packages/git;T-F-GIT-03;auditoria/evidencias/F-GIT-03.json;F6;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-GIT-04;Publicar;PARITY_REQUIRED;packages/git;T-F-GIT-04;auditoria/evidencias/F-GIT-04.json;F6;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-GIT-05;Sincronizar;PARITY_REQUIRED;packages/git;T-F-GIT-05;auditoria/evidencias/F-GIT-05.json;F6;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-GIT-06;Histórico e versões;PARITY_REQUIRED;packages/git;T-F-GIT-06;auditoria/evidencias/F-GIT-06.json;F6;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-GIT-07;Restaurar versão;PARITY_REQUIRED;packages/git;T-F-GIT-07;auditoria/evidencias/F-GIT-07.json;F6;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-GIT-08;Favoritar versão;PARITY_REQUIRED;packages/git;T-F-GIT-08;auditoria/evidencias/F-GIT-08.json;F6;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-GIT-09;Auto-sync;PARITY_REQUIRED;packages/git;T-F-GIT-09;auditoria/evidencias/F-GIT-09.json;F6;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-GH-01;Conectar GitHub;PARITY_REQUIRED;packages/github;T-F-GH-01;auditoria/evidencias/F-GH-01.json;F6;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-GH-02;Contas e repositórios;PARITY_REQUIRED;packages/github;T-F-GH-02;auditoria/evidencias/F-GH-02.json;F6;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-GH-03;Vincular projeto;PARITY_REQUIRED;packages/github;T-F-GH-03;auditoria/evidencias/F-GH-03.json;F6;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-SB-01;Conectar Supabase;PARITY_REQUIRED;packages/backends/supabase;T-F-SB-01;auditoria/evidencias/F-SB-01.json;F8;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-SB-02;Vincular projeto Supabase;PARITY_REQUIRED;packages/backends/supabase;T-F-SB-02;auditoria/evidencias/F-SB-02.json;F8;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-SB-03;Ler schema;PARITY_REQUIRED;packages/backends/supabase;T-F-SB-03;auditoria/evidencias/F-SB-03.json;F8;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-SB-04;SQL de leitura;PARITY_REQUIRED;packages/backends/supabase;T-F-SB-04;auditoria/evidencias/F-SB-04.json;F8;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-SB-05;SQL de escrita;PARITY_REQUIRED;packages/backends/supabase;T-F-SB-05;auditoria/evidencias/F-SB-05.json;F8;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-SB-06;Auth e usuários;PARITY_REQUIRED;packages/backends/supabase;T-F-SB-06;auditoria/evidencias/F-SB-06.json;F8;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-SB-07;Storage;PARITY_REQUIRED;packages/backends/supabase;T-F-SB-07;auditoria/evidencias/F-SB-07.json;F8;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-SB-08;Edge Functions;PARITY_REQUIRED;packages/backends/supabase;T-F-SB-08;auditoria/evidencias/F-SB-08.json;F8;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-SB-09;Secrets;PARITY_REQUIRED;packages/backends/supabase;T-F-SB-09;auditoria/evidencias/F-SB-09.json;F8;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-SB-10;Capacidades e recuperação;PARITY_REQUIRED;packages/backends/supabase;T-F-SB-10;auditoria/evidencias/F-SB-10.json;F8;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-VOX-01;Ditar por voz;PARITY_REQUIRED;packages/voice;T-F-VOX-01;auditoria/evidencias/F-VOX-01.json;F9;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-SET-01;Configurações;PARITY_REQUIRED;packages/settings;T-F-SET-01;auditoria/evidencias/F-SET-01.json;F2;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-SET-02;Chave própria;PARITY_REQUIRED;packages/settings;T-F-SET-02;auditoria/evidencias/F-SET-02.json;F2;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-SET-03;Runtimes;PARITY_REQUIRED;packages/settings;T-F-SET-03;auditoria/evidencias/F-SET-03.json;F2;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-LIC-01;Licença;PARITY_REQUIRED;packages/licensing;T-F-LIC-01;auditoria/evidencias/F-LIC-01.json;F12;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-UPD-01;Atualização;PARITY_REQUIRED;packages/updater;T-F-UPD-01;auditoria/evidencias/F-UPD-01.json;F12;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-ADM-01;Administração;PARITY_REQUIRED;apps/admin (web);T-F-ADM-01;auditoria/evidencias/F-ADM-01.json;F12;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-SYS-01;Sincronização de entrada;PARITY_REQUIRED;packages/state;T-F-SYS-01;auditoria/evidencias/F-SYS-01.json;F5;PARITY;PLANNED;INFERIDO
+F-SYS-02;Eventos de projeto;PARITY_REQUIRED;packages/state;T-F-SYS-02;auditoria/evidencias/F-SYS-02.json;F5;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-SYS-03;Abas de preview retidas;PARITY_REQUIRED;packages/state;T-F-SYS-03;auditoria/evidencias/F-SYS-03.json;F5;PARITY;PLANNED;CONFIRMADO_ESTATICO
+F-SYS-04;Documento histórico;PARITY_REQUIRED;packages/state;T-F-SYS-04;auditoria/evidencias/F-SYS-04.json;F5;PARITY;PLANNED;CONFIRMADO_ESTATICO
+S01;Multi-runtime: 30 alvos de inferência;SUPERIORITY_REQUIRED;packages/runtime-*;T-S01;auditoria/evidencias/S01.json;F7;SUPERIORITY;PLANNED;PLANNED
+S02;Modelo local de primeira classe;SUPERIORITY_REQUIRED;packages/runtime-local;T-S02;auditoria/evidencias/S02.json;F7;SUPERIORITY;PLANNED;PLANNED
+S03;Isolamento real (processo+fs+rede+credencial);SUPERIORITY_REQUIRED;packages/sandbox;T-S03;auditoria/evidencias/S03.json;F3;SUPERIORITY;PLANNED;PLANNED
+S04;Prontidão tripla do dev server;SUPERIORITY_REQUIRED;packages/preview/probe;T-S04;auditoria/evidencias/S04.json;F3;SUPERIORITY;PLANNED;PLANNED
+S05;EgressGuard + SSRF/DNS rebinding;SUPERIORITY_REQUIRED;packages/netpolicy;T-S05;auditoria/evidencias/S05.json;F3;SUPERIORITY;PLANNED;PLANNED
+S06;Diagnóstico tipado alimentando o agente;SUPERIORITY_REQUIRED;packages/diagnostics;T-S06;auditoria/evidencias/S06.json;F3;SUPERIORITY;PLANNED;PLANNED
+S07;Edição visual genérica (8 operações);SUPERIORITY_REQUIRED;packages/visual-edit;T-S07;auditoria/evidencias/S07.json;F4;SUPERIORITY;PLANNED;PLANNED
+S08;Snapshot visual e diff de pixels;SUPERIORITY_REQUIRED;packages/visual-regression;T-S08;auditoria/evidencias/S08.json;F5;SUPERIORITY;PLANNED;PLANNED
+S09;Time-travel código+preview;SUPERIORITY_REQUIRED;packages/checkpoints;T-S09;auditoria/evidencias/S09.json;F5;SUPERIORITY;PLANNED;PLANNED
+S10;Checkpoint robusto e concorrente;SUPERIORITY_REQUIRED;packages/checkpoints;T-S10;auditoria/evidencias/S10.json;F5;SUPERIORITY;PLANNED;PLANNED
+S11;Pré-flight de deploy;SUPERIORITY_REQUIRED;packages/deploy/preflight;T-S11;auditoria/evidencias/S11.json;F10;SUPERIORITY;PLANNED;PLANNED
+S12;Deploy multi-plataforma com rollback;SUPERIORITY_REQUIRED;packages/deploy;T-S12;auditoria/evidencias/S12.json;F10;SUPERIORITY;PLANNED;PLANNED
+S13;Testes de navegador gerados por tarefa;SUPERIORITY_REQUIRED;packages/testing/playwright;T-S13;auditoria/evidencias/S13.json;F10;SUPERIORITY;PLANNED;PLANNED
+S14;Acessibilidade automática no preview;SUPERIORITY_REQUIRED;packages/testing/a11y;T-S14;auditoria/evidencias/S14.json;F10;SUPERIORITY;PLANNED;PLANNED
+S15;Orquestração DZ23 (subagentes, goal, memória);SUPERIORITY_REQUIRED;packages/orchestration;T-S15;auditoria/evidencias/S15.json;F11;SUPERIORITY;PLANNED;PLANNED
+S16;Extensibilidade MCP/skills/plugins;SUPERIORITY_REQUIRED;packages/extensions;T-S16;auditoria/evidencias/S16.json;F11;SUPERIORITY;PLANNED;PLANNED
+S17;Instalador assinado e menor (medido);SUPERIORITY_REQUIRED;tools/release;T-S17;auditoria/evidencias/S17.json;F12;SUPERIORITY;PLANNED;PLANNED
+S18;Admin fora do cliente;SUPERIORITY_REQUIRED;apps/admin;T-S18;auditoria/evidencias/S18.json;F12;SUPERIORITY;PLANNED;PLANNED
+S19;Observabilidade de custo/latência/sucesso;SUPERIORITY_REQUIRED;packages/telemetry;T-S19;auditoria/evidencias/S19.json;F2;SUPERIORITY;PLANNED;PLANNED
+S20;i18n + temas + reduced-motion;SUPERIORITY_REQUIRED;packages/ui;T-S20;auditoria/evidencias/S20.json;F1;SUPERIORITY;PLANNED;PLANNED
+S21;Workspace isolado (worktrees) para paralelismo;SUPERIORITY_REQUIRED;packages/workspaces;T-S21;auditoria/evidencias/S21.json;F11;SUPERIORITY;PLANNED;PLANNED
+S22;Fallback automático com reconciliação;SUPERIORITY_REQUIRED;packages/recovery;T-S22;auditoria/evidencias/S22.json;F7;SUPERIORITY;PLANNED;PLANNED
+S23;Goal durável multi-restart;SUPERIORITY_REQUIRED;packages/goal;T-S23;auditoria/evidencias/S23.json;F11;SUPERIORITY;PLANNED;PLANNED
+S24;Preview full-stack multi-serviço;SUPERIORITY_REQUIRED;packages/preview/orchestrator;T-S24;auditoria/evidencias/S24.json;F3;SUPERIORITY;PLANNED;PLANNED
+S25;Framework adapters com homologação;SUPERIORITY_REQUIRED;packages/frameworks;T-S25;auditoria/evidencias/S25.json;F3;SUPERIORITY;PLANNED;PLANNED
+S26;Banco multi-provedor;SUPERIORITY_REQUIRED;packages/backends;T-S26;auditoria/evidencias/S26.json;F8;SUPERIORITY;PLANNED;PLANNED
+S27;Importação de projeto existente com auditoria;SUPERIORITY_REQUIRED;packages/import;T-S27;auditoria/evidencias/S27.json;F1;SUPERIORITY;PLANNED;PLANNED
+S28;Modo offline completo;SUPERIORITY_REQUIRED;packages/runtime-local;T-S28;auditoria/evidencias/S28.json;F7;SUPERIORITY;PLANNED;PLANNED
+S29;Perfis de segurança por projeto;SUPERIORITY_REQUIRED;packages/sandbox/policy;T-S29;auditoria/evidencias/S29.json;F3;SUPERIORITY;PLANNED;PLANNED
+S30;Diff semântico e revisão assistida;SUPERIORITY_REQUIRED;packages/diff;T-S30;auditoria/evidencias/S30.json;F5;SUPERIORITY;PLANNED;PLANNED
+S31;Telemetria opt-in com painel do enviado;SUPERIORITY_REQUIRED;packages/telemetry;T-S31;auditoria/evidencias/S31.json;F12;SUPERIORITY;PLANNED;PLANNED
+S32;Recuperação de desastre do workspace;SUPERIORITY_REQUIRED;packages/checkpoints/rebuild;T-S32;auditoria/evidencias/S32.json;F5;SUPERIORITY;PLANNED;PLANNED

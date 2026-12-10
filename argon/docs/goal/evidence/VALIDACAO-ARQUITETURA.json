@@ -1,0 +1,76 @@
+{
+ "check": "VALIDACAO-ARQUITETURA",
+ "resultados": [
+  {
+   "check": "zero dependências inexistentes e zero violações de fase",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "zero ciclos (ordenação topológica)",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "ordem publicada tem 50 módulos",
+   "ok": true,
+   "detalhe": "50"
+  },
+  {
+   "check": "dependências aparecem antes dos dependentes",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "caminho usa apenas arestas reais do grafo de fases",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "soma mínima confere",
+   "ok": true,
+   "detalhe": "130 dd"
+  },
+  {
+   "check": "soma máxima confere",
+   "ok": true,
+   "detalhe": "174 dd"
+  },
+  {
+   "check": "esforço total 271–363 independe do caminho",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "96 requisitos cobertos por módulo único",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "detecta dependência inexistente",
+   "ok": true,
+   "detalhe": "M01: dependência inexistente M99"
+  },
+  {
+   "check": "detecta implementação de fase posterior",
+   "ok": true,
+   "detalhe": "M01 (F1) depende de M43 (F12) como implementação"
+  },
+  {
+   "check": "detecta ciclo",
+   "ok": true,
+   "detalhe": "M23 (F0) depende de M22 (F2) como implementação"
+  },
+  {
+   "check": "detecta ordem topológica invertida",
+   "ok": true,
+   "detalhe": "ordem invertida: M06 aparece depois de M01"
+  },
+  {
+   "check": "detecta caminho inventado",
+   "ok": true,
+   "detalhe": "salto sem dependência: F5 → F12"
+  }
+ ],
+ "veredito": "PASS"
+}

@@ -1,0 +1,205 @@
+{
+ "check": "VALIDACAO-V3.2",
+ "data": "2026-12-10T08:04:15-0300",
+ "total": 39,
+ "pass": 39,
+ "fail": 0,
+ "veredito": "PASS",
+ "resultados": [
+  {
+   "check": "plano V3.2 presente e versionado",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "goal V3.2 presente e versionado",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "goal depende do plano V3.2",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "plano: não concede autorização",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "goal: não concede autorização",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "start: não concede autorização",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "start: PARTE 0 antes das demais",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "start: limites financeiros",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "start: revalidação com teto de 8h",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "start: baseline de escopo",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "start: git/checkpoint",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "start: revisão independente",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "dependências: mapeamento D→B",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "gates: 6 gates e G6 separado",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "esforço 271–363 no plano",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "caminho crítico 130–174 no plano",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "estado: gate PENDING e sem autorização",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "estado: contadores zerados",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "96 requisitos (64+32)",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "sem referência de execução a V3.0_COMPLETO_10_DE_10",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "sem referência de execução a V2_COMPLETO",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "geração do painel",
+   "ok": true,
+   "detalhe": "    mapa req→tarefa: 96 únicos, 0 duplicados, 0 órfãos"
+  },
+  {
+   "check": "sem erro de JS na página",
+   "ok": true,
+   "detalhe": "título=Painel Argon"
+  },
+  {
+   "check": "18 seções renderizadas",
+   "ok": true,
+   "detalhe": "agora,fases,rastreio,provedores,frameworks,supabase,seguranca,bench,entrega,cronograma,tarefas-status,agentes,checkpoints,testes,modulos,decisoes,riscos,linha"
+  },
+  {
+   "check": "contagem requisitos = 96",
+   "ok": true,
+   "detalhe": "96"
+  },
+  {
+   "check": "contagem provedores = 30",
+   "ok": true,
+   "detalhe": "30"
+  },
+  {
+   "check": "contagem frameworks = 20",
+   "ok": true,
+   "detalhe": "20"
+  },
+  {
+   "check": "contagem supabase = 29",
+   "ok": true,
+   "detalhe": "29"
+  },
+  {
+   "check": "contagem checkpoints = 0",
+   "ok": true,
+   "detalhe": "0"
+  },
+  {
+   "check": "contagem testes = 0",
+   "ok": true,
+   "detalhe": "0"
+  },
+  {
+   "check": "contagem modulos = 50",
+   "ok": true,
+   "detalhe": "50"
+  },
+  {
+   "check": "busca de requisitos filtra",
+   "ok": true,
+   "detalhe": "8 visíveis"
+  },
+  {
+   "check": "busca de fases filtra",
+   "ok": true,
+   "detalhe": "1 fases"
+  },
+  {
+   "check": "CSS de impressão presente",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "check": "links de evidência presentes",
+   "ok": true,
+   "detalhe": "9"
+  },
+  {
+   "check": "export JSON gera payload",
+   "ok": true,
+   "detalhe": "121859 bytes"
+  },
+  {
+   "check": "tema alternável",
+   "ok": true,
+   "detalhe": "Tema: sistema"
+  },
+  {
+   "check": "gerador não quebra sem a matriz de homologação",
+   "ok": true,
+   "detalhe": "aviso: matriz ausente (ARGON_PROVIDER_HOMOLOGATION.csv); se��o correspondente fica vazia"
+  },
+  {
+   "check": "painel marca ausência em vez de inventar",
+   "ok": true,
+   "detalhe": ""
+  }
+ ]
+}

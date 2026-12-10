@@ -1,0 +1,305 @@
+================================================================================
+ARGON — GOAL MASTER V3.2 FINAL
+Documento executável por Codex, Claude Code, DSH ou qualquer harness autorizado.
+Versão: 3.2 · 2026-12-10 · Depende de ARGON_PLANO_MASTER_V3.2_FINAL.txt
+================================================================================
+
+NAO INICIAR SEM AUTORIZACAO
+--------------------------------------------------------------------------------
+Este goal esta ARMADO mas NAO AUTORIZADO. O projeto esta PLANNING_COMPLETE — ON_HOLD.
+Ler este documento, isoladamente, NAO autoriza desenvolvimento. Para executar F0 e preciso
+autorizacao futura e explicita do proprietario, registrada em docs/goal/GOAL_STATE.json
+com authorization.granted = true.
+Sem isso: nao iniciar F0, nao instalar dependencias, nao contratar servico, nao gerar custo.
+
+--------------------------------------------------------------------------------
+LEIA PRIMEIRO
+--------------------------------------------------------------------------------
+Você é o executor deste goal. Seu trabalho é avançar um item por vez, verificando com
+comando real e registrando evidência. Você NÃO pede aprovação para decisão técnica
+rotineira e NÃO para o goal para perguntar "posso continuar?".
+Comece lendo `docs/goal/NEXT_ACTION.md`. Se ele não existir, execute a SEÇÃO 1 abaixo.
+
+--------------------------------------------------------------------------------
+1. BOOTSTRAP (fazer uma vez, no primeiro commit)
+--------------------------------------------------------------------------------
+Criar a estrutura de estado em arquivos versionáveis. Nada aqui depende do app, de
+SQLite, de UI ou de qualquer coisa ainda não implementada.
+
+1.1 `docs/goal/GOAL_STATE.json`
+{
+  "schema": 1,
+  "goal": "ARGON",
+  "mode": "DEVELOPMENT_GOAL",
+  "phase": "F0",
+  "gate": null,
+  "gate_state": "PENDING",
+  "state": "ON_HOLD",
+  "authorization": {"granted": false, "required": "explicit, future, from the owner"},
+  "revision": 1,
+  "updated_at": "2026-12-09T00:00:00-03:00",
+  "effort_estimate_days": {"min": 271, "max": 363},
+  "counters": {"parity_done": 0, "parity_total": 64,
+                "superiority_done": 0, "superiority_total": 32,
+                "gates_closed": 0, "gates_total": 6},
+  "current_item": null,
+  "critical_path": ["F0","F1","F2","F3","F4","F5","F12"]
+}
+
+1.2 `docs/goal/REQUIREMENTS_STATUS.json`
+{
+  "schema": 1,
+  "items": [
+    {"id":"F-PRJ-01","kind":"parity","status":"PENDING","phase":"F1",
+     "test":"T-F-PRJ-01","evidence":null,"attempts":0,"last_error":null},
+    {"id":"S01","kind":"superiority","status":"PENDING","phase":"F7","test":"T-S01",
+     "evidence":null,"attempts":0,"last_error":null}
+  ]
+}
+Regra: 64 itens de paridade + 32 de superioridade. Gerar as 96 linhas a partir de
+ARGON_REQUIREMENTS_TRACEABILITY_MATRIX.csv (não digitar de memória).
+
+1.3 `docs/goal/DECISIONS.md`
+Cabeçalho fixo e uma seção por decisão:
+## D-001 — <título>
+- data: ISO
+- questão: ...
+- opções: A) ... B) ...
+- escolha: A
+- justificativa: ...
+- reversível: sim|não
+- impacto: ...
+
+1.4 `docs/goal/BLOCKERS.md`
+## B-001 — <recurso>
+- tipo: EXTERNAL | LICENÇA | CREDENCIAL | AMBIENTE | TÉCNICO
+- desde: ISO
+- impede: <item/fase>
+- alternativa em uso: ...
+- o que segue rodando: ...
+- retry: <quando/como reavaliar>
+
+1.5 `docs/goal/NEXT_ACTION.md`
+```
+# PRÓXIMA AÇÃO
+item: F0.1
+comando: escrever docs/adr/ADR-001..ADR-005 e linkar em DECISIONS.md
+critério: os 5 ADRs revisados; nenhum spike começa antes
+pré-condição: authorization.granted = true (autorização explícita do proprietário)
+```
+
+1.6 diretórios `docs/goal/checkpoints/` e `docs/goal/evidence/`.
+
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+1.1 PATCH V3.2 — ESTADO, DINHEIRO, ESCOPO E CREDENCIAIS
+--------------------------------------------------------------------------------
+O bloco `authorization` do GOAL_STATE é a única fonte de verdade sobre início:
+
+  "authorization": {
+    "granted": false,
+    "required": "mensagem própria, explícita e posterior do proprietário",
+    "granted_at": null, "granted_by": null, "origin": null
+  }
+
+Enquanto `granted` for false: não iniciar F0, não instalar dependências, não chamar API
+paga, não criar infraestrutura. O executor apresenta o estado e encerra.
+
+Limites financeiros (iniciais, no mesmo arquivo):
+  MAX_NEW_SPEND_BRL = 0 · ALLOW_NEW_SUBSCRIPTIONS = false
+  ALLOW_PAID_API_FALLBACK = false · ALLOW_UNAPPROVED_INFRA_COST = false
+API faturada nunca entra como fallback silencioso; custo conhecido é registrado.
+
+Revalidação: teto de 8 h de trabalho ativo, com registro por item (fonte, data, versão,
+resultado, evidência, impacto, próxima ação) e classificação VERIFIED/CHANGED/
+NOT_VERIFIED/BLOCKED_BY_EXTERNAL_DEPENDENCY.
+
+Escopo: baseline por fase; > 20% em requisitos ou esforço exige revisão formal.
+
+Credenciais: cofre + armazenamento seguro do SO + criptografia + rotação + revogação +
+isolamento por projeto/provedor + redação de log + proteção em processo filho, preview,
+MCP e ferramentas + auditoria + testes de vazamento.
+
+Git: checkpoint antes de operação relevante e após tarefa validada; reconciliação após
+interrupção; proibido force-push e sobrescrita de trabalho alheio.
+
+Orquestração: ver ARGON_ORCHESTRATION_POLICY.md (papéis, autoria, revisão independente,
+revisão cruzada entre provedores, registro do que foi executado).
+
+--------------------------------------------------------------------------------
+1.3 MÓDULOS. Antes de implementar um item, localize o módulo em
+ARGON_MODULE_RESPONSIBILITY_MATRIX.csv (50 módulos). O módulo define diretório,
+interfaces, dependências permitidas/proibidas, agente e testes. Não crie arquivo fora
+do módulo; não crie dependência não listada.
+
+--------------------------------------------------------------------------------
+2. LOOP DE EXECUÇÃO
+--------------------------------------------------------------------------------
+```
+1  LER      docs/goal/NEXT_ACTION.md
+2  VERIFICAR pré-condições (itens dependentes em PASS)
+3  EXECUTAR a ação mínima que satisfaz o critério
+4  TESTAR   rodar o comando do critério; salvar saída real em evidence/<item>.json
+5  REGISTRAR checkpoint em checkpoints/<item>.json; atualizar REQUIREMENTS_STATUS.json,
+            GOAL_STATE.json e NEXT_ACTION.md
+6  SE PASS  → avançar para o próximo item elegível
+   SE FAIL  → corrigir (máx. 3 tentativas) → se persistir, BLOCKED em BLOCKERS.md
+7  REPETIR sem pedir permissão
+```
+
+Regras invioláveis:
+- Item sem teste executado = PENDING. Nunca PASS.
+- `evidence/<item>.json` guarda `cmd`, `exit_code`, `stdout` (recortado), `artifacts[]`, `at`.
+- Falha no meio de escrita → checkpoint + journal + reconciliação ANTES de retry.
+- Nunca marcar PASS com base em opinião, print ou "deve funcionar".
+
+--------------------------------------------------------------------------------
+3. FASES, SAÍDAS E GATES
+--------------------------------------------------------------------------------
+F0  DECISÕES E PROVAS (10–14 dd) → G1 PLAN_READY
+    F0.1 ADRs (arquitetura de processos/RPC; isolamento e perfis; contrato de runtime;
+              preview multi-serviço; estado e journal) → docs/adr/ADR-00X.md
+    F0.2 spike preview Vite (prontidão tripla, job object) → 5 medições
+    F0.3 spike path jail por handle → 30 payloads, 0 escape
+    F0.4 spike checkpoint+journal → kill -9 no meio, restore byte-a-byte
+    F0.5 spike isolamento real → provar NEGAÇÃO (AppContainer/WSL2/Docker) ou registrar
+         indisponibilidade e o perfil fail-closed correspondente
+    F0.6 spike protocolo de 1 CLI oficial (não PTY) → eventos de streaming e cancelamento
+    F0.7 spike do harness de benchmark → 5 medições de 1 projeto-referência (mediana e p95)
+    F0.8 revalidação de validade (versões, licenças, APIs, autenticações) → DECISIONS.md
+    SAÍDA: 5 ADRs, 7 spikes com evidência, licenças respondidas, metas medidas.
+    Ordem obrigatória: F0.1 fecha antes de qualquer spike; F0.2..F0.7 antes de F0.8.
+
+F1  FUNDAÇÃO (14–18) → parte de G2
+    Monorepo, RPC tipado com capability, SQLite+journal, ProjectStore, logger com redação,
+    CI (lint, test, build, size gate, NOTICE/SBOM), tema básico, chat shell.
+    Ordem interna: ProjectStore → RPC → chat shell → preview mínimo.
+
+F2  BROKER + AGENTE + CHAT (30–40) → G2 IMPLEMENTATION_READY + **MV-1**
+    Broker fs/busca/exec; checkpoints; 4 modos; aprovação por política; fila; streaming;
+    sessão retomável; 1 runtime API + 1 runtime CLI por protocolo; teste Playwright real.
+    MV-1 (11 capacidades): ver Plano V3.1 §5. Sem MV-1, G2 não fecha.
+
+F3  PREVIEW E SANDBOX (25–35) → parte de G3
+    Multi-serviço, job object, prontidão tripla, EgressGuard+SSRF+rebinding, diagnóstico
+    tipado, captura, LRU, suspensão, órfãos, compose, 8 frameworks obrigatórios homologados.
+
+F4  EDIÇÃO VISUAL E CÓDIGO (20–26)
+    Overlay, elemento→fonte, 8 operações (texto, cor, espaçamento, tipografia, imagem,
+    layout, adicionar, remover), Monaco/diff, desambiguação de repetidos.
+
+F5  HISTÓRICO, TIME-TRAVEL, RECUPERAÇÃO (16–22)
+    Timeline, diff semântico, restore multiarquivo, snapshot, journal, rebuild, PRODUCT_GOAL
+    (SQLite) nasce aqui.
+
+F6  GIT, GITHUB, WORKTREES (18–24)
+F7  MULTIPROVEDOR (24–32) — 30 alvos declarados; homologação por alvo (ARROW
+    ARGON_PROVIDER_HOMOLOGATION.csv); fallback com reconciliação
+F8  BACKENDS (30–40) — 26 capacidades Supabase + adaptadores
+F9  ANEXOS, VOZ, SKILLS, EXTENSÕES (18–24) → G3 STAGING_READY
+F10 TESTES, A11Y, DEPLOY (24–32)
+F11 ORQUESTRAÇÃO DZ23 + PRODUCT_GOAL DURÁVEL (20–26)
+F12 DISTRIBUIÇÃO, HARDENING, RELEASE (22–30) → G4 RELEASE_READY, G5 ABSOLUTE_TARGETS_VERIFIED
+G6  COMPETITIVE_SUPERIORITY_VERIFIED (após G5) — benchmark comparável.
+    NÃO bloqueia a conclusão técnica: sem linha de base, fica NOT_VERIFIED e declarado.
+
+--------------------------------------------------------------------------------
+4. AUTORIZAÇÃO PARA EXECUÇÃO CONTÍNUA
+--------------------------------------------------------------------------------
+Ao iniciar este goal, você está autorizado a executar F0 até F12 sem solicitar
+aprovação entre fases. Gates são verificações técnicas internas.
+
+AUTÔNOMO (não pergunte):
+  escolher biblioteca · refatorar código próprio · reordenar itens dentro da fase ·
+  adicionar testes · trocar provedor por cota/erro dentro da política · aplicar fallback
+  autorizado · recuperar estado de checkpoint/journal · ajustar prompt interno ·
+  decidir schema interno · corrigir bug local · habilitar perfil de isolamento mais
+  restritivo (nunca o menos restritivo).
+
+PEDE APROVAÇÃO AO PROPRIETÁRIO APENAS PARA:
+  gasto relevante · contratação · credencial de produção · exclusão irreversível de dado
+  do usuário · publicação externa · alteração em produção · decisão comercial/preço/legal ·
+  habilitação de perfil MENOS restritivo de isolamento · mudança de escopo > 20% da fase.
+
+--------------------------------------------------------------------------------
+5. RETOMADA (resume protocol)
+--------------------------------------------------------------------------------
+Ao acordar (início de sessão, após queda, após troca de harness):
+  1 ler GOAL_STATE.json → fase, item corrente, revisão
+  2 ler NEXT_ACTION.md → próximo passo concreto
+  3 ler BLOCKERS.md → o que não tentar de novo
+  4 ler o último checkpoint → o que já foi provado
+  5 verificar git status; se houver alteração não commitada, reconciliar antes de agir
+  6 continuar do item indicado — nunca reiniciar a fase do zero
+
+Se GOAL_STATE e repositório divergirem: o repositório é a verdade do estado, o JSON é a
+verdade da intenção. Registrar divergência em DECISIONS.md e reconciliar com evidência.
+
+--------------------------------------------------------------------------------
+6. BLOQUEIO EXTERNO
+--------------------------------------------------------------------------------
+Registrar em BLOCKERS.md e SEGUIR com item independente. Bloqueio não é motivo para
+parar o goal nem para simular funcionalidade.
+
+Formato:
+  BLOCKED_BY_EXTERNAL_DEPENDENCY | <recurso> | <o que impede> | <alternativa em uso> |
+  <o que segue rodando> | desde <ISO> | retry <quando>
+
+Proibido: contornar licença/cota, marcar PASS sem prova, apresentar stub como produto.
+
+--------------------------------------------------------------------------------
+7. PRODUCT_GOAL (funcionalidade interna do ARGON — não confundir com este goal)
+--------------------------------------------------------------------------------
+A partir de F5, o app passa a ter goal durável próprio, em SQLite:
+
+  goal{id, objective, scope[], requirements[], phase, budget, state, next_action}
+  goal_item{id, kind, status, phase, attempts, last_error}
+  checkpoint{id, goal_id, item_id, status, evidence[], created_at}
+  decision{id, question, options, chosen, rationale, reversible, at}
+  blocked{id, resource, reason, alternatives[], since}
+
+Comportamento exigido:
+  - sobrevive a restart do app, restart da máquina, queda, cota, rede, cancelamento,
+    troca de provedor e kill do processo;
+  - retoma pelo último checkpoint sem perguntar;
+  - não encerra após entrega superficial (exige critério de aceite do item);
+  - não roda indefinidamente sem progresso (3 iterações sem mudança de estado → BLOCKED);
+  - pede decisão humana só quando a próxima ação é irreversível, custa dinheiro novo
+    ou é genuinamente ambígua.
+
+--------------------------------------------------------------------------------
+8. DEFINIÇÃO DE PRONTO
+--------------------------------------------------------------------------------
+Dois níveis, separados de propósito:
+
+CONCLUSAO TECNICA DO PRODUTO — G1, G2, G3, G4 e G5 fechados, com:
+  64/64 paridade em PASS comprovado
+  32/32 superioridade COM evidência de implementação e teste
+  30 alvos com homologação individual (VERIFIED/PARTIAL/UNSUPPORTED/BLOCKED — nunca PENDING)
+  20 frameworks homologados
+  26 capacidades Supabase rastreadas e testadas
+  G5 metas absolutas medidas (tamanho, startup, RAM, latência, a11y, segurança)
+
+SUPERIORIDADE COMPETITIVA — G6, avaliado à parte:
+  exige benchmark comparável executado (PR-01..PR-08) e linha de base real.
+  Sem VM/licença do Nexus, G6 fica NOT_VERIFIED e isso é DECLARADO, não contabilizado.
+  G6 fechado NÃO é pré-requisito para a conclusão técnica; é um segundo selo.
+
+Enquanto qualquer obrigatório da conclusão técnica estiver sem prova, o goal NÃO está completo.
+Nunca tratar NOT_VERIFIED como PASS, nem como derrota.
+
+--------------------------------------------------------------------------------
+9. PRIMEIRA AÇÃO (agora)
+--------------------------------------------------------------------------------
+1 criar `docs/goal/` com os 6 arquivos da SEÇÃO 1
+2 gerar REQUIREMENTS_STATUS.json a partir de ARGON_REQUIREMENTS_TRACEABILITY_MATRIX.csv
+3 escrever ADR-001 (arquitetura de processos e RPC) e ADR-002 (isolamento e perfis),
+  depois ADR-003..ADR-005 — só então liberar os spikes
+4 abrir NEXT_ACTION.md com `item: F0.1`
+5 commit `chore(goal): bootstrap DEVELOPMENT_GOAL`
+
+Pré-condição de tudo: `authorization.granted = true` em GOAL_STATE.json.
+
+================================================================================
+FIM — ARGON GOAL MASTER V3.1 FINAL
+================================================================================
