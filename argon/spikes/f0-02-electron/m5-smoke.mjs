@@ -74,7 +74,9 @@ const runScenario = async (mode) => {
   }
   const expectedGraceful = mode === "graceful";
   if (expectedGraceful && exit.code !== 0) throw new Error(`Electron graceful exit failed: ${JSON.stringify(exit)}; stderr=${stderr}`);
-  if (!expectedGraceful && exit.code === 0 && exit.signal === null) throw new Error(`Electron crash scenario exited cleanly: ${JSON.stringify(exit)}`);
+  if (!expectedGraceful && (exit.code !== 4294930435 || exit.signal !== null)) {
+    throw new Error(`Electron crash scenario did not produce the expected Windows crash exit: ${JSON.stringify(exit)}`);
+  }
   return { mode, electronExit: exit, parentPid: treeEvent.parentPid, childPid: treeEvent.childPid, childAliveAfterClose: cleanup.childAlive, descendantsAfterClose: cleanup.descendants, cleanupPollMs: 2000, cleanup: "PASS" };
 };
 
