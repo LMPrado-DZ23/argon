@@ -1,9 +1,9 @@
 # PROXIMA ACAO
 
-item: F0 fechamento / G1
-titulo: Consolidar evidências F0.2–F0.8, revisar branches e decidir G1
-estado_anterior: F0.1 PASS; F0.2–F0.4/F0.6/F0.7 PARTIAL; F0.5 BLOCKED; F0.8 PARTIAL; evidências agora materializadas nesta branch de consolidação
-evidencias: evidence/F0-01.json, evidence/F0-02.json, evidence/F0-03.json, evidence/F0-04.json, evidence/F0-05.json, evidence/F0-06.json, evidence/F0-07.json, evidence/F0-08.json
-criterio: todas as evidências têm comandos reais, checkpoints válidos, branches limpas e nenhuma alegação PASS sem prova
-limite: G1 não fecha com lacuna crítica; não iniciar F1; não fazer push/merge sem revisão e autorização externa pontual
-proximo: apresentar ao proprietário o relatório independente com G1 BLOCKED/NOT_READY; não iniciar F1; qualquer nova execução deve atacar uma lacuna técnica específica em branch argon/f0-<item>
+item: F0.2–F0.8 / retomada técnica autorizada
+titulo: Preparar ambiente gratuito e resolver provas técnicas pendentes pela causa raiz
+estado_anterior: G1 BLOCKED/NOT_READY historicamente; autorização integral recebida em 2026-12-13; F0 reaberta para implementação técnica controlada
+evidencias: argon/docs/goal/evidence/AUTHORIZATION-CONTINUITY-2026-12-13.md, argon/docs/goal/evidence/F0-G1-INDEPENDENT-REVIEW.md, argon/docs/goal/evidence/F0-01.json, argon/docs/goal/evidence/F0-02.json, argon/docs/goal/evidence/F0-03.json, argon/docs/goal/evidence/F0-04.json, argon/docs/goal/evidence/F0-05.json, argon/docs/goal/evidence/F0-06.json, argon/docs/goal/evidence/F0-07.json, argon/docs/goal/evidence/F0-08.json
+criterio: cada fatia técnica tem Definition of Ready, implementação mínima, comando real, saída salva, checkpoint atualizado e revisão independente antes de promoção de estado
+limite: R$ 0; dependências gratuitas locais permitidas; sem produção, publicação externa, push não aprovado, credencial de terceiros ou operação destrutiva
+proximo: executar preflight de Node/npm/Electron/SQLite/Playwright/Docker, fixar versões/procedência/licenças e abrir a primeira fatia técnica em branch argon/f0-<item>
