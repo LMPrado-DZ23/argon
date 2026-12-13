@@ -2,7 +2,18 @@
 
 - Revisor: Aristotle (agente independente; não autor da alteração)
 - Escopo: harness journal, smoke Electron SQLite, logs detalhados e rastreabilidade.
-- Veredito: `PARTIAL`.
+- Veredito: `PARTIAL — bloqueado para promoção`.
+
+## Recheck atual revisado
+
+Após a revisão inicial, o recheck atual foi reconciliado: o resumo histórico foi marcado como não autoritativo, `better_sqlite3_electron_packaged_smoke` passou a `HISTORICAL_PASS_NOT_REPRODUCED_CURRENTLY`, e a frase ambígua do bloqueio foi removida.
+
+- `node:sqlite` padrão: PASS.
+- `better-sqlite3` padrão: FAIL com utility sem stdout/stderr.
+- journal: PASS, 15/15.
+- ambos os comandos `--no-sandbox`: FAIL com utility sem saída.
+
+O estado final continua `PARTIAL`; nenhum binding é promovido a PASS com base na evidência histórica não reproduzida.
 
 ## Resultado
 

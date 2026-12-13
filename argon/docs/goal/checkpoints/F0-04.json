@@ -2,16 +2,16 @@
   "fase": "F0",
   "item": "F0-04",
   "status": "PARTIAL",
-  "data": "2026-12-13T11:00:00-03:00",
+  "data": "2026-12-13T23:20:00-03:00",
   "objetivo": "Provar a definição mínima de checkpoint + journal com interrupções determinísticas reduzidas, restauração byte-a-byte, reconciliação, outbox e resultado sintético.",
-  "feito": "Harness versionado com node:sqlite/DatabaseSync, WAL + synchronous=FULL, três pontos de interrupção e 15 execuções; todas terminaram com journal terminal, outbox de reconciliação, integrity_check ok e árvore restaurada byte-a-byte. Smoke better-sqlite3/Electron também passou.",
+  "feito": "Harness versionado com node:sqlite/DatabaseSync, WAL + synchronous=FULL, três pontos de interrupção e 15 execuções; todas terminaram com journal terminal, outbox de reconciliação, integrity_check ok e árvore restaurada byte-a-byte. Recheck atual: node:sqlite padrão passou; better-sqlite3 e ambos os comandos --no-sandbox falharam com utility sem saída.",
   "evidencia": "argon/docs/goal/evidence/F0-04.json",
   "isolamento": {
     "processo": "filho local separado por spawnSync; interrupções determinísticas com exit controlado",
     "filesystem": "diretório temporário local; fixtures criadas e removidas ao fim; nenhum arquivo de projeto do usuário",
     "rede": "não usada",
     "credencial": "nenhuma; somente bytes sintéticos locais",
-    "perfil": "checkpoint/journal harness uses node:sqlite locally; Electron utilityProcess smoke and better-sqlite3 packaged smoke PASS; rebuild-from-source/ABI reproducibility NOT_TESTED"
+    "perfil": "checkpoint/journal harness uses node:sqlite locally; current Electron utilityProcess results are mixed and better-sqlite3 is not promoted; rebuild-from-source/ABI reproducibility NOT_TESTED"
   },
   "nao_provado": [
     "rebuild-from-source de better-sqlite3 no Electron 45 (Visual Studio ausente)",
@@ -29,17 +29,17 @@
     "Resultado sintético fica no outbox e só é considerado reconciliado após status terminal e resumo."
   ],
   "bloqueios": [
-    "G-D1 de rebuild/ABI reproduzível depende de toolchain Electron 45 e permanece NOT_TESTED; o smoke do binding prebuilt empacotado está PASS.",
+    "G-D1 de rebuild/ABI reproduzível depende de toolchain Electron 45 e permanece NOT_TESTED; o smoke prebuilt histórico não foi reproduzido no recheck atual.",
     "F0.4 não fecha G1 isoladamente; F0.1 e demais fatias continuam governando o gate."
   ],
   "proximo": "Preservar o smoke test empacotado como PASS; resolver o rebuild-from-source quando houver toolchain autorizada e continuar as demais lacunas de F0.4/G1.",
-  "better_sqlite3_electron_packaged_smoke": "PASS",
+  "better_sqlite3_electron_packaged_smoke": "HISTORICAL_PASS_NOT_REPRODUCED_CURRENTLY",
   "electron_rebuild_from_source": "NOT_TESTED",
   "followup_evidence": ["argon/docs/goal/evidence/F0-04-CHECKPOINT-JOURNAL-2026-12-13.log", "argon/docs/goal/evidence/F0-04-BETTER-SQLITE3-ELECTRON-2026-12-13.log", "argon/docs/goal/evidence/F0-04-RECHECK-2026-12-13.log", "argon/docs/goal/evidence/F0-04-UTILITY-DIAGNOSTIC-2026-12-13.log", "argon/docs/goal/evidence/F0-04-CI-REMEDIATION-2026-12-13.log"],
   "independent_review": {"status": "PARTIAL", "evidence": "argon/docs/goal/evidence/F0-04-INDEPENDENT-REVIEW-LATEST-2026-12-13.md", "reviewer": "Aristotle", "commit_reviewed": "ff52ccb"},
-  "source_commit": "argon/f0-04-sqlite@ae87291+35d98e6 (journal harness); better-sqlite3 smoke @b951fa3",
-  "recheck_evidence": "argon/docs/goal/evidence/F0-04-RECHECK-CURRENT-2026-12-13.log",
+  "source_commit": "argon/f0-04-sqlite@be6f7fb; current recheck evidence recorded after prior smoke claims",
+  "recheck_evidence": "argon/docs/goal/evidence/F0-04-RECHECK-LATEST-2026-12-13.log",
   "diagnostic_evidence": "argon/docs/goal/evidence/F0-04-UTILITY-DIAGNOSTIC-2026-12-13.log",
-  "recheck_result": "PARTIAL; diagnostic follow-up observed intermittent node:sqlite no-sandbox utility exit code 0 with empty stdout/stderr (1/5 in sample), while sandbox mode, better-sqlite3 and journal pass. Rebuild-from-source and full ADR-005 matrix remain NOT_TESTED",
+  "recheck_result": "PARTIAL; current default node:sqlite passed, default better-sqlite3 failed with empty utility output, journal passed 15/15, and both current --no-sandbox invocations failed with empty utility output. Historical conflicting evidence requires exact invocation reconciliation; rebuild-from-source and full ADR-005 matrix remain NOT_TESTED",
   "sandbox_compatibility_evidence": "argon/docs/goal/evidence/F0-04-RECHECK-LATEST-2026-12-13.log"
 }
