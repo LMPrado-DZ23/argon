@@ -8,6 +8,18 @@ let child;
 const run = async () => {
   await app.whenReady();
   child = utilityProcess.fork(path.join(root, "m5-utility.mjs"), [], { stdio: "pipe" });
+  await new Promise((resolve, reject) => {
+    let output = "";
+    const timer = setTimeout(() => reject(new Error("utility ready timeout")), 5000);
+    child.stdout?.on("data", (chunk) => {
+      output += chunk.toString();
+      if (output.includes("utility-ready")) {
+        clearTimeout(timer);
+        resolve();
+      }
+    });
+    child.once("error", reject);
+  });
   console.log(JSON.stringify({ event: "tree-ready", parentPid: process.pid, childPid: child.pid }));
   setTimeout(() => app.quit(), 1000);
 };

@@ -14,6 +14,20 @@ const processRows = async () => {
   return Array.isArray(parsed) ? parsed : [parsed];
 };
 
+const waitForCleanup = async (parentPid, childPid, timeoutMs = 2000) => {
+  const deadline = Date.now() + timeoutMs;
+  let rows = [];
+  while (Date.now() < deadline) {
+    rows = await processRows();
+    const descendants = descendantsOf(rows, parentPid).filter((pid) => pid !== process.pid);
+    const childAlive = rows.some((row) => Number(row.ProcessId) === Number(childPid));
+    if (!childAlive && descendants.length === 0) return { childAlive, descendants };
+    await new Promise((resolve) => setTimeout(resolve, 50));
+  }
+  const descendants = descendantsOf(rows, parentPid).filter((pid) => pid !== process.pid);
+  return { childAlive: rows.some((row) => Number(row.ProcessId) === Number(childPid)), descendants };
+};
+
 const descendantsOf = (rows, rootPid) => {
   const children = new Map();
   for (const row of rows) {
@@ -46,9 +60,8 @@ const exit = await new Promise((resolve, reject) => {
   child.once("exit", (code, signal) => resolve({ code, signal }));
 });
 const treeEvent = JSON.parse(stdout.trim().split(/\r?\n/).find((line) => line.includes("tree-ready")));
-const afterRows = await processRows();
-const remainingDescendants = descendantsOf(afterRows, treeEvent.parentPid).filter((pid) => pid !== process.pid);
-const childStillAlive = afterRows.some((row) => Number(row.ProcessId) === Number(treeEvent.childPid));
+const cleanup = await waitForCleanup(treeEvent.parentPid, treeEvent.childPid);
+const { childAlive: childStillAlive, descendants: remainingDescendants } = cleanup;
 if (exit.code !== 0) throw new Error(`Electron exited ${JSON.stringify(exit)}; stderr=${stderr}`);
 if (childStillAlive || remainingDescendants.length) {
   throw new Error(`owned processes remained after close: child=${treeEvent.childPid} alive=${childStillAlive}; descendants=${remainingDescendants.join(",")}`);
@@ -60,5 +73,6 @@ console.log(JSON.stringify({
   childPid: treeEvent.childPid,
   childAliveAfterClose: childStillAlive,
   descendantsAfterClose: remainingDescendants,
+  cleanupPollMs: 2000,
   cleanup: "PASS",
 }));
