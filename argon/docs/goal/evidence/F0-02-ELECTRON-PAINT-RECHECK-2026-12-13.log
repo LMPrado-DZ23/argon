@@ -34,3 +34,6 @@ COMMAND_9: npm run check (from spikes/f0-02-electron)
 RESULT_9: EXIT 0; admission PASS; lint PASS; typecheck PASS; 275 tests PASS; roadmap 131 tests PASS; MJS gate 8 tests PASS; Next.js production build PASS; worker build PASS.
 COMMAND_10: npm run check after diagnostic fail-closed fix (HEAD 9b6ae7f)
 RESULT_10: EXIT 0; admission PASS; lint PASS; typecheck PASS; 280 tests PASS; roadmap 131 tests PASS; MJS gate 8 tests PASS; Next.js production build PASS; worker build PASS.
+COMMAND_11: npm run m5:smoke (executed twice at HEAD 93be825)
+RESULT_11: EXIT 0 on both runs; utility-ready handshake observed; childAliveAfterClose=false; descendantsAfterClose=[]; cleanupPollMs=2000; cleanup=PASS.
+INTERPRETATION_11: M5 graceful-close contract is independently reviewed as PASS for the reproduced Electron→utilityProcess scenario. Crash/forced-exit cleanup remains NOT_PROVEN.

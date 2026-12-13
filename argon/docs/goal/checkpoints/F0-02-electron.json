@@ -16,6 +16,7 @@
     "capture_page_auxiliary": "PASS",
     "save_to_repaint_hmr_synthetic": "PASS",
     "diagnostic_contract_synthetic": "PASS",
+    "process_tree_graceful_close": "PASS",
     "electron_permission_api": "NOT_PROVEN",
     "standalone_node_permission_compatibility": "PASS"
   },
@@ -27,12 +28,12 @@
     "argon/docs/goal/evidence/F0-02-CI-REMEDIATION-2026-12-13.log",
     "argon/docs/goal/evidence/F0-02-WEBCONTENTSVIEW-EXPERIMENT-2026-12-13.log"
   ],
-  "next": "executar o probe de diagnóstico real em ambiente local controlado; integrar HMR ao preview real com WebContentsView/CDP; provar M5 árvore completa após crash/fechamento; Electron permission API permanece não disponível",
+  "next": "executar o probe de diagnóstico real em ambiente local controlado; integrar HMR ao preview real com WebContentsView/CDP; provar M5 após crash/encerramento forçado; Electron permission API permanece não disponível",
   "recheck_evidence": "argon/docs/goal/evidence/F0-02-RECHECK-2026-12-13.log",
   "source_commit": "argon/f0-02-electron@469a21e"
   ,"independent_review": {
     "status": "PARTIAL",
-    "evidence": "argon/docs/goal/evidence/F0-02-INDEPENDENT-REVIEW-DIAGNOSTICS-2026-12-13.md",
+    "evidence": "argon/docs/goal/evidence/F0-02-INDEPENDENT-REVIEW-PROCESS-TREE-2026-12-13.md",
     "reviewer": "McClintock",
     "commit_reviewed": "469a21e"
   }
