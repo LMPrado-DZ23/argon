@@ -13,7 +13,7 @@ export interface SandboxDiagnostics {
 }
 
 // Run inside the sandbox. Fixed loopback address; never fetch a user-provided URL from the host.
-const probeScript = String.raw`
+export const probeScript = String.raw`
 import { open } from 'node:fs/promises';
 let log = '';
 try {

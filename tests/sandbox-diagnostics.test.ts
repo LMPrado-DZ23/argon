@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { inspectSandbox } from '../lib/sandbox/diagnostics';
+import { createServer } from 'node:http';
+import { spawn } from 'node:child_process';
+import { inspectSandbox, probeScript } from '../lib/sandbox/diagnostics';
 
 const providerWith = (stdout: string, result: Partial<{ success: boolean; exitCode: number; stderr: string }> = {}) => ({
   runCommand: async () => ({ success: true, exitCode: 0, stdout, stderr: '', ...result }),
@@ -55,4 +57,30 @@ test('sandbox diagnostics fail closed when the provider command rejects', async 
   assert.deepEqual({ status: result.status, success: result.success, hasErrors: result.hasErrors }, {
     status: 'unavailable', success: false, hasErrors: null,
   });
+});
+
+test('the real diagnostic probe reports a local healthy HTTP endpoint', async () => {
+  const server = createServer((_request, response) => {
+    response.writeHead(200, { 'content-type': 'text/html' });
+    response.end('<!doctype html><title>fixture</title>');
+  });
+  await new Promise<void>((resolve, reject) => {
+    server.once('error', reject);
+    server.listen(5173, '127.0.0.1', () => resolve());
+  });
+  try {
+    const child = spawn(process.execPath, ['--input-type=module', '-e', probeScript], { stdio: ['ignore', 'pipe', 'pipe'] });
+    let stdout = '';
+    let stderr = '';
+    child.stdout.on('data', (chunk) => { stdout += chunk.toString(); });
+    child.stderr.on('data', (chunk) => { stderr += chunk.toString(); });
+    const exit = await new Promise<{ code: number | null; signal: NodeJS.Signals | null }>((resolve, reject) => {
+      child.once('error', reject);
+      child.once('exit', (code, signal) => resolve({ code, signal }));
+    });
+    assert.deepEqual(exit, { code: 0, signal: null }, stderr);
+    assert.deepEqual(JSON.parse(stdout.trim()), { httpStatus: 200, errors: [] });
+  } finally {
+    await new Promise<void>((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
+  }
 });
