@@ -1,0 +1,8 @@
+DATE: 2026-12-13
+BRANCH: argon/f0-05-isolation
+SOURCE_COMMIT: d505a0f
+DISCOVERY: docker image inspect node:22-alpine -> node@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a; Docker Server 29.9.3.
+COMMAND: node --check argon/spikes/f0-05-container-runner.mjs; node argon/spikes/f0-05-container-runner.mjs --project .f0-work/f0-05-recheck --probe argon/spikes/f0-05-container-probe.mjs
+RESULT: EXIT 0; image pinned by digest; --init enabled; read_outside=ENOENT; write_outside=ENOENT; project_write=PASS; network_none=TypeError; secret_env=ABSENT; pid=7.
+CLEANUP: explicit host-side node fs.rmSync removed .f0-work/f0-05-recheck; runner itself does not delete fixture directories.
+LIMIT: N4/N6/N8/N9, AppContainer/N7, WSL, daemon/kernel isolation and ARGON runner integration remain NOT_TESTED.

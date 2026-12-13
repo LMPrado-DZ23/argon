@@ -1,0 +1,8 @@
+DATE: 2026-12-13
+BRANCH: argon/f0-04-checkpoint-journal
+SOURCE_COMMIT: 2f2f1af
+COMMAND: npm run check
+RESULT: EXIT 0; admission PASS; lint PASS; typecheck PASS; 275 tests PASS/0 fail; roadmap 131 PASS/0 fail; MJS suite 8 PASS; Next production/worker build PASS.
+COMMAND: node argon/spikes/f0-04-checkpoint-journal/run.mjs
+RESULT: EXIT 0; 16 cases; local protocol invariants PASS; adversarial terminal CONFLICT.
+LIMIT: this older F0.4 dependency environment reported 27 audit vulnerabilities; current F0.8 security branch independently reports audit 0. G-D1, full ADR-005 corpus and environmental matrix remain NOT_TESTED.

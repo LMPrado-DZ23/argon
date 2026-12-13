@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "item": "F0.8",
+  "branch": "argon/f0-08-dependency-security",
+  "status": "PARTIAL",
+  "source_commit": "argon/f0-08-dependency-security@b364a3d",
+  "evidence": "argon/docs/goal/evidence/F0-08-CI-AUDIT-RECHECK-2026-12-13.log",
+  "acceptance": {"audit": "PASS", "lint": "PASS", "typecheck": "PASS", "unit_and_roadmap": "PASS", "build": "PASS", "electron_packaging": "NOT_TESTED", "native_abi": "NOT_TESTED", "remote_ci": "NOT_TESTED"},
+  "independent_review": "PARTIAL; Electron/ABI, remote CI, license/provider matrices and production checks remain NOT_TESTED"
+}

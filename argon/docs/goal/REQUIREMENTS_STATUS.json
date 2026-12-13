@@ -10,7 +10,7 @@
   "F0.5": { "status": "PARTIAL", "closure": "self-verified; independent review PARTIAL; digest/--init recheck current", "evidence": "argon/docs/goal/evidence/F0-05-IMAGE-PIN-RECHECK-2026-12-13.log", "checkpoint": "argon/docs/goal/checkpoints/F0-05.json" },
   "F0.6": { "status": "PARTIAL", "closure": "self-verified", "evidence": "argon/docs/goal/evidence/F0-06.json", "checkpoint": "argon/docs/goal/checkpoints/F0-06.json" },
   "F0.7": { "status": "PARTIAL", "closure": "self-verified", "evidence": "argon/docs/goal/evidence/F0-07.json", "checkpoint": "argon/docs/goal/checkpoints/F0-07.json" },
-  "F0.8": { "status": "PARTIAL", "closure": "self-verified; independent review PARTIAL; audit/check current PASS", "evidence": "argon/docs/goal/evidence/F0-08-CI-AUDIT-RECHECK-2026-12-13.log", "checkpoint": "argon/docs/goal/checkpoints/F0-08-dependency-security.json" },
+  "F0.8": { "status": "PARTIAL", "closure": "self-verified; independent review PARTIAL; audit/check current PASS", "evidence": "argon/docs/goal/evidence/F0-08-CI-AUDIT-RECHECK-2026-12-13.log", "checkpoint": "argon/docs/goal/checkpoints/F0-08-dependency-security.json", "independent_review": "argon/docs/goal/evidence/F0-08-INDEPENDENT-REVIEW-CURRENT-2026-12-13.md" },
   "G1": { "status": "BLOCKED_INDEPENDENT_REVIEW_CURRENT", "evidence": "argon/docs/goal/evidence/F0-G1-INDEPENDENT-REVIEW-CURRENT-2026-12-13.md", "reviewed_head": "local F0.2-F0.8 heads plus b138491c4669a1dbd00d5d102e0952d031a7ad2b", "verdict": "G1 BLOCKED / PARTIAL; continuation and product removal confirmed, technical gaps remain" },
   "CONTINUATION": { "status": "AUTHORIZED", "evidence": "argon/docs/goal/evidence/AUTHORIZATION-CONTINUITY-2026-12-13.md" }
  },
