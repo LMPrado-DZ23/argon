@@ -6,7 +6,7 @@ import {ProjectError} from '../projects/store';
 import {authTokensSchema,emailSchema,type AuthTokens} from './types';
 export interface IdentityProviderConfig {url:string;publishableKey:string;allowLoopback?:boolean;}
 export interface ProviderUser {subject:string;email:string;name:string;}
-const userSchema=z.object({id:z.string().uuid(),email:emailSchema,email_confirmed_at:z.string().datetime(),is_anonymous:z.boolean().optional(),user_metadata:z.record(z.unknown()).optional()});
+const userSchema=z.object({id:z.string().uuid(),email:emailSchema,email_confirmed_at:z.string().datetime(),is_anonymous:z.boolean().optional(),user_metadata:z.record(z.string(),z.unknown()).optional()});
 /** Minimal server-side GoTrue adapter. No service-role key, browser SDK or localStorage session. */
 export class SupabaseIdentityProvider {
  readonly issuer:string;

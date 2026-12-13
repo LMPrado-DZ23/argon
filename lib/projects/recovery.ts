@@ -26,7 +26,7 @@ export function createRecoveryBudget(options:RecoveryOptions={}){
 }
 const digestSchema=z.string().regex(/^[a-f0-9]{64}$/);
 const manifestSchema=z.object({formatVersion:z.literal(1),schemaVersion:z.number().int().min(1),createdAt:z.string().datetime(),
- tables:z.record(z.object({rows:z.number().int().nonnegative(),digest:digestSchema}).strict()),
+ tables:z.record(z.string(),z.object({rows:z.number().int().nonnegative(),digest:digestSchema}).strict()),
  databaseDigest:digestSchema,ciphertextDigest:digestSchema,nonce:z.string().regex(/^[a-f0-9]{24}$/),tag:z.string().regex(/^[a-f0-9]{32}$/),mac:digestSchema}).strict();
 export type RecoveryManifest=z.infer<typeof manifestSchema>;
 const aad=Buffer.from('OpenLovable-Recovery-v1');
