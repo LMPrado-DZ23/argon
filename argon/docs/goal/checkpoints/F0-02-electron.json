@@ -36,8 +36,8 @@
   "source_commit": "argon/f0-02-electron@87fd0f2"
   ,"independent_review": {
     "status": "PARTIAL",
-    "evidence": "argon/docs/goal/evidence/F0-02-INDEPENDENT-REVIEW-PROCESS-TREE-PREHANDSHAKE-2026-12-13.md",
+    "evidence": "argon/docs/goal/evidence/F0-02-INDEPENDENT-REVIEW-HMR-CLEANUP-2026-12-13.md",
     "reviewer": "Aristotle",
-    "commit_reviewed": "6d6e483"
+    "commit_reviewed": "87fd0f2"
   }
 }
