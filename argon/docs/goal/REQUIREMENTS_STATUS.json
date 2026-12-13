@@ -1074,7 +1074,19 @@
    "test": "T-S32",
    "evidence": null,
    "attempts": 0,
-   "last_error": null
+    "last_error": null
+  },
+  {
+   "id": "F0-PRODUCT-REMOVAL",
+   "kind": "phase",
+   "titulo": "Remover rotas legadas de execução e código órfão",
+   "status": "PASS",
+   "phase": "F0",
+   "test": "npm run check",
+   "evidence": "evidence/F0-PRODUCT-REMOVAL.json",
+   "attempts": 1,
+   "last_error": null,
+   "verification": "self-verified"
   }
  ]
 }

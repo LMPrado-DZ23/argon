@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "item": "F0-PRODUCT-REMOVAL",
+  "status": "PASS",
+  "branch": "argon/f0-product-removal",
+  "commit": "HEAD (commit recorded by git at checkpoint verification)",
+  "acceptance": [
+    "As sete rotas de execução legadas não existem.",
+    "As páginas /builder e /generation não existem.",
+    "O clone não navega mais para /generation nem oferece ações legadas de clonagem.",
+    "A suíte e o build passam sem apagar testes não relacionados."
+  ],
+  "evidence": "argon/docs/goal/evidence/F0-PRODUCT-REMOVAL.json",
+  "verification": "self-verified"
+}

@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "item": "F0-PRODUCT-REMOVAL",
+  "title": "Remoção das rotas legadas de execução",
+  "status": "PASS",
+  "verification": "self-verified",
+  "branch": "argon/f0-product-removal",
+  "base": "origin/argon/dev@90802615493beef414e7262bc8a2756ade0505c6",
+  "scope": {
+    "removed_routes": [
+      "/api/run-command",
+      "/api/run-command-v2",
+      "/api/apply-ai-code",
+      "/api/apply-ai-code-stream",
+      "/api/install-packages",
+      "/api/install-packages-v2",
+      "/api/detect-and-install-packages"
+    ],
+    "removed_pages": ["/builder", "/generation"],
+    "removed_orphan": ["lib/morph-fast-apply.ts"],
+    "preserved": ["lib/projects/generation.ts", "lib/runs/", "lib/sandbox/"]
+  },
+  "commands": [
+    {"command": "npm ci --ignore-scripts", "result": "PASS; 646 packages audited; 27 existing audit findings"},
+    {"command": "git diff --check", "result": "PASS"},
+    {"command": "rg -n legacy route references in app components lib tests", "result": "PASS; no deleted route/page/orphan references"},
+    {"command": "npm run lint", "result": "PASS; eslint --max-warnings 0"},
+    {"command": "npm run typecheck", "result": "PASS"},
+    {"command": "npm test", "result": "PASS; 271 tests + 131 roadmap tests + 8 MJS tests"},
+    {"command": "npm run check", "result": "PASS; admission, lint, typecheck, tests, roadmap and Next build"}
+  ],
+  "saved_output": "argon/docs/goal/evidence/F0-PRODUCT-REMOVAL.check.log",
+  "not_tested": ["tests/e2e/", "npm run test:e2e"],
+  "known_risk": "npm ci reported 27 vulnerabilities inherited from the dependency tree; no audit fix was run.",
+  "created_at": "2026-12-12T00:00:00-03:00"
+}

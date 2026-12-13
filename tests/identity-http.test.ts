@@ -21,7 +21,6 @@ test('P05 HTTP uses opaque HttpOnly cookies, rejects CSRF and keeps operator cre
  const cookie=logged.headers.get('set-cookie')||'';assert.match(cookie,/HttpOnly/i);assert.match(cookie,/SameSite=Lax/i);
  assert.equal((await logged.text()).includes('fixture-access-'),false);assert.equal(cookie.includes('fixture-access-'),false);
  const current=await auth.GET(request('/api/auth',undefined,cookie.split(';')[0]));assert.equal((await current.json()).user.email,'alice@example.test');
- const legacy=await import('../lib/security/operator-access');assert.equal((await legacy.authorizeOperatorRequest(request('/api/run-command',{})))?.status,403);
  const logout=await auth.POST(request('/api/auth',{action:'logout'},cookie.split(';')[0]));assert.equal(logout.status,200);
  const expired=await auth.GET(request('/api/auth',undefined,cookie.split(';')[0]));assert.equal((await expired.json()).authenticated,false);
 });
