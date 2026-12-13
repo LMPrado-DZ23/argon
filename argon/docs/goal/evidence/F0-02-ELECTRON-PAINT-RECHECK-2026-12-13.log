@@ -30,3 +30,5 @@ INTERPRETATION_7: Save-by-atomic-replace propagated through Vite HMR from V1 to 
 COMMAND_8: .\node_modules\\.bin\\electron.cmd --no-sandbox hmr-smoke.mjs, executed twice consecutively after harness hardening
 RESULT_8: EXIT 0 on both runs; updatePaintCount=3 and captureChanged=true on both; fixture-restored marker emitted and source returned to V1 after each run.
 INTERPRETATION_8: HMR smoke is repeatable in the checkout and explicitly asserts updatePaintCount > 0; M3 remains PARTIAL because the synthetic proof uses capturePage plus update paint, not the full product preview/WebContentsView/CDP contract.
+COMMAND_9: npm run check (from spikes/f0-02-electron)
+RESULT_9: EXIT 0; admission PASS; lint PASS; typecheck PASS; 275 tests PASS; roadmap 131 tests PASS; MJS gate 8 tests PASS; Next.js production build PASS; worker build PASS.
