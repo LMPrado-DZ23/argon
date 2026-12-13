@@ -48,13 +48,17 @@ const exit = await new Promise((resolve, reject) => {
 const treeEvent = JSON.parse(stdout.trim().split(/\r?\n/).find((line) => line.includes("tree-ready")));
 const afterRows = await processRows();
 const remainingDescendants = descendantsOf(afterRows, treeEvent.parentPid).filter((pid) => pid !== process.pid);
+const childStillAlive = afterRows.some((row) => Number(row.ProcessId) === Number(treeEvent.childPid));
 if (exit.code !== 0) throw new Error(`Electron exited ${JSON.stringify(exit)}; stderr=${stderr}`);
-if (remainingDescendants.length) throw new Error(`owned descendants remained after close: ${remainingDescendants.join(",")}`);
+if (childStillAlive || remainingDescendants.length) {
+  throw new Error(`owned processes remained after close: child=${treeEvent.childPid} alive=${childStillAlive}; descendants=${remainingDescendants.join(",")}`);
+}
 
 console.log(JSON.stringify({
   electronExit: exit,
   parentPid: treeEvent.parentPid,
   childPid: treeEvent.childPid,
+  childAliveAfterClose: childStillAlive,
   descendantsAfterClose: remainingDescendants,
   cleanup: "PASS",
 }));
