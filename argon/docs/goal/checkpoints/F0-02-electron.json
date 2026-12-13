@@ -28,8 +28,8 @@
   "source_commit": "argon/f0-02-electron@0540f49"
   ,"independent_review": {
     "status": "PARTIAL",
-    "evidence": "argon/docs/goal/evidence/F0-02-INDEPENDENT-REVIEW-PACKAGED-2026-12-13.md",
+    "evidence": "argon/docs/goal/evidence/F0-02-INDEPENDENT-REVIEW-PAINT-2026-12-13.md",
     "reviewer": "Aristotle",
-    "commit_reviewed": "e996697"
+    "commit_reviewed": "bc2c288"
   }
 }
