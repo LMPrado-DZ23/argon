@@ -49,3 +49,10 @@ test('sandbox diagnostics reject more than twenty-one error records', async () =
   assert.equal(result.status, 'unavailable');
   assert.equal(result.hasErrors, null);
 });
+
+test('sandbox diagnostics fail closed when the provider command rejects', async () => {
+  const result = await inspectSandbox({ runCommand: async () => { throw new Error('transport lost'); } });
+  assert.deepEqual({ status: result.status, success: result.success, hasErrors: result.hasErrors }, {
+    status: 'unavailable', success: false, hasErrors: null,
+  });
+});
