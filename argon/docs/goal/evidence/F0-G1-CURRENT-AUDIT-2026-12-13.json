@@ -8,7 +8,7 @@
     "branches_clean": true,
     "pushes_or_merges_performed": false,
     "f0_1": {"branch": "argon/f0-01-adr-reconciliation", "head": "a9d134b", "status": "ACCEPTED_DOCUMENTARY_RUNTIME_PROOFS_PENDING"},
-    "product_removal": {"branch": "argon/f0-product-removal", "head": "8e9e4f1", "status": "PARTIAL", "local_check": "PASS", "remote_ci": "NOT_TESTED"},
+    "product_removal": {"branch": "argon/f0-product-removal", "head": "a8b3a28", "functional_head": "8e9e4f1", "status": "PARTIAL", "local_check": "PASS", "remote_ci": "NOT_TESTED"},
     "f0_2": {"branch": "argon/f0-02-electron", "head": "830686e", "status": "PARTIAL", "evidence": "20/20 HMR cycles normal and 20/20 retry; real product preview/provider/sandbox NOT_TESTED"},
     "f0_3": {"branch": "argon/f0-03-path-jail", "head": "6d61867", "status": "PARTIAL", "evidence": "Windows C: native fixture; D:/cross-platform/product writer NOT_TESTED"},
     "f0_4": {"branch": "argon/f0-04-checkpoint-journal", "head": "c376b76", "status": "PARTIAL", "evidence": "local journal invariants PASS; packaged Electron/full corpus/environment matrix NOT_TESTED"},
