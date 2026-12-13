@@ -12,6 +12,8 @@
     "utility_process_lifecycle": "PASS",
     "electron_packaging_win32_x64": "PASS",
     "packaged_runtime_smoke": "PASS",
+    "first_paint_event": "NOT_PROVEN",
+    "capture_page_auxiliary": "PASS",
     "electron_permission_api": "NOT_PROVEN",
     "standalone_node_permission_compatibility": "PASS"
   },
@@ -19,10 +21,11 @@
     "argon/docs/goal/evidence/F0-02-electron-run.log",
     "argon/docs/goal/evidence/F0-02-ELECTRON-2026-12-13.md",
     "argon/docs/goal/evidence/F0-02-ELECTRON-PACKAGED-2026-12-13.log"
+    ,"argon/docs/goal/evidence/F0-02-ELECTRON-PAINT-RECHECK-2026-12-13.log"
   ],
-  "next": "investigar isolamento compatível com Electron sem declarar N9 atendido; empacotamento win32/x64 e smoke test já comprovados",
+  "next": "investigar por que o evento webContents paint não ocorre neste ambiente; não substituir M2 por capturePage; M3/M4/M5 continuam não testados",
   "recheck_evidence": "argon/docs/goal/evidence/F0-02-RECHECK-2026-12-13.log",
-  "source_commit": "argon/f0-02-electron@6355e3c"
+  "source_commit": "argon/f0-02-electron@0540f49"
   ,"independent_review": {
     "status": "PARTIAL",
     "evidence": "argon/docs/goal/evidence/F0-02-INDEPENDENT-REVIEW-PACKAGED-2026-12-13.md",

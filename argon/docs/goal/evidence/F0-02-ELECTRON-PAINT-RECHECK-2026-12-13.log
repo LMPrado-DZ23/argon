@@ -1,0 +1,12 @@
+DATE: 2026-12-13
+BRANCH: argon/f0-02-electron
+SOURCE_COMMIT: 0540f49
+COMMAND_1: npm exec -- electron argon/spikes/f0-02-electron/main.mjs --no-sandbox
+RESULT_1: EXIT 1; renderer paint timeout after 10 seconds; no paint event was observed.
+COMMAND_2: npm exec -- electron argon/spikes/f0-02-electron/main.mjs
+RESULT_2: EXIT 1; renderer paint timeout after 10 seconds; no paint event was observed.
+COMMAND_3: npm exec -- electron argon/spikes/f0-02-electron/main.mjs --no-sandbox
+RESULT_3: EXIT 0; IPC pong, utilityExit.code=0, rendererErrors=[], paint.observed=false/timeout, capture.nonEmpty=true (784x535).
+INTERPRETATION: capturePage is auxiliary evidence that rendered content can be captured; it is not substituted for the required webContents paint event.
+STATUS: M2 first-paint event NOT_PROVEN; M3 save-to-repaint/HMR, M4 diagnostics, M5 complete crash/subprocess tree remain NOT_TESTED.
+LIMIT: Electron bundled Node permission API remains unavailable; permission checks report NOT_AVAILABLE.

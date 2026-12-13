@@ -7,10 +7,10 @@
   "feito": "Fixture react-ts com Vite 8.4.2 fixado; build PASS; Vite real iniciou em 5/5 com prontidão tripla; 20 escritas atômicas executadas. A tentativa inicial do Job Object falhou; o follow-up corrigiu o marshalling e passou 10/10, com aliveAfterJobClose=false.",
   "evidencia": "argon/docs/goal/evidence/F0-02.json",
   "isolamento": {"processo": "Job Object nativo configurado com KILL_ON_JOB_CLOSE; follow-up 10/10 com processo morto após fechamento", "filesystem": "fixture isolada; escritas apenas em src/App.tsx e temporários locais", "rede": "127.0.0.1 only", "credencial": "nenhuma lida ou usada", "perfil": "host; backend sandbox F0.5 não declarado"},
-  "nao_provado": ["M2 primeira pintura/CDP", "M3 save→repaint/HMR", "M4 diagnóstico de compilação", "M5 árvore completa de subprocessos após fechamento/crash do main", "Electron WebContentsView e backend sandbox"],
+  "nao_provado": ["M2 evento webContents paint/CDP; capturePage auxiliar passou, mas não substitui primeira pintura", "M3 save→repaint/HMR", "M4 diagnóstico de compilação", "M5 árvore completa de subprocessos após fechamento/crash do main", "Electron WebContentsView e backend sandbox"],
   "riscos": ["a prova cobre o processo Vite em host; ainda não cobre o crash do main Electron nem a árvore completa de subprocessos do preview"],
   "decisoes": ["não usar taskkill como substituto do requisito de Job Object", "não executar rotas legadas de execução", "não declarar PASS enquanto o critério binário completo do ADR-004 não for medido"],
   "bloqueios": ["M2/M4 dependem de Electron/WebContentsView/CDP não presentes nesta fixture mínima", "M3 HMR/repaint não foi instrumentado", "M5 ainda não cobre crash do main e árvore de subprocessos"],
-  "proximo": "Integrar a prova a um runner Electron/WebContentsView; medir HMR/repaint e diagnóstico para fechar M2/M3/M4/M5.",
+  "proximo": "Investigar o ambiente que impede o evento webContents paint; depois integrar WebContentsView/CDP, medir HMR/repaint e diagnóstico para fechar M2/M3/M4/M5.",
   "followup_evidence": "argon/docs/goal/evidence/F0-02-followup.log"
 }
