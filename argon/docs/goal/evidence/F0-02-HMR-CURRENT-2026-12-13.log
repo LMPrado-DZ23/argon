@@ -1,0 +1,14 @@
+
+> argon-f0-02-electron-spike@0.0.0 hmr:smoke
+> electron --no-sandbox hmr-smoke.mjs
+
+
+stage: module-loaded ready=false
+stage: app-ready
+stage: start-vite
+stage: vite-ready
+stage: page-loaded
+stage: initial-render
+stage: hmr-updated
+{"vite":"8.4.2","initialText":"ARGON-HMR-V1","updatedText":"ARGON-HMR-V2","initialPaintCount":2,"updatePaintCount":2,"initialCaptureNonEmpty":true,"updatedCaptureNonEmpty":true,"captureChanged":true,"atomicWrite":true}
+stage: fixture-restored

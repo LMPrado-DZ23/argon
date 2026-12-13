@@ -5,6 +5,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
+app.commandLine.appendSwitch("disable-gpu");
+app.setPath("userData", path.join(root, ".electron-user-data"));
 const fixture = path.join(root, "hmr-fixture");
 const sourcePath = path.join(fixture, "src", "main.js");
 const initialSource = `export const label = "ARGON-HMR-V1";
@@ -65,7 +67,19 @@ const atomicReplace = async (filePath, from, to) => {
   if (after === before) throw new Error(`marker not found: ${from}`);
   const temporary = `${filePath}.${process.pid}.tmp`;
   await writeFile(temporary, after, "utf8");
-  await rename(temporary, filePath);
+  let lastError;
+  for (let attempt = 0; attempt < 40; attempt += 1) {
+    try {
+      await rename(temporary, filePath);
+      return;
+    } catch (error) {
+      lastError = error;
+      const code = error?.code;
+      if (code !== "EPERM" && code !== "EBUSY") throw error;
+      await new Promise((resolve) => setTimeout(resolve, 50));
+    }
+  }
+  throw lastError;
 };
 
 let vite;
