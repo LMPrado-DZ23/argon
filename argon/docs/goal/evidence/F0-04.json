@@ -5,19 +5,20 @@
   "data": "2026-12-13T11:00:00-03:00",
   "comando": "npm exec -- electron argon/spikes/f0-04-sqlite/sqlite-main.mjs; npm exec -- electron argon/spikes/f0-04-sqlite/better-sqlite3-main.mjs",
   "exit_code": 0,
-  "saida": "node:sqlite em utilityProcess: Electron 45.7.0, WAL, durable=true, exit=0; better-sqlite3 em utilityProcess: Electron 45.7.0, WAL, durable=true, exit=0. Detalhes em F0-04-SQLITE-2026-12-13.md e F0-04-RECHECK-2026-12-13.log.",
+  "saida": "checkpoint-journal v2: 3 faults x 5 repetitions, 15 cases, allPass=true, restoredByteForByte=true, allJournalTerminal=true, allOutboxReconciled=true, allIntegrityChecksOk=true; node:sqlite e better-sqlite3 em Electron 45.7.0 também retornaram durable=true.",
   "artefatos": [
     "argon/spikes/f0-04-sqlite/sqlite-main.mjs",
     "argon/spikes/f0-04-sqlite/sqlite-utility.mjs",
     "argon/spikes/f0-04-sqlite/better-sqlite3-main.mjs",
     "argon/spikes/f0-04-sqlite/better-sqlite3-utility.mjs",
+    "argon/spikes/f0-04-checkpoint-journal/run.mjs",
     "argon/docs/goal/checkpoints/F0-04.json",
     "argon/docs/goal/evidence/F0-04-BETTER-SQLITE3-ELECTRON-2026-12-13.log",
     "argon/docs/goal/evidence/F0-04-INDEPENDENT-REVIEW-BETTER-SQLITE3-2026-12-13.md"
   ],
   "nao_provado": [
     "rebuild-from-source de better-sqlite3 no Electron 45 (Visual Studio ausente)",
-    "checkpoint/journal restore, reconciliação e outbox sob interrupções — o harness histórico citado anteriormente não está presente nesta branch",
+    "full ADR-005 corpus, random kills, adversarial writer, ENOSPC/EPERM, power-loss/filesystem matrix, native handle writer integration, rebuild-from-source and p50/p95/p99",
     "28 pontos x 50, kill aleatório, escritor adversarial e lote ENOSPC/EPERM completos do ADR-005",
     "queda de energia, ReFS/exFAT/rede/OneDrive, macOS/Linux e Defender em matriz controlada",
     "segredos-canário e corpus de 64 MiB; esta execução usa apenas fixtures sem credenciais",
@@ -25,5 +26,6 @@
   ],
   "autor": "self-verified; independent review PARTIAL",
   "source_commit": "argon/f0-04-sqlite@3f10d3c",
-  "recheck": "argon/docs/goal/evidence/F0-04-RECHECK-2026-12-13.log"
+  "recheck": "argon/docs/goal/evidence/F0-04-RECHECK-2026-12-13.log",
+  "checkpoint_journal_evidence": "argon/docs/goal/evidence/F0-04-CHECKPOINT-JOURNAL-2026-12-13.log"
 }

@@ -3,8 +3,8 @@
   "item": "F0-04",
   "status": "PARTIAL",
   "data": "2026-12-13T11:00:00-03:00",
-  "objetivo": "Provar a disponibilidade mínima do driver SQLite em Electron utilityProcess e registrar limites do checkpoint/journal.",
-  "feito": "Smoke local com node:sqlite/DatabaseSync e better-sqlite3 em Electron 45 utilityProcess; ambos abriram WAL, fizeram transação, fecharam, reabriram e observaram durable=true.",
+  "objetivo": "Provar a definição mínima de checkpoint + journal com interrupções determinísticas reduzidas, restauração byte-a-byte, reconciliação, outbox e resultado sintético.",
+  "feito": "Harness versionado com node:sqlite/DatabaseSync, WAL + synchronous=FULL, três pontos de interrupção e 15 execuções; todas terminaram com journal terminal, outbox de reconciliação, integrity_check ok e árvore restaurada byte-a-byte. Smoke better-sqlite3/Electron também passou.",
   "evidencia": "argon/docs/goal/evidence/F0-04.json",
   "isolamento": {
     "processo": "filho local separado por spawnSync; interrupções determinísticas com exit controlado",
@@ -15,7 +15,7 @@
   },
   "nao_provado": [
     "rebuild-from-source de better-sqlite3 no Electron 45 (Visual Studio ausente)",
-    "checkpoint/journal restore, reconciliação e outbox sob interrupções; o harness histórico citado não está presente nesta branch",
+    "full ADR-005 corpus, random kills, adversarial writer, ENOSPC/EPERM, power-loss/filesystem matrix, native handle writer integration, rebuild-from-source and p50/p95/p99",
     "carga integral do ADR-005: 28 pontos x 50, kill aleatório, escritor adversarial e ENOSPC/EPERM",
     "queda de energia, volumes não-NTFS e desempenho p50/p95/p99"
   ],
@@ -25,8 +25,8 @@
     "O cenário não cobre concorrência externa ou conflito de conteúdo."
   ],
   "decisoes": [
-    "Corte F0.4 nesta branch: smoke de driver empacotável, sem declarar checkpoint/journal completo.",
-    "Resultado durable=true é somente prova de persistência do fixture; não representa outbox nem restore completo."
+    "Corte F0.4: 3 interrupções determinísticas x 5 repetições, dois arquivos sintéticos, sem credenciais e sem execução aleatória.",
+    "Resultado sintético fica no outbox e só é considerado reconciliado após status terminal e resumo."
   ],
   "bloqueios": [
     "G-D1 depende de Electron 45 empacotado e binding better-sqlite3; permanece NOT_TESTED.",
@@ -35,7 +35,7 @@
   "proximo": "Preservar o smoke test empacotado como PASS; resolver o rebuild-from-source quando houver toolchain autorizada e continuar as demais lacunas de F0.4/G1.",
   "better_sqlite3_electron_packaged_smoke": "PASS",
   "electron_rebuild_from_source": "NOT_TESTED",
-  "followup_evidence": ["argon/docs/goal/evidence/F0-04-BETTER-SQLITE3-ELECTRON-2026-12-13.log", "argon/docs/goal/evidence/F0-04-RECHECK-2026-12-13.log"],
+  "followup_evidence": ["argon/docs/goal/evidence/F0-04-CHECKPOINT-JOURNAL-2026-12-13.log", "argon/docs/goal/evidence/F0-04-BETTER-SQLITE3-ELECTRON-2026-12-13.log", "argon/docs/goal/evidence/F0-04-RECHECK-2026-12-13.log"],
   "independent_review": {"status": "PARTIAL", "evidence": "argon/docs/goal/evidence/F0-04-INDEPENDENT-REVIEW-BETTER-SQLITE3-2026-12-13.md", "reviewer": "Aristotle", "commit_reviewed": "3f10d3c"},
   "source_commit": "argon/f0-04-sqlite@3f10d3c"
 }

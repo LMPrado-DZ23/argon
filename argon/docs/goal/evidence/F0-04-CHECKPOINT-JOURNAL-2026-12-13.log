@@ -1,0 +1,6 @@
+DATE: 2026-12-13
+BRANCH: argon/f0-04-sqlite
+HEAD_AT_RUN: working tree before commit
+COMMAND: node argon/spikes/f0-04-checkpoint-journal/run.mjs
+RESULT: PASS; schema argon.f0-04.v2; node:sqlite/DatabaseSync; WAL; synchronous=FULL; 3 deterministic faults x 5 repetitions = 15 cases; all childExit=17; allPass=true; restoredByteForByte=true; allJournalTerminal=true; allOutboxReconciled=true; allIntegrityChecksOk=true; temporary and backup files absent after reconciliation.
+LIMIT: synthetic local harness only; full ADR-005 corpus, random kills, adversarial writer, ENOSPC/EPERM, power-loss/filesystem matrix, native handle writer integration, rebuild-from-source and p50/p95/p99 remain NOT_TESTED.
