@@ -2,7 +2,7 @@
   "item": "F0-04",
   "titulo": "Spike checkpoint + journal: restore, reconciliação e outbox",
   "status": "PARTIAL",
-  "data": "2026-12-12T20:49:43-03:00",
+  "data": "2026-12-13T11:00:00-03:00",
   "comando": "node argon/spikes/f0-04-checkpoint-journal/run.mjs",
   "exit_code": 0,
   "saida": "{\"schema\":\"argon.f0-04.v1\",\"driver\":\"node:sqlite/DatabaseSync\",\"corpus\":{\"files\":2,\"localFixturesOnly\":true,\"repetitionsPerFault\":5},\"deterministicFaults\":[\"after-intent\",\"after-rename\",\"reconcile-after-restore\"],\"cases\":15,\"restoredByteForByte\":true,\"allOutboxSent\":true,\"allJournalTerminal\":true,\"allIntegrityChecksOk\":true,\"sample\":[{\"fault\":\"after-intent\",\"interruptedChanged\":false,\"restoredByteForByte\":true,\"journal\":[\"INTENT\",\"ROLLED_BACK\",\"RECONCILE_SUMMARY\"],\"outbox\":[\"SENT\"]},{\"fault\":\"after-rename\",\"interruptedChanged\":true,\"restoredByteForByte\":true,\"journal\":[\"INTENT\",\"ROLLED_BACK\",\"RECONCILE_SUMMARY\"],\"outbox\":[\"SENT\"]},{\"fault\":\"reconcile-after-restore\",\"interruptedChanged\":true,\"restoredByteForByte\":true,\"journal\":[\"INTENT\",\"ROLLED_BACK\",\"RECONCILE_SUMMARY\"],\"outbox\":[\"SENT\"]}],\"notTested\":[\"rebuild-from-source de better-sqlite3 no Electron 45 (Visual Studio ausente)\",\"28 pontos x 50, kill aleatório, escritor adversarial e lote ENOSPC/EPERM completos do ADR-005\",\"queda de energia, ReFS/exFAT/rede/OneDrive, macOS/Linux e Defender em matriz controlada\",\"segredos-canário e corpus de 64 MiB; esta execução usa apenas fixtures sem credenciais\",\"ReplaceFileW/semântica de FILE_SHARE_DELETE e desempenho p50/p95/p99\"]}",
@@ -19,5 +19,7 @@
     "segredos-canário e corpus de 64 MiB; esta execução usa apenas fixtures sem credenciais",
     "ReplaceFileW/semântica de FILE_SHARE_DELETE e desempenho p50/p95/p99"
   ],
-  "autor": "self-verified"
+  "autor": "self-verified; independent review PARTIAL",
+  "source_commit": "argon/f0-04-sqlite@6042ea9",
+  "recheck": "argon/docs/goal/evidence/F0-04-RECHECK-2026-12-13.log"
 }

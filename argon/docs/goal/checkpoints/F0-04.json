@@ -2,7 +2,7 @@
   "fase": "F0",
   "item": "F0-04",
   "status": "PARTIAL",
-  "data": "2026-12-12T20:49:43-03:00",
+  "data": "2026-12-13T11:00:00-03:00",
   "objetivo": "Provar a definição mínima de checkpoint + journal com interrupções determinísticas reduzidas, restauração byte-a-byte, reconciliação, outbox e resultado sintético.",
   "feito": "Harness local com node:sqlite/DatabaseSync, WAL + synchronous=FULL, dois arquivos fixture, três pontos de interrupção e 15 execuções; todas terminaram com journal terminal, outbox SENT, integrity_check ok e árvore restaurada byte-a-byte.",
   "evidencia": "argon/docs/goal/evidence/F0-04.json",
@@ -34,6 +34,6 @@
   "proximo": "Preservar o smoke test empacotado como PASS; resolver o rebuild-from-source quando houver toolchain autorizada e continuar as demais lacunas de F0.4/G1.",
   "better_sqlite3_electron_packaged_smoke": "PASS",
   "electron_rebuild_from_source": "NOT_TESTED",
-  "followup_evidence": "argon/docs/goal/evidence/F0-04-BETTER-SQLITE3-ELECTRON-2026-12-13.log",
+  "followup_evidence": ["argon/docs/goal/evidence/F0-04-BETTER-SQLITE3-ELECTRON-2026-12-13.log", "argon/docs/goal/evidence/F0-04-RECHECK-2026-12-13.log"],
   "independent_review": {"status": "PARTIAL", "evidence": "argon/docs/goal/evidence/F0-04-INDEPENDENT-REVIEW-BETTER-SQLITE3-2026-12-13.md", "reviewer": "Aristotle", "commit_reviewed": "b951fa3"}
 }

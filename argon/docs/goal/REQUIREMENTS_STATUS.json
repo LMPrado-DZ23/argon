@@ -1,11 +1,11 @@
 {
  "schema": 1,
- "updated_at": "2026-12-13T00:00:00-03:00",
+ "updated_at": "2026-12-13T11:00:00-03:00",
  "phase_items": {
   "F0.1": { "status": "PASS", "closure": "self-verified; independent follow-up PASS", "evidence": "argon/docs/goal/evidence/F0-01.json", "checkpoint": "argon/docs/goal/checkpoints/F0-01.json" },
   "F0.2": { "status": "PARTIAL", "closure": "self-verified; independent review PARTIAL; Electron IPC and utility lifecycle PASS; permission boundary NOT_PROVEN", "evidence": "argon/docs/goal/evidence/F0-02-electron-run.log", "checkpoint": "argon/docs/goal/checkpoints/F0-02-electron.json", "independent_review": "argon/docs/goal/evidence/F0-02-INDEPENDENT-REVIEW-2026-12-13.md" },
   "F0.3": { "status": "PARTIAL", "closure": "self-verified", "evidence": "argon/docs/goal/evidence/F0-03.json", "checkpoint": "argon/docs/goal/checkpoints/F0-03.json" },
-  "F0.4": { "status": "PARTIAL", "closure": "self-verified; independent review of b951fa3 PARTIAL; native SQLite/WAL and better-sqlite3 Electron packaged smoke PASS; rebuild-from-source/recovery/concurrency NOT_TESTED", "evidence": "argon/docs/goal/evidence/F0-04-BETTER-SQLITE3-ELECTRON-2026-12-13.log", "checkpoint": "argon/docs/goal/checkpoints/F0-04.json", "independent_review": "argon/docs/goal/evidence/F0-04-INDEPENDENT-REVIEW-BETTER-SQLITE3-2026-12-13.md" },
+  "F0.4": { "status": "PARTIAL", "closure": "self-verified; independent review PARTIAL; Electron/better-sqlite3 recheck PASS; rebuild-from-source/recovery/concurrency NOT_TESTED", "evidence": "argon/docs/goal/evidence/F0-04-RECHECK-2026-12-13.log", "checkpoint": "argon/docs/goal/checkpoints/F0-04.json", "independent_review": "argon/docs/goal/evidence/F0-04-INDEPENDENT-REVIEW-BETTER-SQLITE3-2026-12-13.md" },
   "F0.5": { "status": "PARTIAL", "closure": "self-verified", "evidence": "argon/docs/goal/evidence/F0-05.json", "checkpoint": "argon/docs/goal/checkpoints/F0-05.json" },
   "F0.6": { "status": "PARTIAL", "closure": "self-verified", "evidence": "argon/docs/goal/evidence/F0-06.json", "checkpoint": "argon/docs/goal/checkpoints/F0-06.json" },
   "F0.7": { "status": "PARTIAL", "closure": "self-verified", "evidence": "argon/docs/goal/evidence/F0-07.json", "checkpoint": "argon/docs/goal/checkpoints/F0-07.json" },
