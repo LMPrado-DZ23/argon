@@ -4,7 +4,7 @@
   "status": "PARTIAL",
   "data": "2026-12-12T20:56:00-03:00",
   "objetivo": "Provar o protocolo local do Codex app-server sem login e sem credencial.",
-  "feito": "Versao, help, handshake initialize JSON-RPC, thread/start efêmero e resposta de erro para turn/interrupt inválido executados; o schema foi referenciado pela execução, mas não está materializado nesta consolidação.",
+  "feito": "Versao, help, schema experimental materializado (483 JSONs / 5.073.213 bytes), handshake initialize JSON-RPC, thread/start efêmero e resposta de erro para turn/interrupt inválido executados; streaming/cancelamento real continuam não provados.",
   "evidencia": "argon/docs/goal/evidence/F0-06.json",
   "isolamento": {
     "processo": "app-server local encerrado apos handshake",

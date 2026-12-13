@@ -21,12 +21,12 @@
     }
   ],
   "artefatos": [
-    "argon/docs/goal/evidence/F0-06-codex-schema/ (referenciado pela execução, não materializado nesta consolidação)",
+    "argon/docs/goal/evidence/F0-06-codex-schema/",
     "argon/docs/goal/evidence/F0-06.json",
     "argon/docs/goal/checkpoints/F0-06.json"
   ],
   "resultado": {
-    "schema_gerado": "NOT_VERIFIED_IN_CHECKOUT",
+    "schema_gerado": "PASS",
     "handshake_initialize": "PASS",
     "versao_documentada_no_plano": "DIVERGENTE: plano historico cita 0.169.0; codex --version retornou 0.172.0; app-server anunciou Codex Desktop/0.177.0-alpha.2.1",
     "streaming": "NOT_TESTED",
