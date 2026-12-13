@@ -40,6 +40,7 @@
  "revision": 6,
  "updated_at": "2026-12-13T00:00:00-03:00",
  "f0_1": { "status": "PASS", "closure": "self-verified; independent follow-up PASS", "evidence": "argon/docs/goal/evidence/F0-01.json", "checkpoint": "argon/docs/goal/checkpoints/F0-01.json", "source_commit": "argon/f0-closure@3545495; historical origin argon/f0@cfd23f1 is documented but not resolvable in this clone" },
+ "f0_product_removal": { "status": "PASS", "closure": "self-verified; legacy execution/install routes and only-used code removed; integrated check PASS", "evidence": "argon/docs/goal/evidence/F0-PRODUCT-REMOVAL.json", "check_evidence": "argon/docs/goal/evidence/F0-PRODUCT-REMOVAL-CONTINUATION.check.log", "checkpoint": "argon/docs/goal/checkpoints/F0-PRODUCT-REMOVAL.json", "source_commit": "argon/f0-continuation@7f70576" },
  "f0_2": { "status": "PARTIAL", "closure": "self-verified", "evidence": "argon/docs/goal/evidence/F0-02.json", "checkpoint": "argon/docs/goal/checkpoints/F0-02.json", "source_commit": "argon/f0-02-preview@f79b70c" },
  "f0_3": { "status": "PARTIAL", "closure": "self-verified", "evidence": "argon/docs/goal/evidence/F0-03.json", "checkpoint": "argon/docs/goal/checkpoints/F0-03.json", "source_commit": "argon/f0-03-path-jail@652f5be" },
  "f0_4": { "status": "PARTIAL", "closure": "self-verified", "evidence": "argon/docs/goal/evidence/F0-04.json", "checkpoint": "argon/docs/goal/checkpoints/F0-04.json", "source_commit": "argon/f0-04-checkpoint-journal@5b4972f" },
