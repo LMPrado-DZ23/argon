@@ -4,6 +4,7 @@
   "slice": "electron-utility-node-sqlite-durability",
   "date": "2026-12-13",
   "branch": "argon/f0-04-sqlite",
+  "implementation": "argon/spikes/f0-04-sqlite",
   "status": "PARTIAL",
   "acceptance": {
     "utility_process": "PASS",
@@ -19,4 +20,11 @@
     "argon/docs/goal/evidence/F0-04-SQLITE-2026-12-13.md"
   ],
   "next": "provar journal/recovery e concorrência em spike separado"
+  ,"independent_review": {
+    "status": "PARTIAL",
+    "evidence": "argon/docs/goal/evidence/F0-04-INDEPENDENT-REVIEW-2026-12-13.md",
+    "reviewer": "Aristotle",
+    "reviewed_commit": "4eb9e3c",
+    "hygiene_followup": "directory/package corrected before final handoff"
+  }
 }

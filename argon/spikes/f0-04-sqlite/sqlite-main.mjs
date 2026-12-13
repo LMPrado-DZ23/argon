@@ -3,12 +3,10 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
+
 const run = async () => {
-  console.error("sqlite-main:starting");
   await app.whenReady();
-  console.error("sqlite-main:ready");
   const child = utilityProcess.fork(path.join(root, "sqlite-utility.mjs"), [path.join(root, "argon-f0-04.sqlite")], { stdio: "pipe" });
-  console.error("sqlite-main:forked");
   let output = "";
   let errors = "";
   child.stdout?.on("data", (chunk) => { output += chunk.toString(); });
