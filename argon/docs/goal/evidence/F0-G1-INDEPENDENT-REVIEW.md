@@ -29,3 +29,7 @@ O revisor auditou a branch antes do commit de consolidação e encontrou três i
 3. F0.6 chamava o schema ausente de PASS; agora está `NOT_VERIFIED_IN_CHECKOUT`, com o caminho explicitamente marcado como não materializado.
 
 O veredito daquela rodada foi `G1 BLOCKED / NOT_READY`; esta correção não promove nenhum spike a PASS nem fecha G1. É necessária uma nova auditoria somente leitura após o commit corretivo.
+
+## Terceira revisão — achados residuais
+
+A auditoria seguinte confirmou a proveniência de F0.1 e a correção do schema F0.6, mas identificou duas sobras textuais: a descrição stale de M5 em F0.2 e o caminho relativo de F0.8. Ambas foram corrigidas no commit seguinte. O parecer manteve `G1 BLOCKED / NOT_READY`, corretamente, pelas lacunas técnicas de F0.2–F0.8 e pelo F0.5 bloqueado.
