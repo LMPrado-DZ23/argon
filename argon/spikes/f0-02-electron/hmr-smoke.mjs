@@ -150,29 +150,58 @@ const run = async () => {
   const initialPaintCount = paintCount;
   const initialCapture = await window.webContents.capturePage();
   const initialPixels = initialCapture.toPNG();
-  updatePhase = true;
-  const replaceResult = await atomicReplace(sourcePath, "ARGON-HMR-V1", "ARGON-HMR-V2");
-  await wait(async () => (await window.webContents.executeJavaScript("document.querySelector('#app')?.textContent")) === "ARGON-HMR-V2", 10000, "HMR update");
-  console.error("stage: hmr-updated");
-  window.webContents.invalidate();
-  await new Promise((resolve) => setTimeout(resolve, 200));
-  const updatedCapture = await window.webContents.capturePage();
-  const updatedPixels = updatedCapture.toPNG();
-
-  if (initialCapture.isEmpty() || updatedCapture.isEmpty()) throw new Error("capture was empty");
-  if (initialPixels.equals(updatedPixels)) throw new Error("capture did not change after HMR update");
-  if (updatePaintCount < 1) throw new Error("paint after HMR update was not observed");
+  const cycles = [];
+  let previousPixels = initialPixels;
+  let previousLabel = "ARGON-HMR-V1";
+  for (let cycle = 1; cycle <= 20; cycle += 1) {
+    const nextLabel = `ARGON-HMR-V${cycle + 1}`;
+    const paintBefore = updatePaintCount;
+    updatePhase = true;
+    const replaceResult = await atomicReplace(sourcePath, previousLabel, nextLabel);
+    await wait(async () => (await window.webContents.executeJavaScript("document.querySelector('#app')?.textContent")) === nextLabel, 10000, `HMR update ${cycle}`);
+    window.webContents.invalidate();
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    const updatedCapture = await window.webContents.capturePage();
+    const updatedPixels = updatedCapture.toPNG();
+    const tempEntries = (await readdir(sourceDirectory)).filter((entry) => /^main\.js\.\d+\.tmp$/.test(entry));
+    const cycleResult = {
+      cycle,
+      ready: true,
+      hmrUpdated: true,
+      cleanup: tempEntries.length === 0,
+      captureNonEmpty: !updatedCapture.isEmpty(),
+      captureChanged: !previousPixels.equals(updatedPixels),
+      paintObserved: updatePaintCount > paintBefore,
+      renameRetryCount: replaceResult.retryCount,
+    };
+    if (!cycleResult.captureNonEmpty) throw new Error(`capture was empty on cycle ${cycle}`);
+    if (!cycleResult.captureChanged) throw new Error(`capture did not change on cycle ${cycle}`);
+    if (!cycleResult.paintObserved) throw new Error(`paint after HMR update was not observed on cycle ${cycle}`);
+    if (!cycleResult.cleanup) throw new Error(`temporary file remained after cycle ${cycle}`);
+    cycles.push(cycleResult);
+    previousPixels = updatedPixels;
+    previousLabel = nextLabel;
+    updatePhase = false;
+  }
+  console.error("stage: hmr-updated cycles=20");
+  if (initialCapture.isEmpty()) throw new Error("initial capture was empty");
   console.log(JSON.stringify({
     vite: "8.4.2",
     initialText: "ARGON-HMR-V1",
-    updatedText: "ARGON-HMR-V2",
+    updatedText: "ARGON-HMR-V21",
     initialPaintCount,
     updatePaintCount,
     initialCaptureNonEmpty: !initialCapture.isEmpty(),
-    updatedCaptureNonEmpty: !updatedCapture.isEmpty(),
-    captureChanged: !initialPixels.equals(updatedPixels),
-    atomicWrite: true,
-    renameRetryCount: replaceResult.retryCount,
+    cyclesRequested: 20,
+    cyclesPassed: cycles.length,
+    allReady: cycles.every((cycle) => cycle.ready),
+    allHmrUpdated: cycles.every((cycle) => cycle.hmrUpdated),
+    allCleanup: cycles.every((cycle) => cycle.cleanup),
+    allCaptureNonEmpty: cycles.every((cycle) => cycle.captureNonEmpty),
+    allCaptureChanged: cycles.every((cycle) => cycle.captureChanged),
+    allPaintObserved: cycles.every((cycle) => cycle.paintObserved),
+    totalRenameRetries: cycles.reduce((total, cycle) => total + cycle.renameRetryCount, 0),
+    cycles,
   }));
 } catch (error) {
   console.error(error.stack || error);
