@@ -33,7 +33,7 @@
   ],
   "next": "executar o probe através do provider/sandbox real; integrar HMR ao preview real com WebContentsView/CDP; fechar diagnóstico M4, crash/árvore M5, adicionar timeout global e validar portabilidade; Electron permission API permanece não disponível",
   "recheck_evidence": "argon/docs/goal/evidence/F0-02-RECHECK-2026-12-13.log",
-  "source_commit": "argon/f0-02-electron@3fc447b"
+  "source_commit": "argon/f0-02-electron@87fd0f2"
   ,"independent_review": {
     "status": "PARTIAL",
     "evidence": "argon/docs/goal/evidence/F0-02-INDEPENDENT-REVIEW-PROCESS-TREE-PREHANDSHAKE-2026-12-13.md",
