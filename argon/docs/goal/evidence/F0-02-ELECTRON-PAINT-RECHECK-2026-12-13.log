@@ -17,3 +17,10 @@ INTERPRETATION_4: disabling GPU did not produce a paint event; this is a reprodu
 EXPERIMENT_5: temporarily called startPainting() and invalidate() again inside did-finish-load, then restored the fixture after the probe.
 COMMAND_5: npm exec -- electron argon/spikes/f0-02-electron/main.mjs --no-sandbox
 RESULT_5: EXIT 0; IPC pong, capture.nonEmpty=true (784x535), utilityExit.code=0, paint.observed=false/timeout. The lifecycle-call placement did not change the result; no source change retained.
+FIX_6: moved `offscreen: true` from the BrowserWindow top level into `webPreferences.offscreen`, matching Electron's offscreen-rendering contract.
+SOURCE_COMMIT_6: 241574872e056ee09a9a63aa2f03f501d643e29a
+COMMAND_6A: npm exec -- electron argon/spikes/f0-02-electron/main.mjs --no-sandbox
+RESULT_6A: EXIT 0; paint width=800 height=600 empty=false; capture 800x600 non-empty; IPC pong; utilityExit.code=0; rendererErrors=[]; permission API NOT_AVAILABLE.
+COMMAND_6B: npm exec -- electron argon/spikes/f0-02-electron/main.mjs --no-sandbox --disable-gpu
+RESULT_6B: EXIT 0; paint width=800 height=600 empty=false; capture 800x600 non-empty; IPC pong; utilityExit.code=0; rendererErrors=[]; permission API NOT_AVAILABLE.
+INTERPRETATION_6: M2 first paint is now PROVEN for this fixture in GPU and disabled-GPU runs. M3 HMR/repaint, M4 diagnostics, M5 full crash tree, WebContentsView/CDP and backend sandbox remain NOT_TESTED.
