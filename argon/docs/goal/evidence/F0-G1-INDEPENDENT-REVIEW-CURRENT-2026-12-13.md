@@ -34,8 +34,8 @@ O worktree `spikes/f0-closure` resolve `argon/f0-continuation@b138491c4669a1dbd0
 
 ## Reauditoria do closure reconciliado — 2026-12-13
 
-Revisor: Aristotle (independente, somente leitura)  
-Closure auditado: `argon/f0-continuation@a689758`  
+Revisor: Aristotle (independente, somente leitura)
+Closure auditado: `argon/f0-continuation@a689758`
 Heads auditados: F0.2 `b595dff`, F0.3 `e3561b5`, F0.4 `1455239`, F0.5 `454c281`, F0.6 `14e944d`, F0.7 `47e5340`, F0.8 `af4b9bd`.
 
 ### Veredito
