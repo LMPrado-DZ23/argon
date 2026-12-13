@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-13",
+  "purpose": "reproducible local publication inventory; not a push or merge authorization",
+  "remote": {
+    "repository": "LMPrado-DZ23/argon",
+    "base": "argon/dev",
+    "push_performed": false,
+    "merge_performed": false,
+    "existing_prs_are_stale": true,
+    "existing_prs": {
+      "15": { "head": "b138491c4669a1dbd00d5d102e0952d031a7ad2b", "ci": "FAILURE" },
+      "16": { "head": "b440dba78fba6a9c4db203aa47f7caab5bce709c", "ci": "FAILURE" },
+      "17": { "head": "a0696332962fdca427accbb6990ca0941102b3eb", "ci": "FAILURE" }
+    }
+  },
+  "local_candidates": [
+    {
+      "branch": "argon/f0-02-electron",
+      "head": "89d70f669e988212553f5a2347d8a0c8671afab0",
+      "worktree_clean": true,
+      "check": "npm run check",
+      "check_result": "EXIT 0; 275 tests, 131 roadmap, 8 MJS, Next.js build and worker build PASS",
+      "promotion": "PARTIAL; functional Electron gaps remain"
+    },
+    {
+      "branch": "argon/f0-04-sqlite",
+      "head": "64357194d0445c414fcaac614592680d8f46ca62",
+      "worktree_clean": true,
+      "check": "npm run check",
+      "check_result": "EXIT 0; 275 tests, 131 roadmap, 8 MJS, Next.js build and worker build PASS",
+      "promotion": "PARTIAL; rebuild/ABI, corpus and failure-matrix gaps remain"
+    },
+    {
+      "branch": "argon/f0-product-removal",
+      "head": "a2dcd37658429df08df6161a1e6439773e9bced7",
+      "worktree_clean": true,
+      "check": "npm run check",
+      "check_result": "EXIT 0; product-removal evidence records 271 tests, 131 roadmap, 8 MJS, Next.js build and worker build PASS",
+      "promotion": "PASS locally; remote publication still pending"
+    }
+  ],
+  "gate": "G1 remains BLOCKED/PARTIAL; independent review and remote CI on exact published heads are still required"
+}
