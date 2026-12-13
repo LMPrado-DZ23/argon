@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-13T00:00:00-03:00",
+ "updated_at": "2026-12-13T12:20:00-03:00",
  "phase_items": {
   "F0.1": { "status": "PASS", "closure": "self-verified; independent follow-up PASS", "evidence": "argon/docs/goal/evidence/F0-01.json", "checkpoint": "argon/docs/goal/checkpoints/F0-01.json" },
   "F0-PRODUCT-REMOVAL": { "status": "PASS", "closure": "self-verified; legacy execution/install routes and only-used code removed; integrated check PASS", "evidence": "argon/docs/goal/evidence/F0-PRODUCT-REMOVAL.json", "check_evidence": "argon/docs/goal/evidence/F0-PRODUCT-REMOVAL-CONTINUATION.check.log", "checkpoint": "argon/docs/goal/checkpoints/F0-PRODUCT-REMOVAL.json" },
@@ -11,7 +11,7 @@
   "F0.6": { "status": "PARTIAL", "closure": "self-verified", "evidence": "argon/docs/goal/evidence/F0-06.json", "checkpoint": "argon/docs/goal/checkpoints/F0-06.json" },
   "F0.7": { "status": "PARTIAL", "closure": "self-verified", "evidence": "argon/docs/goal/evidence/F0-07.json", "checkpoint": "argon/docs/goal/checkpoints/F0-07.json" },
   "F0.8": { "status": "PARTIAL", "closure": "self-verified", "evidence": "argon/docs/goal/evidence/F0-08.json", "checkpoint": "argon/docs/goal/checkpoints/F0-08.json" },
-  "G1": { "status": "BLOCKED_INDEPENDENT_REVIEW_HISTORICAL", "evidence": "argon/docs/goal/evidence/F0-G1-INDEPENDENT-REVIEW.md", "reviewed_head": "facd882", "verdict": "G1 BLOCKED / NOT_READY; reopened for authorized technical execution" },
+  "G1": { "status": "BLOCKED_INDEPENDENT_REVIEW_CURRENT", "evidence": "argon/docs/goal/evidence/F0-G1-INDEPENDENT-REVIEW-CURRENT-2026-12-13.md", "reviewed_head": "local F0.2-F0.8 heads plus b138491c4669a1dbd00d5d102e0952d031a7ad2b", "verdict": "G1 BLOCKED / PARTIAL; continuation and product removal confirmed, technical gaps remain" },
   "CONTINUATION": { "status": "AUTHORIZED", "evidence": "argon/docs/goal/evidence/AUTHORIZATION-CONTINUITY-2026-12-13.md" }
  },
  "note": "PENDING nao conta como funcional. PASS exige evidence/ com comando e saida real.",

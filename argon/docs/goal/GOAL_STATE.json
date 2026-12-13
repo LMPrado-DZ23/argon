@@ -38,7 +38,7 @@
  "gate": null,
  "gate_state": "PENDING",
  "revision": 6,
- "updated_at": "2026-12-13T00:00:00-03:00",
+ "updated_at": "2026-12-13T12:20:00-03:00",
  "f0_1": { "status": "PASS", "closure": "self-verified; independent follow-up PASS", "evidence": "argon/docs/goal/evidence/F0-01.json", "checkpoint": "argon/docs/goal/checkpoints/F0-01.json", "source_commit": "argon/f0-closure@3545495; historical origin argon/f0@cfd23f1 is documented but not resolvable in this clone" },
  "f0_product_removal": { "status": "PASS", "closure": "self-verified; legacy execution/install routes and only-used code removed; integrated check PASS", "evidence": "argon/docs/goal/evidence/F0-PRODUCT-REMOVAL.json", "check_evidence": "argon/docs/goal/evidence/F0-PRODUCT-REMOVAL-CONTINUATION.check.log", "checkpoint": "argon/docs/goal/checkpoints/F0-PRODUCT-REMOVAL.json", "source_commit": "argon/f0-continuation@7f70576" },
  "f0_2": { "status": "PARTIAL", "closure": "self-verified", "evidence": "argon/docs/goal/evidence/F0-02.json", "checkpoint": "argon/docs/goal/checkpoints/F0-02.json", "source_commit": "argon/f0-02-preview@f79b70c" },
@@ -48,7 +48,7 @@
  "f0_6": { "status": "PARTIAL", "closure": "self-verified", "evidence": "argon/docs/goal/evidence/F0-06.json", "checkpoint": "argon/docs/goal/checkpoints/F0-06.json", "source_commit": "argon/f0-06-cli-protocol@a9b5bd2" },
  "f0_7": { "status": "PARTIAL", "closure": "self-verified", "evidence": "argon/docs/goal/evidence/F0-07.json", "checkpoint": "argon/docs/goal/checkpoints/F0-07.json", "source_commit": "argon/f0-07-benchmark@11c2915" },
  "f0_8": { "status": "PARTIAL", "closure": "self-verified", "evidence": "argon/docs/goal/evidence/F0-08.json", "checkpoint": "argon/docs/goal/checkpoints/F0-08.json", "source_commit": "argon/f0-08-revalidation@b1c300f" },
- "g1_review": { "status": "BLOCKED_INDEPENDENT_REVIEW_HISTORICAL", "evidence": "argon/docs/goal/evidence/F0-G1-INDEPENDENT-REVIEW.md", "reviewed_head": "facd882", "verdict": "G1 BLOCKED / NOT_READY; reopened for authorized technical execution" },
+ "g1_review": { "status": "BLOCKED_INDEPENDENT_REVIEW_CURRENT", "evidence": "argon/docs/goal/evidence/F0-G1-INDEPENDENT-REVIEW-CURRENT-2026-12-13.md", "reviewed_head": "local F0.2-F0.8 heads plus b138491c4669a1dbd00d5d102e0952d031a7ad2b", "verdict": "G1 BLOCKED / PARTIAL; continuation and product removal confirmed, technical gaps remain" },
  "continuation": { "status": "AUTHORIZED", "evidence": "argon/docs/goal/evidence/AUTHORIZATION-CONTINUITY-2026-12-13.md", "branch": "argon/f0-continuation" },
  "counters": {
   "planning_pct": 100,
