@@ -1,7 +1,7 @@
 import {randomUUID} from 'node:crypto';
 import {z} from 'zod';
 
-export const domainEventSchema=z.object({eventId:z.string().uuid(),sequence:z.number().int().positive(),workspaceId:z.string().uuid(),projectId:z.string().uuid(),runId:z.string().uuid(),type:z.string().min(1).max(80),occurredAt:z.string().datetime(),payload:z.record(z.unknown())});
+export const domainEventSchema=z.object({eventId:z.string().uuid(),sequence:z.number().int().positive(),workspaceId:z.string().uuid(),projectId:z.string().uuid(),runId:z.string().uuid(),type:z.string().min(1).max(80),occurredAt:z.string().datetime(),payload:z.record(z.string(),z.unknown())});
 export type DomainEvent=z.infer<typeof domainEventSchema>;
 const sensitive=/(password|secret|token|api[-_]?key|credential|authorization|cookie|privatekey)/i;
 export function redactEventPayload(value:unknown):unknown{
