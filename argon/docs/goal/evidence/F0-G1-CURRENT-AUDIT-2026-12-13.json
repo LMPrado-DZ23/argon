@@ -18,9 +18,9 @@
     "f0_8": {"branch": "argon/f0-08-revalidation", "head": "b1c300f", "status": "PARTIAL", "evidence": "versions reconciled; Electron ABI/provider/license/production auth NOT_VERIFIED"}
   },
   "gate": "G1",
-  "remote_ci": {"status": "PR15_REPUBLISH_PENDING", "source": "argon/docs/goal/evidence/F0-REMOTE-CI-STATUS-2026-12-13.json", "failure_logs": "read-only gh run view --job ... --log-failed", "prs": [15, 16, 17], "previous_failure": "PR15 verify rejected the old lockfile with 27 vulnerabilities", "local_remediation": {"product_removal": "cherry-pick dc00968; npm ci; npm run security:audit PASS; npm run check PASS at local b68981f", "zod": "cherry-pick 6b8aeeb; npm run check PASS at local b68981f", "f0_02": "npm run lint PASS; current preload.cjs has explicit CommonJS lint exception; HMR/M5 smoke PASS"}, "other_jobs": "portability windows/macos, postgres-contracts and auth-server-contracts SUCCESS on prior PR15 run"},
-  "independent_review": {"status": "BLOCKED", "source": "argon/docs/goal/evidence/F0-G1-INDEPENDENT-REVIEW-READINESS-2026-12-13.md", "verdict": "local candidates are clean and contain remediation; published PR heads are stale and remote verify remains failed"},
+  "remote_ci": {"status": "GREEN_ALL_REQUIRED_CHECKS", "source": "argon/docs/goal/evidence/F0-REMOTE-CI-GREEN-2026-12-13.jsonl", "prs": [15, 16, 17], "heads": {"15": "842ee692940458df7c2255573b6c7ad6b814f49d", "16": "830686ee08e95a1f2b7516421df4dceae5b40678", "17": "be6f7fb417468fdecac123458766f6e73028b2c8"}, "required_jobs": ["verify", "auth-server-contracts", "portability (macos-latest)", "portability (windows-latest)", "postgres-contracts"], "result": "all required checks SUCCESS; PRs remain open drafts; no merge performed"},
+  "independent_review": {"status": "PENDING_FINAL", "source": "argon/docs/goal/evidence/F0-G1-INDEPENDENT-REVIEW-READINESS-2026-12-13.md", "verdict": "prior review superseded by green published heads; final review requested"},
   "verdict": "BLOCKED / NOT_READY",
-  "blockers": ["F0.1 runtime proofs pending", "F0.2-F0.8 contain explicit NOT_TESTED/NOT_VERIFIED criteria", "PR15 requires CI re-verification after b68981f publication", "G1 cannot close on CI alone"],
-  "next": "Publish b68981f normally to PR15, verify remote CI for all three current heads, then request independent review of final versions; do not start F1 or merge."
+  "blockers": ["F0.1 runtime proofs pending", "F0.2-F0.8 contain explicit NOT_TESTED/NOT_VERIFIED criteria", "final independent review of the green published snapshot pending", "G1 cannot close on CI alone"],
+  "next": "Continue the pending F0.2-F0.8 proofs, complete independent review of the green published snapshot, then re-evaluate G1; do not start F1 or merge."
 }
