@@ -6,7 +6,7 @@
   "F0.2": { "status": "PARTIAL", "closure": "self-verified", "evidence": "argon/docs/goal/evidence/F0-02.json", "checkpoint": "argon/docs/goal/checkpoints/F0-02.json" },
   "F0.3": { "status": "PARTIAL", "closure": "self-verified", "evidence": "argon/docs/goal/evidence/F0-03.json", "checkpoint": "argon/docs/goal/checkpoints/F0-03.json" },
   "F0.4": { "status": "PARTIAL", "closure": "self-verified", "evidence": "argon/docs/goal/evidence/F0-04.json", "checkpoint": "argon/docs/goal/checkpoints/F0-04.json" },
-  "F0.5": { "status": "BLOCKED", "closure": "self-verified", "evidence": "argon/docs/goal/evidence/F0-05.json", "checkpoint": "argon/docs/goal/checkpoints/F0-05.json" },
+  "F0.5": { "status": "PARTIAL", "closure": "self-verified", "evidence": "argon/docs/goal/evidence/F0-05.json", "checkpoint": "argon/docs/goal/checkpoints/F0-05.json" },
   "F0.6": { "status": "PARTIAL", "closure": "self-verified", "evidence": "argon/docs/goal/evidence/F0-06.json", "checkpoint": "argon/docs/goal/checkpoints/F0-06.json" },
   "F0.7": { "status": "PARTIAL", "closure": "self-verified", "evidence": "argon/docs/goal/evidence/F0-07.json", "checkpoint": "argon/docs/goal/checkpoints/F0-07.json" },
   "F0.8": { "status": "PARTIAL", "closure": "self-verified", "evidence": "argon/docs/goal/evidence/F0-08.json", "checkpoint": "argon/docs/goal/checkpoints/F0-08.json" },

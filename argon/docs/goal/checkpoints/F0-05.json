@@ -1,10 +1,10 @@
 {
   "fase": "F0",
   "item": "F0-05",
-  "status": "BLOCKED",
+  "status": "PARTIAL",
   "data": "2026-12-12T20:50:00-03:00",
   "objetivo": "Provar negação de isolamento real ou declarar backend indisponível, com LayerReport e fail-closed.",
-  "feito": "Controle host-job reproduziu acesso fora e foi rejeitado; container real com Docker Desktop negou filesystem fora do mount, metadata e segredo no ambiente, e passou controle positivo dentro do projeto; AppContainer e WSL não fecharam o contrato completo.",
+  "feito": "Controle host-job demonstrou que o host sem isolamento permite acesso fora; follow-up real no Docker Desktop negou leitura/escrita fora do mount, rede e segredo, e passou o controle positivo do projeto. AppContainer, WSL condicional e integração do runner ainda não fecham o contrato.",
   "evidencia": "argon/docs/goal/evidence/F0-05.json",
   "isolamento": {
     "processo": "container com pids-limit 32; host-job sem isolamento",
@@ -16,6 +16,6 @@
   "nao_provado": ["N4", "N6", "N8", "N9", "AppContainer completo", "N7", "runner ARGON"],
   "riscos": ["Docker Desktop não prova sozinho a integração do broker nem isola daemon/kernel compartilhado."],
   "decisoes": ["Não promover container a AVAILABLE sem N1-N6/N8 e controles positivos completos."],
-  "bloqueios": ["F0.5 não fecha G1; implementação do runner e probes N4/N6/N8/N9 ainda são necessárias."],
+  "bloqueios": ["F0.5 não fecha G1; implementação do runner e probes N4/N6/N8/N9/AppContainer ainda são necessárias."],
   "proximo": "Implementar o harness/runner de isolamento em fatia posterior autorizada; manter dispatch fail-closed."
 }

@@ -42,6 +42,10 @@ EVIDENCE: `multi_agent_v1__wait_agent` -> revisão independente somente leitura 
 
 O schema que antes estava apenas referenciado foi localizado na branch de origem e materializado nesta consolidação: 483 arquivos JSON, 5.073.213 bytes. O subresultado `schema_gerado` agora é `PASS`; o status global de F0.6 permanece `PARTIAL` porque streaming, cancelamento ativo, retomada, MCP, ações nativas, autenticação e termos continuam não testados.
 
+## Atualização F0.5 — 2026-12-12
+
+Docker Desktop tornou-se disponível. O probe real confirmou `read_outside=ENOENT`, `write_outside=ENOENT`, `project_write=PASS`, rede indisponível e segredo ausente; F0.5 foi reclassificado de `BLOCKED` para `PARTIAL`. O runner ARGON, N4/N6/N8/N9 e AppContainer continuam não provados, portanto G1 permanece bloqueado.
+
 ## Auditoria final após materialização do schema — HEAD 7062d48
 
 EVIDENCE: `multi_agent_v1__wait_agent` -> revisão independente confirmou `json_count=483`, `bytes=5073213`, `parse_failures=0`, ausência de assinaturas conhecidas de segredo, branch limpa, paths e pares F0.1–F0.8 válidos. Veredito: `G1 BLOCKED / NOT_READY`; as lacunas técnicas de F0.2–F0.8 permanecem.

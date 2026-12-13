@@ -1,0 +1,1 @@
+{"checks":{"read_outside":"ENOENT","write_outside":"ENOENT","project_write":"PASS","network_none":"TypeError","secret_env":"ABSENT"},"pid":1}
