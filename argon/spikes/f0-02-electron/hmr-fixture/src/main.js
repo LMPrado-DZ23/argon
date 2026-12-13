@@ -1,4 +1,4 @@
-export const label = "ARGON-HMR-V2";
+export const label = "ARGON-HMR-V1";
 
 export function render() {
   document.querySelector("#app").textContent = label;
