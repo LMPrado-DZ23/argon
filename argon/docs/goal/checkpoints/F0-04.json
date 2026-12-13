@@ -34,5 +34,6 @@
   "proximo": "Preservar o smoke test empacotado como PASS; resolver o rebuild-from-source quando houver toolchain autorizada e continuar as demais lacunas de F0.4/G1.",
   "better_sqlite3_electron_packaged_smoke": "PASS",
   "electron_rebuild_from_source": "NOT_TESTED",
-  "followup_evidence": "argon/docs/goal/evidence/F0-04-BETTER-SQLITE3-ELECTRON-2026-12-13.log"
+  "followup_evidence": "argon/docs/goal/evidence/F0-04-BETTER-SQLITE3-ELECTRON-2026-12-13.log",
+  "independent_review": {"status": "PARTIAL", "evidence": "argon/docs/goal/evidence/F0-04-INDEPENDENT-REVIEW-BETTER-SQLITE3-2026-12-13.md", "reviewer": "Aristotle", "commit_reviewed": "b951fa3"}
 }

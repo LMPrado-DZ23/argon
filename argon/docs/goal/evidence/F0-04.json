@@ -9,7 +9,8 @@
   "artefatos": [
     "argon/spikes/f0-04-checkpoint-journal/run.mjs",
     "argon/docs/goal/checkpoints/F0-04.json",
-    "argon/docs/goal/evidence/F0-04-BETTER-SQLITE3-ELECTRON-2026-12-13.log"
+    "argon/docs/goal/evidence/F0-04-BETTER-SQLITE3-ELECTRON-2026-12-13.log",
+    "argon/docs/goal/evidence/F0-04-INDEPENDENT-REVIEW-BETTER-SQLITE3-2026-12-13.md"
   ],
   "nao_provado": [
     "better-sqlite3 dentro do main do Electron 45 empacotado",
