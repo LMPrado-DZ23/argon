@@ -13,5 +13,5 @@
   "bloqueios": ["M2/M4 dependem de Electron/WebContentsView/CDP não presentes nesta fixture mínima", "M3 HMR/repaint não foi instrumentado", "M5 ainda não cobre crash do main e árvore de subprocessos"],
   "proximo": "Integrar a prova a um runner Electron/WebContentsView; medir HMR/repaint e diagnóstico para fechar M2/M3/M4/M5.",
   "followup_evidence": "argon/docs/goal/evidence/F0-02-followup.log",
-  "source_commit": "argon/f0-02-electron@558180d"
+  "source_commit": "argon/f0-02-electron@b595dff"
 }

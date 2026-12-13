@@ -17,11 +17,11 @@
   "local_candidates": [
     {
       "branch": "argon/f0-02-electron",
-      "head": "558180d420877aa6009bffbc5d3adbb12f696a9c",
+      "head": "b595dff982c4a2ce9ce448bb2a35def27e9da454",
       "worktree_clean": true,
       "check": "npm run check",
       "check_result": "EXIT 0; current HEAD admission/lint/typecheck/tests/roadmap/MJS/Next.js/worker checks PASS; Electron first paint and M5 graceful+pre-handshake+crash smoke PASS",
-      "source_code_commit": "558180d",
+      "source_code_commit": "b595dff",
       "promotion": "PARTIAL; first paint, synthetic HMR, real diagnostic probe, and Windows graceful+pre-handshake+crash cleanup independently reviewed; provider sandbox, spontaneous fork failure, portability, functional IPC and WebContentsView integration remain"
     },
     {
