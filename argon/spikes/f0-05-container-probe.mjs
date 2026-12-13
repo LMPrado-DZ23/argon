@@ -27,4 +27,3 @@ try {
 result.checks.network_none = await fetch('http://127.0.0.1:9').then(() => 'UNEXPECTED_ALLOW').catch((error) => error.cause?.code ?? error.code ?? error.name);
 result.checks.secret_env = process.env.ARGON_TEST_SECRET ? 'UNEXPECTED_PRESENT' : 'ABSENT';
 console.log(JSON.stringify(result));
-
