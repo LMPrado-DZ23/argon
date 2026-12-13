@@ -59,8 +59,8 @@ EVIDENCE: `git -C <worktree> rev-parse HEAD` e `git -C <worktree> status --porce
 
 ## Verificação final do HEAD — 2026-12-13
 
-Revisor: Aristotle (independente, somente leitura)  
-HEAD revisado: `67201cd`
+Revisor: Aristotle (independente, somente leitura)
+HEAD revisado: `50dc0dd`
 
 `JSON_PARSE_PASS (509 files)`; `git diff --check` PASS; closure e sete worktrees limpos; referências evidence/checkpoint resolvíveis; `source_commit` de cada par corresponde ao HEAD real e ao inventário de candidatos; F0.2–F0.8 permanecem `PARTIAL` sem promoção indevida.
 
