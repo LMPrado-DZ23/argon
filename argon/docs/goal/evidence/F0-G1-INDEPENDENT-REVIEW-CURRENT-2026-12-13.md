@@ -32,6 +32,31 @@ Os ADRs ADR-000 e ADR-001..005 estão `ACEITO v2`. A remoção das rotas legadas
 
 O worktree `spikes/f0-closure` resolve `argon/f0-continuation@b138491c4669a1dbd00d5d102e0952d031a7ad2b`; a ausência anteriormente reportada era um falso achado de localização. `F0-PRODUCT-REMOVAL.json` e seu checkpoint existem e registram PASS.
 
+## Reauditoria do closure reconciliado — 2026-12-13
+
+Revisor: Aristotle (independente, somente leitura)  
+Closure auditado: `argon/f0-continuation@a689758`  
+Heads auditados: F0.2 `b595dff`, F0.3 `e3561b5`, F0.4 `1455239`, F0.5 `454c281`, F0.6 `14e944d`, F0.7 `47e5340`, F0.8 `af4b9bd`.
+
+### Veredito
+
+`G1 BLOCKED / PARTIAL — não READY`.
+
+### Confirmado
+
+- checkpoint F0.2 resolvível em `checkpoints/F0-02.json`;
+- apenas um checkpoint F0.8 canônico, `F0-08-dependency-security.json`;
+- evidências atuais F0.2–F0.8 materializadas no closure;
+- `source_commit` dos pares evidence/checkpoint e inventário de candidatos reconciliados aos sete HEADs reais;
+- JSONs de `docs/goal` parseiam, `git diff --check` não produz saída e worktrees estão limpos;
+- todos os itens F0.2–F0.8 permanecem honestamente `PARTIAL`.
+
+### Bloqueadores remanescentes
+
+Provider/sandbox real, integração de produto, WebContentsView/CDP, ABI/rebuild, matriz multiplataforma, CI remoto, autenticação/licenças e demais itens `NOT_TESTED`/`NOT_VERIFIED`. F1 não deve iniciar; não há autorização para push/merge.
+
+EVIDENCE: `git -C <worktree> rev-parse HEAD` e `git -C <worktree> status --porcelain` -> sete heads reconciliados e worktrees limpos.
+
 ## Critério de fechamento
 
 Executar os gaps técnicos no HEAD exato que será publicado, reconciliar cada `source_commit`, manter NOT_TESTED explícito quando a execução não for possível, executar CI remoto verde e obter revisão independente final do conjunto. Até isso, não marcar G1 READY, não iniciar F1 e não fazer push/merge sem autorização adicional.

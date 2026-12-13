@@ -16,5 +16,7 @@
   "changed": ["local Node is v26.13.1 versus recorded v26.13.0", "F0.6 Codex CLI probe measured 0.172.0 versus recorded 0.169.0"],
   "not_verified": ["Electron 45 embedded runtime and better-sqlite3 ABI", "primary sources for several providers", "CLI redistribution/commercial terms", "Supabase public-client auth", "30 individual targets", "production authentication and paid APIs"],
   "blocked": ["Nexus license/VM", "signing certificate", "commercial terms for delegated CLIs"],
-  "next": "Keep provider and production-auth claims NOT_VERIFIED/BLOCKED until F7/F12 or explicit owner decision; G1 review may proceed with these blockers visible."
+  "next": "Keep provider and production-auth claims NOT_VERIFIED/BLOCKED until F7/F12 or explicit owner decision; G1 review may proceed with these blockers visible.",
+  "source_commit": "argon/f0-08-dependency-security@af4b9bd",
+  "current_recheck": ["argon/docs/goal/evidence/F0-08-RECHECK-CURRENT-2026-12-13.log", "argon/docs/goal/evidence/F0-08-CHECK-CURRENT-2026-12-13.log"]
 }

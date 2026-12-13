@@ -1,0 +1,5 @@
+COMMANDS: npm run check; npm run m5:smoke twice
+BRANCH: argon/f0-02-electron
+SOURCE_HEAD: b595dff (documentation-only provenance commit after 558180d runtime verification)
+RESULT: npm run check EXIT 0; M5 graceful/pre-handshake/crash matrix EXIT 0 twice with codes 0/23/4294930435 and no child or descendant remaining.
+INTERPRETATION: local verification is PASS for the covered fixture and Windows process matrix; provider/sandbox real, WebContentsView/CDP, portability and product preview remain NOT_PROVEN.
