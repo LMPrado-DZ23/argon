@@ -1,10 +1,11 @@
 DATE: 2026-12-13
 BRANCH: argon/f0-04-sqlite
-SOURCE_COMMIT: 3efea88
+SOURCE_COMMIT: 6cfdc9f
 COMMAND: npm run lint; npm run typecheck
 RESULT: EXIT 0; lint and typecheck PASS.
 COMMAND: npm audit fix --package-lock-only --ignore-scripts; npm audit --audit-level=low
 RESULT: EXIT 0; 0 vulnerabilities.
 COMMAND: npm ci --ignore-scripts; npm ls next zod @vercel/sandbox --depth=0
 RESULT: EXIT 0; installed Next 15.5.29, Zod 4.6.7, @vercel/sandbox 5.3.1; audit 0 vulnerabilities.
+MIGRATION: Zod 4 schema compatibility fixed in 6cfdc9f; clean typecheck PASS after npm ci.
 LIMIT: This remediation fixes CI dependency audit only. F0.4 remains PARTIAL; rebuild-from-source, full ADR-005 corpus, random kills, adversarial writer, ENOSPC/EPERM, power-loss/filesystem matrix and native handle integration remain NOT_TESTED.
