@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "item": "F0-G1-CURRENT-AUDIT",
+  "date": "2026-12-13",
+  "status": "BLOCKED_PARTIAL",
+  "command": "git status --short --branch; git rev-parse --short HEAD; parse each spike evidence JSON",
+  "result": {
+    "branches_clean": true,
+    "pushes_or_merges_performed": false,
+    "f0_1": {"branch": "argon/f0-01-adr-reconciliation", "head": "a9d134b", "status": "ACCEPTED_DOCUMENTARY_RUNTIME_PROOFS_PENDING"},
+    "product_removal": {"branch": "argon/f0-product-removal", "head": "8e9e4f1", "status": "PARTIAL", "local_check": "PASS", "remote_ci": "NOT_TESTED"},
+    "f0_2": {"branch": "argon/f0-02-electron", "head": "830686e", "status": "PARTIAL", "evidence": "20/20 HMR cycles normal and 20/20 retry; real product preview/provider/sandbox NOT_TESTED"},
+    "f0_3": {"branch": "argon/f0-03-path-jail", "head": "6d61867", "status": "PARTIAL", "evidence": "Windows C: native fixture; D:/cross-platform/product writer NOT_TESTED"},
+    "f0_4": {"branch": "argon/f0-04-checkpoint-journal", "head": "c376b76", "status": "PARTIAL", "evidence": "local journal invariants PASS; packaged Electron/full corpus/environment matrix NOT_TESTED"},
+    "f0_5": {"branch": "argon/f0-05-isolation", "head": "e62e55e", "status": "PARTIAL", "evidence": "Docker boundary PASS; AppContainer/N4/N6/N8/N9/product runner NOT_TESTED"},
+    "f0_6": {"branch": "argon/f0-06-cli-protocol", "head": "4a9931c", "status": "PARTIAL", "evidence": "initialize/thread-start/control cleanup PASS; streaming/active cancel/resume/MCP/native actions NOT_TESTED"},
+    "f0_7": {"branch": "argon/f0-07-benchmark", "head": "d11df51", "status": "PARTIAL", "evidence": "synthetic 5-sample benchmark PASS; real Electron/event bus/RSS/provider/preview/disk NOT_TESTED"},
+    "f0_8": {"branch": "argon/f0-08-revalidation", "head": "b1c300f", "status": "PARTIAL", "evidence": "versions reconciled; Electron ABI/provider/license/production auth NOT_VERIFIED"}
+  },
+  "gate": "G1",
+  "verdict": "BLOCKED / NOT_READY",
+  "blockers": ["F0.1 runtime proofs pending", "F0.2-F0.8 contain explicit NOT_TESTED/NOT_VERIFIED criteria", "remote CI not run on candidate branches", "no branch is authorized for push yet"],
+  "next": "Independent audit of this consolidated snapshot, then resolve or explicitly accept each blocker; do not start F1 and do not push/merge."
+}

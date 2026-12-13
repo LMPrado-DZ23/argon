@@ -14,7 +14,7 @@
   "G1": { "status": "BLOCKED_INDEPENDENT_REVIEW_CURRENT", "evidence": "argon/docs/goal/evidence/F0-G1-INDEPENDENT-REVIEW-CURRENT-2026-12-13.md", "reviewed_head": "9111b10; F0.2 b595dff, F0.3 e3561b5, F0.4 1455239, F0.5 454c281, F0.6 14e944d, F0.7 47e5340, F0.8 af4b9bd", "verdict": "G1 BLOCKED / PARTIAL; current evidence materialized, technical gaps remain" },
   "CONTINUATION": { "status": "AUTHORIZED", "evidence": "argon/docs/goal/evidence/AUTHORIZATION-CONTINUITY-2026-12-13.md" }
  },
- "note": "PENDING nao conta como funcional. PASS exige evidence/ com comando e saida real.",
+ "note": "PENDING nao conta como funcional. PASS exige evidence/ com comando e saida real. G1 current audit: BLOCKED/PARTIAL; candidate branches are clean but remote CI and explicit technical gaps remain.",
  "counts": {
   "parity": 64,
   "superiority": 32,
