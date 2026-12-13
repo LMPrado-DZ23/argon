@@ -26,8 +26,10 @@ const run = async () => {
   await app.whenReady();
   const window = new BrowserWindow({
     show: false,
-    webPreferences: { preload: path.join(root, "preload.cjs") },
-    offscreen: true,
+    webPreferences: {
+      preload: path.join(root, "preload.cjs"),
+      offscreen: true,
+    },
   });
   window.webContents.setFrameRate(30);
   window.webContents.startPainting();
