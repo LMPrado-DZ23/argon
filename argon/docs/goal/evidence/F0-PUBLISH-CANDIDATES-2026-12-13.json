@@ -17,12 +17,12 @@
   "local_candidates": [
     {
       "branch": "argon/f0-02-electron",
-      "head": "3415ccc9a5322846d525fe081a5dfdbe349fd132",
+      "head": "7b7c2e9354f9d3b4ad5914812c5b22247980a95b",
       "worktree_clean": true,
       "check": "npm run check",
       "check_result": "EXIT 0; 275 tests, 131 roadmap, 8 MJS, Next.js build and worker build PASS; Electron first paint PASS in GPU and disabled-GPU smoke",
       "source_code_commit": "241574872e056ee09a9a63aa2f03f501d643e29a",
-      "promotion": "PARTIAL; HMR/diagnostics/crash-tree/WebContentsView and sandbox integration remain"
+      "promotion": "PARTIAL; first paint independently reviewed; HMR/diagnostics/crash-tree/WebContentsView and sandbox integration remain"
     },
     {
       "branch": "argon/f0-04-sqlite",
