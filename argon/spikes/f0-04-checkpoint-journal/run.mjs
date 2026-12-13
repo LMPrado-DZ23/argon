@@ -1,6 +1,6 @@
 import { DatabaseSync } from 'node:sqlite';
 import { createHash } from 'node:crypto';
-import { mkdtempSync, mkdirSync, readFileSync, renameSync, rmSync, unlinkSync, writeFileSync, existsSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, unlinkSync, writeFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -18,6 +18,12 @@ const die = (message) => { throw new Error(message); };
 function openDatabase(root) {
   const db = new DatabaseSync(join(root, 'state.sqlite'));
   db.exec('PRAGMA journal_mode = WAL; PRAGMA synchronous = FULL; PRAGMA foreign_keys = ON;');
+  const journalMode = db.prepare('PRAGMA journal_mode').get().journal_mode;
+  const synchronous = db.prepare('PRAGMA synchronous').get().synchronous;
+  if (String(journalMode).toLowerCase() !== 'wal' || synchronous !== 2) {
+    db.close();
+    die(`sqlite pragmas not applied: journal_mode=${journalMode}; synchronous=${synchronous}`);
+  }
   db.exec(`
     CREATE TABLE IF NOT EXISTS op_journal(
       seq INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -127,7 +133,8 @@ function reconcile(root) {
   const journal = db.prepare('SELECT phase FROM op_journal WHERE op_id = ? ORDER BY seq').all(opId).map((row) => row.phase);
   const events = db.prepare('SELECT topic FROM event_outbox ORDER BY seq').all().map((row) => row.topic);
   db.close();
-  return { result, integrity, journal, events, restoredByteForByte: readFileSync(target).equals(before), tempExists: existsSync(tmp), backupExists: existsSync(bak) };
+  const tree = readdirSync(join(root, 'project')).sort();
+  return { result, integrity, journal, events, restoredByteForByte: readFileSync(target).equals(before), treeIsExact: tree.length === 1 && tree[0] === 'target.txt', tree, pragmas: { journalMode: 'wal', synchronous: 2 }, tempExists: existsSync(tmp), backupExists: existsSync(bak) };
 }
 
 function runParent() {
@@ -143,8 +150,12 @@ function runParent() {
       rmSync(root, { recursive: true, force: true });
     }
   }
-  const allPass = cases.every((item) => item.childExit === 17 && item.result !== 'conflict' && item.integrity === 'ok' && item.restoredByteForByte && !item.tempExists && !item.backupExists && item.journal.at(-1) === 'RECONCILE_SUMMARY' && item.events.includes('tool.call.reconciled'));
-  console.log(JSON.stringify({ schema: 'argon.f0-04.v2', driver: 'node:sqlite/DatabaseSync', wal: true, synchronous: 'FULL', faults, repetitions, cases: cases.length, allPass, restoredByteForByte: cases.every((item) => item.restoredByteForByte), allJournalTerminal: cases.every((item) => ['ABORTED', 'ROLLED_BACK', 'CONFLICT', 'UNRECOVERABLE'].includes(item.journal.at(-2))), allOutboxReconciled: cases.every((item) => item.events.includes('tool.call.reconciled')), allIntegrityChecksOk: cases.every((item) => item.integrity === 'ok'), cases }));
+  const allJournalTerminal = cases.every((item) => ['ABORTED', 'ROLLED_BACK', 'CONFLICT', 'UNRECOVERABLE'].includes(item.journal.at(-2)) && item.journal.at(-1) === 'RECONCILE_SUMMARY');
+  const allOutboxReconciled = cases.every((item) => item.events.includes('tool.call.reconciled'));
+  const allPragmasVerified = cases.every((item) => item.pragmas.journalMode === 'wal' && item.pragmas.synchronous === 2);
+  const allTreesExact = cases.every((item) => item.treeIsExact);
+  const allPass = cases.every((item) => item.childExit === 17 && item.result !== 'conflict' && item.integrity === 'ok' && item.restoredByteForByte && item.treeIsExact && allPragmasVerified && !item.tempExists && !item.backupExists) && allJournalTerminal && allOutboxReconciled && allTreesExact;
+  console.log(JSON.stringify({ schema: 'argon.f0-04.v2', driver: 'node:sqlite/DatabaseSync', wal: true, synchronous: 'FULL', faults, repetitions, cases: cases.length, allPass, restoredByteForByte: cases.every((item) => item.restoredByteForByte), allTreesExact, allJournalTerminal, allOutboxReconciled, allPragmasVerified, allIntegrityChecksOk: cases.every((item) => item.integrity === 'ok'), cases }));
   if (!allPass) process.exitCode = 1;
 }
 
