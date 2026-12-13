@@ -8,7 +8,7 @@
     "branches_clean": true,
     "pushes_or_merges_performed": false,
     "f0_1": {"branch": "argon/f0-01-adr-reconciliation", "head": "a9d134b", "status": "ACCEPTED_DOCUMENTARY_RUNTIME_PROOFS_PENDING"},
-    "product_removal": {"branch": "argon/f0-product-removal", "head": "a8b3a28", "functional_head": "8e9e4f1", "status": "PARTIAL", "local_check": "PASS", "remote_ci": "NOT_TESTED"},
+    "product_removal": {"branch": "argon/f0-continuation", "head": "b68981f", "functional_head": "8e9e4f1", "status": "PARTIAL", "local_check": "PASS", "check_evidence": "argon/docs/goal/evidence/F0-PR15-CURRENT-CHECK-2026-12-13.log", "remote_ci": "REVERIFY_AFTER_REPUBLISH"},
     "f0_2": {"branch": "argon/f0-02-electron", "head": "830686e", "status": "PARTIAL", "evidence": "20/20 HMR cycles normal and 20/20 retry; real product preview/provider/sandbox NOT_TESTED"},
     "f0_3": {"branch": "argon/f0-03-path-jail", "head": "6d61867", "status": "PARTIAL", "evidence": "Windows C: native fixture; D:/cross-platform/product writer NOT_TESTED"},
     "f0_4": {"branch": "argon/f0-04-checkpoint-journal", "head": "c376b76", "status": "PARTIAL", "evidence": "local journal invariants PASS; packaged Electron/full corpus/environment matrix NOT_TESTED"},
@@ -18,9 +18,9 @@
     "f0_8": {"branch": "argon/f0-08-revalidation", "head": "b1c300f", "status": "PARTIAL", "evidence": "versions reconciled; Electron ABI/provider/license/production auth NOT_VERIFIED"}
   },
   "gate": "G1",
-  "remote_ci": {"status": "FAILURE_ON_VERIFY", "source": "argon/docs/goal/evidence/F0-REMOTE-CI-STATUS-2026-12-13.json", "failure_logs": "read-only gh run view --job ... --log-failed", "prs": [15, 16, 17], "verify": "FAILURE", "causes": {"PR15": "27 vulnerabilities in the older published lockfile snapshot", "PR16_PR17": "preload.cjs require() rejected by no-require-imports in the older published snapshot"}, "local_remediation": {"product_removal": "npm run check PASS and npm audit low PASS on current local branch", "f0_02": "npm run lint PASS; current preload.cjs has explicit CommonJS lint exception; HMR/M5 smoke PASS"}, "other_jobs": "portability windows/macos, postgres-contracts and auth-server-contracts SUCCESS"},
+  "remote_ci": {"status": "PR15_REPUBLISH_PENDING", "source": "argon/docs/goal/evidence/F0-REMOTE-CI-STATUS-2026-12-13.json", "failure_logs": "read-only gh run view --job ... --log-failed", "prs": [15, 16, 17], "previous_failure": "PR15 verify rejected the old lockfile with 27 vulnerabilities", "local_remediation": {"product_removal": "cherry-pick dc00968; npm ci; npm run security:audit PASS; npm run check PASS at local b68981f", "zod": "cherry-pick 6b8aeeb; npm run check PASS at local b68981f", "f0_02": "npm run lint PASS; current preload.cjs has explicit CommonJS lint exception; HMR/M5 smoke PASS"}, "other_jobs": "portability windows/macos, postgres-contracts and auth-server-contracts SUCCESS on prior PR15 run"},
   "independent_review": {"status": "BLOCKED", "source": "argon/docs/goal/evidence/F0-G1-INDEPENDENT-REVIEW-READINESS-2026-12-13.md", "verdict": "local candidates are clean and contain remediation; published PR heads are stale and remote verify remains failed"},
   "verdict": "BLOCKED / NOT_READY",
-  "blockers": ["F0.1 runtime proofs pending", "F0.2-F0.8 contain explicit NOT_TESTED/NOT_VERIFIED criteria", "published PRs #15/#16/#17 have verify FAILURE", "no branch is authorized for push yet"],
-  "next": "Obtain explicit additional authorization before publishing corrected candidates; wait for green remote CI, then resolve or explicitly accept every remaining F0 blocker; do not start F1 or merge."
+  "blockers": ["F0.1 runtime proofs pending", "F0.2-F0.8 contain explicit NOT_TESTED/NOT_VERIFIED criteria", "PR15 requires CI re-verification after b68981f publication", "G1 cannot close on CI alone"],
+  "next": "Publish b68981f normally to PR15, verify remote CI for all three current heads, then request independent review of final versions; do not start F1 or merge."
 }
