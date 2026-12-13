@@ -21,7 +21,7 @@
       "worktree_clean": true,
       "check": "npm run check",
       "check_result": "EXIT 0; 275 tests, 131 roadmap, 8 MJS, Next.js build and worker build PASS; Electron first paint PASS in GPU and disabled-GPU smoke",
-      "source_code_commit": "67fcc35",
+      "source_code_commit": "558180d",
       "promotion": "PARTIAL; first paint, synthetic HMR, real diagnostic probe, and Windows graceful+pre-handshake+crash cleanup independently reviewed; provider sandbox, spontaneous fork failure, portability, functional IPC and WebContentsView integration remain"
     },
     {
