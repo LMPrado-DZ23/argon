@@ -14,6 +14,7 @@
     "packaged_runtime_smoke": "PASS",
     "first_paint_event": "PASS",
     "capture_page_auxiliary": "PASS",
+    "save_to_repaint_hmr_synthetic": "PASS",
     "electron_permission_api": "NOT_PROVEN",
     "standalone_node_permission_compatibility": "PASS"
   },
@@ -25,13 +26,13 @@
     "argon/docs/goal/evidence/F0-02-CI-REMEDIATION-2026-12-13.log",
     "argon/docs/goal/evidence/F0-02-WEBCONTENTSVIEW-EXPERIMENT-2026-12-13.log"
   ],
-  "next": "integrar WebContentsView/CDP; medir M3 save→repaint/HMR e M4 diagnóstico; provar M5 árvore completa após crash/fechamento; Electron permission API permanece não disponível",
+  "next": "integrar HMR ao preview real com WebContentsView/CDP; medir M4 diagnóstico; provar M5 árvore completa após crash/fechamento; Electron permission API permanece não disponível",
   "recheck_evidence": "argon/docs/goal/evidence/F0-02-RECHECK-2026-12-13.log",
-  "source_commit": "argon/f0-02-electron@241574872e056ee09a9a63aa2f03f501d643e29a"
+  "source_commit": "argon/f0-02-electron@469a21e"
   ,"independent_review": {
     "status": "PARTIAL",
-    "evidence": "argon/docs/goal/evidence/F0-02-INDEPENDENT-REVIEW-PAINT-FIX-2026-12-13.md",
-    "reviewer": "Aristotle",
-    "commit_reviewed": "241574872e056ee09a9a63aa2f03f501d643e29a"
+    "evidence": "argon/docs/goal/evidence/F0-02-INDEPENDENT-REVIEW-HMR-2026-12-13.md",
+    "reviewer": "McClintock",
+    "commit_reviewed": "469a21e"
   }
 }
