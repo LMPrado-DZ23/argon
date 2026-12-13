@@ -1,6 +1,6 @@
 import { app, BrowserWindow, ipcMain, utilityProcess } from "electron";
 import { mkdir, writeFile } from "node:fs/promises";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 const root = path.dirname(fileURLToPath(import.meta.url));

@@ -1,0 +1,5 @@
+COMMAND: npm run lint
+RESULT: PASS; eslint . --max-warnings 0.
+COMMAND: npm exec --prefix .\argon\spikes\f0-02-electron -- electron -- .\argon\spikes\f0-02-electron\main.mjs
+RESULT: PASS; electron=45.7.0; IPC renderer-main=pong; rendererErrors=[]; utilityExit={code:0}; permissionApi=false remains explicitly NOT_AVAILABLE.
+FIX: preload stays CommonJS because Electron 45 did not load the ESM preload in this runtime; the single require boundary is locally documented with a targeted ESLint suppression.
