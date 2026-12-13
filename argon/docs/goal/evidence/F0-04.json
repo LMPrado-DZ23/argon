@@ -2,11 +2,11 @@
   "item": "F0-04",
   "titulo": "Spike SQLite em Electron: node:sqlite e better-sqlite3",
   "status": "PARTIAL",
-  "data": "2026-12-13T23:20:00-03:00",
-  "comando": "node argon/spikes/f0-04-checkpoint-journal/run.mjs; npm exec -- electron argon/spikes/f0-04-sqlite/sqlite-main.mjs; npm exec -- electron argon/spikes/f0-04-sqlite/better-sqlite3-main.mjs",
+  "data": "2026-12-14T00:00:00-03:00",
+  "comando": "(workdir argon/spikes/f0-04-sqlite) npm exec -- electron sqlite-main.mjs; npm exec -- electron better-sqlite3-main.mjs; node ../f0-04-checkpoint-journal/run.mjs; npm exec -- electron --no-sandbox sqlite-main.mjs; npm exec -- electron --no-sandbox better-sqlite3-main.mjs",
   "exit_code": 1,
-  "saida": "CURRENT RECHECK: default node:sqlite exit=0 durable=true; default better-sqlite3 exit=1 with empty utility output; checkpoint-journal exit=0 with 15 cases and allPass=true; both current --no-sandbox utility smokes exit=1 with empty output. Historical baseline below is retained as historical only.",
-  "historical_baseline": {"exit_code": 0, "summary": "Earlier evidence reported durable=true for node:sqlite and better-sqlite3; this was not reproduced by the current exact invocation and is not authoritative for promotion."},
+  "saida": "CORRECTED-PATH RECHECK: default node:sqlite exit=0 durable=true; default better-sqlite3 exit=0 durable=true; checkpoint-journal exit=0 allPass=true over 15 cases; node:sqlite --no-sandbox exit=0; better-sqlite3 --no-sandbox exit=1 with empty utility output.",
+  "historical_baseline": {"exit_code": 0, "summary": "Earlier evidence retained for provenance; corrected-path recheck now reproduces default node:sqlite and better-sqlite3, while better-sqlite3 --no-sandbox remains unresolved."},
   "artefatos": [
     "argon/spikes/f0-04-sqlite/sqlite-main.mjs",
     "argon/spikes/f0-04-sqlite/sqlite-utility.mjs",
@@ -29,10 +29,10 @@
   ],
   "autor": "self-verified; latest independent review PARTIAL",
   "source_commit": "argon/f0-04-sqlite@ae87291+35d98e6 (journal harness); better-sqlite3 smoke @b951fa3",
-  "recheck": "argon/docs/goal/evidence/F0-04-RECHECK-2026-12-13.log",
+  "recheck": "argon/docs/goal/evidence/F0-04-RECHECK-CORRECT-PATH-2026-12-14.log",
   "checkpoint_journal_evidence": "argon/docs/goal/evidence/F0-04-CHECKPOINT-JOURNAL-2026-12-13.log",
   "independent_review": "PARTIAL; hardened allPass invariants and traceability confirmed; full ADR-005 matrix, random kills, adversarial writer, ENOSPC/EPERM, power-loss/filesystem matrix, native integration, rebuild and benchmarks remain NOT_TESTED",
-  "current_recheck": {"status": "PARTIAL", "command": "npm exec -- electron sqlite-main.mjs; npm exec -- electron better-sqlite3-main.mjs; node argon/spikes/f0-04-checkpoint-journal/run.mjs; npm exec -- electron --no-sandbox sqlite-main.mjs; npm exec -- electron --no-sandbox better-sqlite3-main.mjs", "result": "default node:sqlite EXIT=0 durable=true; default better-sqlite3 EXIT=1 with empty utility output; journal EXIT=0 allPass=true over 15 cases; both no-sandbox invocations EXIT=1 with empty utility output", "saved_output": "argon/docs/goal/evidence/F0-04-RECHECK-LATEST-2026-12-13.log", "interpretation": "Current run preserves PARTIAL and contradicts a historical no-sandbox PASS claim; exact invocation must be reconciled before any promotion. Rebuild-from-source, full ADR-005 corpus, random/adversarial/power-loss/filesystem matrix remain NOT_TESTED"},
+  "current_recheck": {"status": "PARTIAL", "command": "(workdir argon/spikes/f0-04-sqlite) npm exec -- electron sqlite-main.mjs; npm exec -- electron better-sqlite3-main.mjs; node ../f0-04-checkpoint-journal/run.mjs; npm exec -- electron --no-sandbox sqlite-main.mjs; npm exec -- electron --no-sandbox better-sqlite3-main.mjs", "result": "default node:sqlite EXIT=0 durable=true; default better-sqlite3 EXIT=0 durable=true; journal EXIT=0 allPass=true over 15 cases; node:sqlite --no-sandbox EXIT=0; better-sqlite3 --no-sandbox EXIT=1 with empty utility output", "saved_output": "argon/docs/goal/evidence/F0-04-RECHECK-CORRECT-PATH-2026-12-14.log", "interpretation": "Corrected workdir reproduces both default bindings and node:sqlite no-sandbox; better-sqlite3 no-sandbox remains a real failure. Rebuild-from-source, full ADR-005 corpus, random/adversarial/power-loss/filesystem matrix remain NOT_TESTED"},
   "sandbox_compatibility_recheck": {"status":"PARTIAL","command":"npm exec -- electron --no-sandbox sqlite-main.mjs; npm exec -- electron --no-sandbox better-sqlite3-main.mjs","result":"both current no-sandbox invocations exited 1 with empty utility output; prior PASS evidence requires exact invocation reconciliation", "saved_output":"argon/docs/goal/evidence/F0-04-RECHECK-LATEST-2026-12-13.log", "followup":"argon/docs/goal/evidence/F0-04-SQLITE-NO-SANDBOX-LATEST-2026-12-13.log", "interpretation":"The packaged utility smoke is not stable across recorded invocations; no promotion is allowed until the discrepancy is explained"},
   "latest_independent_review": "argon/docs/goal/evidence/F0-04-INDEPENDENT-REVIEW-LATEST-2026-12-13.md"
 }
