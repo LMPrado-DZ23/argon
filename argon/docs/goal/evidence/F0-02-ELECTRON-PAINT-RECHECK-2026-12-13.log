@@ -42,3 +42,6 @@ RESULT_12: EXIT 0; 8 tests PASS, including real probe healthy endpoint, unavaila
 INTERPRETATION_12: M4 real probe paths are independently reviewed as PASS locally; provider/sandbox isolation, rendering and additional HTTP boundary cases remain NOT_PROVEN.
 COMMAND_13: npm run check (HEAD 5f233de plus final local test set)
 RESULT_13: EXIT 0; admission PASS; lint PASS; typecheck PASS; 283 tests PASS; roadmap 131 tests PASS; MJS gate 8 tests PASS; Next.js production build PASS; worker build PASS.
+COMMAND_14: npm run m5:smoke twice (HEAD c4e48a6)
+RESULT_14: Each run executed graceful and crash scenarios; all four graceful exits were code=0, crash exits were exactly code=4294930435/signal=null, childAliveAfterClose=false, descendantsAfterClose=[], cleanup=PASS.
+INTERPRETATION_14: M5 local graceful+crash matrix is independently reviewed as PASS on Windows; pre-handshake failure, portability and detached-process limits remain NOT_PROVEN.
