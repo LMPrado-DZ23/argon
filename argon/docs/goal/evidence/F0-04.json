@@ -25,7 +25,7 @@
     "ReplaceFileW/semântica de FILE_SHARE_DELETE e desempenho p50/p95/p99"
   ],
   "autor": "self-verified; independent review PARTIAL",
-  "source_commit": "argon/f0-04-sqlite@ae87291",
+  "source_commit": "argon/f0-04-sqlite@35d98e6",
   "recheck": "argon/docs/goal/evidence/F0-04-RECHECK-2026-12-13.log",
   "checkpoint_journal_evidence": "argon/docs/goal/evidence/F0-04-CHECKPOINT-JOURNAL-2026-12-13.log"
 }
