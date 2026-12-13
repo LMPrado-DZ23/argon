@@ -57,6 +57,15 @@ Provider/sandbox real, integração de produto, WebContentsView/CDP, ABI/rebuild
 
 EVIDENCE: `git -C <worktree> rev-parse HEAD` e `git -C <worktree> status --porcelain` -> sete heads reconciliados e worktrees limpos.
 
+## Verificação final do HEAD — 2026-12-13
+
+Revisor: Aristotle (independente, somente leitura)  
+HEAD revisado: `67201cd`
+
+`JSON_PARSE_PASS (509 files)`; `git diff --check` PASS; closure e sete worktrees limpos; referências evidence/checkpoint resolvíveis; `source_commit` de cada par corresponde ao HEAD real e ao inventário de candidatos; F0.2–F0.8 permanecem `PARTIAL` sem promoção indevida.
+
+Veredito final: `G1 BLOCKED / PARTIAL — não READY`. Permanecem os gaps técnicos já declarados: provider/sandbox e integração de produto, matrizes multiplataforma/ABI, CI remoto, autenticação/licenças e demais itens `NOT_TESTED`/`NOT_VERIFIED`.
+
 ## Critério de fechamento
 
 Executar os gaps técnicos no HEAD exato que será publicado, reconciliar cada `source_commit`, manter NOT_TESTED explícito quando a execução não for possível, executar CI remoto verde e obter revisão independente final do conjunto. Até isso, não marcar G1 READY, não iniciar F1 e não fazer push/merge sem autorização adicional.
