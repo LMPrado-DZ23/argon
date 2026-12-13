@@ -2,7 +2,7 @@
   "schema": 1,
   "item": "F0.2",
   "slice": "electron-runtime-ipc-and-utility-process",
-  "date": "2026-12-13",
+  "date": "2026-12-13T22:20:00-03:00",
   "branch": "argon/f0-02-electron",
   "status": "PARTIAL",
   "acceptance": {
@@ -32,16 +32,18 @@
     "argon/docs/goal/evidence/F0-02-M5-CURRENT-2026-12-13.log",
     "argon/docs/goal/evidence/F0-02-HMR-CURRENT-2026-12-13.log",
     "argon/docs/goal/evidence/F0-02-HMR-RETRY-CURRENT-2026-12-13.log",
-    "argon/docs/goal/evidence/F0-02-M5-LATEST-2026-12-13.log"
+    "argon/docs/goal/evidence/F0-02-M5-LATEST-2026-12-13.log",
+    "argon/docs/goal/evidence/F0-02-PRODUCT-PATH-PROBE-2026-12-13.log"
   ],
   "next": "integrar HMR ao preview real com WebContentsView/CDP e executar o probe através do provider/sandbox real; fechar diagnóstico M4, crash/árvore M5, adicionar timeout global e validar portabilidade; Electron permission API permanece não disponível",
   "recheck_evidence": "argon/docs/goal/evidence/F0-02-RECHECK-2026-12-13.log",
-  "source_commit": "argon/f0-02-electron@deb6bb7; latest evidence uncommitted",
-  "latest_recheck": {"status":"PASS","result":"HMR normal/retry 20/20 and M5 three scenarios PASS; product integration remains NOT_TESTED"}
-  ,"independent_review": {
-    "status": "PASS_LIMITED_FIXTURE",
-    "evidence": "argon/docs/goal/evidence/F0-02-INDEPENDENT-REVIEW-HMR-20-CYCLES-2026-12-13.md",
+  "source_commit": "argon/f0-02-electron@7ba2149; fixture source remains deb6bb7",
+  "latest_recheck": {"status":"PASS_LIMITED_FIXTURE","result":"HMR normal/retry 20/20 and M5 three scenarios PASS; bounded product-path probe found no current Electron product path, so integration remains NOT_TESTED","product_path_probe":"argon/docs/goal/evidence/F0-02-PRODUCT-PATH-PROBE-2026-12-13.log"},
+  "independent_review": {
+    "status": "BLOCKED/NOT_READY",
+    "evidence": "argon/docs/goal/evidence/F0-02-INDEPENDENT-REVIEW-LATEST-2026-12-13.md",
     "reviewer": "Aristotle",
-    "commit_reviewed": "deb6bb7"
+    "commit_reviewed": "7ba2149",
+    "finding": "Fixture evidence is valid only as PARTIAL; no product Electron path exists in the current base"
   }
 }
