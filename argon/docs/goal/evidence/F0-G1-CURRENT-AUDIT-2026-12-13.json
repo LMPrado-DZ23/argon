@@ -19,7 +19,8 @@
   },
   "gate": "G1",
   "remote_ci": {"status": "FAILURE_ON_VERIFY", "source": "argon/docs/goal/evidence/F0-REMOTE-CI-STATUS-2026-12-13.json", "failure_logs": "read-only gh run view --job ... --log-failed", "prs": [15, 16, 17], "verify": "FAILURE", "causes": {"PR15": "27 vulnerabilities in the older published lockfile snapshot", "PR16_PR17": "preload.cjs require() rejected by no-require-imports in the older published snapshot"}, "local_remediation": {"product_removal": "npm run check PASS and npm audit low PASS on current local branch", "f0_02": "npm run lint PASS; current preload.cjs has explicit CommonJS lint exception; HMR/M5 smoke PASS"}, "other_jobs": "portability windows/macos, postgres-contracts and auth-server-contracts SUCCESS"},
+  "independent_review": {"status": "BLOCKED", "source": "argon/docs/goal/evidence/F0-G1-INDEPENDENT-REVIEW-READINESS-2026-12-13.md", "verdict": "local candidates are clean and contain remediation; published PR heads are stale and remote verify remains failed"},
   "verdict": "BLOCKED / NOT_READY",
   "blockers": ["F0.1 runtime proofs pending", "F0.2-F0.8 contain explicit NOT_TESTED/NOT_VERIFIED criteria", "published PRs #15/#16/#17 have verify FAILURE", "no branch is authorized for push yet"],
-  "next": "Independent audit of this consolidated snapshot, then resolve or explicitly accept each blocker; do not start F1 and do not push/merge."
+  "next": "Obtain explicit additional authorization before publishing corrected candidates; wait for green remote CI, then resolve or explicitly accept every remaining F0 blocker; do not start F1 or merge."
 }
