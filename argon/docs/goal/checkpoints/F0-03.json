@@ -18,5 +18,7 @@
   "decisoes": ["Não declarar PASS sem D: e matriz multiplataforma; manter PARTIAL mesmo com M23 provado no fixture C:."],
   "bloqueios": ["D: indisponível no ambiente; matriz macOS/Linux/WSL e integração no writer do produto não fazem parte desta execução."],
   "proximo": "Registrar a ausência de D: e matriz multiplataforma como NOT_TESTED; integrar o adaptador ao writer somente em fatia de produto autorizada.",
-  "followup_evidence": ["argon/docs/goal/evidence/F0-03-native-links.log", "argon/docs/goal/evidence/F0-03-native-handle.log", "argon/docs/goal/evidence/F0-03-ntcreatefile.log", "argon/docs/goal/evidence/F0-03-toctou.log"]
+  "followup_evidence": ["argon/docs/goal/evidence/F0-03-native-links.log", "argon/docs/goal/evidence/F0-03-native-handle.log", "argon/docs/goal/evidence/F0-03-ntcreatefile.log", "argon/docs/goal/evidence/F0-03-toctou.log"],
+  "source_commit": "argon/f0-03-path-jail@e3561b5",
+  "current_recheck": "argon/docs/goal/evidence/F0-03-RECHECK-CURRENT-2026-12-13.log"
 }

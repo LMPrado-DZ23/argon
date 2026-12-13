@@ -1,0 +1,5 @@
+COMMANDS: node checkpoint-journal/run.mjs; electron --no-sandbox sqlite-main.mjs; electron --no-sandbox better-sqlite3-main.mjs
+BRANCH: argon/f0-04-sqlite
+SOURCE_HEAD: 1455239
+RESULT: checkpoint journal allPass=true with 15/15 cases; node:sqlite Electron 45.7.0 durable=true exit=0; better-sqlite3 Electron 45.7.0 durable=true exit=0.
+LIMIT: rebuild-from-source, full ADR-005 corpus, random/adversarial/power-loss/filesystem matrix and native writer integration remain NOT_TESTED.

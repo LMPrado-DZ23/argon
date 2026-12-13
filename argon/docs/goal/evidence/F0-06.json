@@ -52,5 +52,7 @@
     "versao instalada difere da versao historica fixada no ADR-003"
   ],
   "autor": "self-verified",
-  "followup": {"status": "PASS", "command": "node scripts/spikes/f0-06-control-probe.mjs", "result": "initialize=true; thread/start efêmero=true; threadId retornado; turn/interrupt inválido respondeu erro JSON-RPC -32600; nenhuma inferência foi iniciada", "saved_output": "argon/docs/goal/evidence/F0-06-control-probe.log", "userAgent": "Codex Desktop/0.177.0-alpha.2.1"}
+  "followup": {"status": "PASS", "command": "node scripts/spikes/f0-06-control-probe.mjs", "result": "initialize=true; thread/start efêmero=true; threadId retornado; turn/interrupt inválido respondeu erro JSON-RPC -32600; nenhuma inferência foi iniciada", "saved_output": "argon/docs/goal/evidence/F0-06-control-probe.log", "userAgent": "Codex Desktop/0.177.0-alpha.2.1"},
+  "source_commit": "argon/f0-06-cli-protocol@14e944d",
+  "current_recheck": "argon/docs/goal/evidence/F0-06-control-probe-recheck.log"
 }

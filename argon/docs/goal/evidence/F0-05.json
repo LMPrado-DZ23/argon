@@ -55,5 +55,7 @@
     "integração de qualquer backend ao runner ARGON"
   ],
   "artefatos": ["argon/docs/goal/evidence/F0-05.json", "argon/docs/goal/evidence/F0-05-followup.log", "argon/docs/goal/checkpoints/F0-05.json", "argon/spikes/f0-05-container-probe.mjs"],
-  "autor": "self-verified"
+  "autor": "self-verified",
+  "source_commit": "argon/f0-05-isolation@454c281",
+  "current_recheck": "argon/docs/goal/evidence/F0-05-RECHECK-CURRENT-2026-12-13.log"
 }

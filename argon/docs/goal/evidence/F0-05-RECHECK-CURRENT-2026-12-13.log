@@ -1,0 +1,5 @@
+COMMAND: node argon/spikes/f0-05-container-runner.mjs --project .f0-work/f0-05-current --probe argon/spikes/f0-05-container-probe.mjs
+BRANCH: argon/f0-05-isolation
+SOURCE_HEAD: 454c281
+RESULT: digest pinned; --init; network none; read-only root; project rw; cap-drop ALL; no-new-privileges; pids=32; read_outside=ENOENT; write_outside=ENOENT; project_write=PASS; network_none=TypeError; secret_env=ABSENT; EXIT 0.
+LIMIT: AppContainer, N4/N6/N8/N9 and product runner integration remain NOT_TESTED.

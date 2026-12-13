@@ -10,5 +10,7 @@
   "nao_provado": ["execução em volume D:", "matriz macOS/Linux/WSL/placeholder de nuvem", "integração do probe ao writer do produto"],
   "autor": "self-verified",
   "followup": {"status": "PASS", "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/spikes/f0-03-native-links.ps1; scripts/spikes/f0-03-native-handle.ps1; scripts/spikes/f0-03-ntcreatefile.ps1; node scripts/spikes/f0-03-toctou.mjs", "result": "junction/hardlink nativos observados; FILE_OPEN_REPARSE_POINT distinguiu identidades; TOCTOU lexical 10.000/10.000 escapou; NtCreateFile relativo abriu seguro 10.000/10.000, rejeitou hardlink 10.000/10.000 com links=2 e recusou junction 10.000/10.000 com NTSTATUS 0xc000050b", "saved_output": ["argon/docs/goal/evidence/F0-03-native-links.log", "argon/docs/goal/evidence/F0-03-native-handle.log", "argon/docs/goal/evidence/F0-03-ntcreatefile.log", "argon/docs/goal/evidence/F0-03-toctou.log"], "interpretation": "M23 nativo de reparse/handle/hardlink foi provado no fixture; D: e matriz multiplataforma continuam não provados"},
-  "environment_recheck": {"status": "NOT_TESTED", "command": "Get-PSDrive -Name D; Test-Path D:\\", "saved_output": "argon/docs/goal/evidence/F0-03-drive-recheck.log", "result": "drive_present=false; volume D: ausente"}
+  "environment_recheck": {"status": "NOT_TESTED", "command": "Get-PSDrive -Name D; Test-Path D:\\", "saved_output": "argon/docs/goal/evidence/F0-03-drive-recheck.log", "result": "drive_present=false; volume D: ausente"},
+  "source_commit": "argon/f0-03-path-jail@e3561b5",
+  "current_recheck": "argon/docs/goal/evidence/F0-03-RECHECK-CURRENT-2026-12-13.log"
 }

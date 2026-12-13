@@ -17,5 +17,7 @@
     "segredos-canário e corpus de 64 MiB; esta execução usa apenas fixtures sem credenciais",
     "ReplaceFileW/semântica de FILE_SHARE_DELETE e desempenho p50/p95/p99"
   ],
-  "autor": "self-verified"
+  "autor": "self-verified",
+  "source_commit": "argon/f0-04-sqlite@1455239",
+  "current_recheck": "argon/docs/goal/evidence/F0-04-RECHECK-CURRENT-2026-12-13.log"
 }

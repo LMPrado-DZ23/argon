@@ -31,5 +31,7 @@
   "bloqueios": [
     "Integração real depende de runtime/processos ainda não implementados."
   ],
-  "proximo": "F0.8 após revisão dos spikes F0.2–F0.7; G1 permanece PENDING."
+  "proximo": "F0.8 após revisão dos spikes F0.2–F0.7; G1 permanece PENDING.",
+  "source_commit": "argon/f0-07-benchmark@47e5340",
+  "current_recheck": "argon/docs/goal/evidence/F0-07-RECHECK-CURRENT-2026-12-13.log"
 }

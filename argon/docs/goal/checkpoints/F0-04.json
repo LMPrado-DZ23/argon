@@ -31,5 +31,7 @@
     "G-D1 depende de Electron 45 empacotado e binding better-sqlite3; permanece NOT_TESTED.",
     "F0.4 não fecha G1 isoladamente; F0.1 e demais fatias continuam governando o gate."
   ],
-  "proximo": "F0.5 ou fechamento coordenado do G1 após revisão independente e resolução dos itens NOT_TESTED aplicáveis."
+  "proximo": "F0.5 ou fechamento coordenado do G1 após revisão independente e resolução dos itens NOT_TESTED aplicáveis.",
+  "source_commit": "argon/f0-04-sqlite@1455239",
+  "current_recheck": "argon/docs/goal/evidence/F0-04-RECHECK-CURRENT-2026-12-13.log"
 }

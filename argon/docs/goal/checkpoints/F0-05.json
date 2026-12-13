@@ -17,5 +17,7 @@
   "riscos": ["Docker Desktop não prova sozinho a integração do broker nem isola daemon/kernel compartilhado."],
   "decisoes": ["Não promover container a AVAILABLE sem N1-N6/N8 e controles positivos completos."],
   "bloqueios": ["F0.5 não fecha G1; implementação do runner e probes N4/N6/N8/N9/AppContainer ainda são necessárias."],
-  "proximo": "Implementar o harness/runner de isolamento em fatia posterior autorizada; manter dispatch fail-closed."
+  "proximo": "Implementar o harness/runner de isolamento em fatia posterior autorizada; manter dispatch fail-closed.",
+  "source_commit": "argon/f0-05-isolation@454c281",
+  "current_recheck": "argon/docs/goal/evidence/F0-05-RECHECK-CURRENT-2026-12-13.log"
 }

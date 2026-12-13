@@ -116,5 +116,7 @@
     "provider latency, HMR, preview paint, disk/SQLite, and concurrent external processes",
     "competitive comparison or Nexus baseline"
   ],
-  "autor": "self-verified"
+  "autor": "self-verified",
+  "source_commit": "argon/f0-07-benchmark@47e5340",
+  "current_recheck": "argon/docs/goal/evidence/F0-07-RECHECK-CURRENT-2026-12-13.log"
 }

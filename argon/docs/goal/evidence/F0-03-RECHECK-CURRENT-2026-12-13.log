@@ -1,0 +1,5 @@
+COMMANDS: f0-03-native-links.ps1; f0-03-native-handle.ps1; f0-03-ntcreatefile.ps1; node f0-03-toctou.mjs
+BRANCH: argon/f0-03-path-jail
+SOURCE_HEAD: e3561b5
+RESULT: safe_open=10000/10000; hardlink_rejected=10000/10000; escape_rejected=10000/10000; lexical TOCTOU escape reproduced; D_VOLUME_PRESENT=False.
+LIMIT: Windows C: fixture only; D:, cross-platform behavior and product-writer integration remain NOT_TESTED.

@@ -15,5 +15,7 @@
   },
   "nao_provado": ["M2 primeira pintura/CDP — NOT_TESTED: Playwright/CDP/Electron WebContentsView não estão disponíveis na fixture", "M3 save→repaint/HMR observado — NOT_TESTED: foram medidas escritas atômicas, não o evento hotUpdatePattern nem repaint", "M4 diagnóstico de compilação — NOT_TESTED", "M5 árvore completa de subprocessos após fechamento/crash do app — NOT_TESTED: o follow-up prova o processo Vite isolado, mas não o crash do main Electron nem a árvore completa", "integração Electron WebContentsView", "backend sandbox declarado pela F0.5"],
   "autor": "self-verified",
-  "followup": {"status": "PASS", "change": "Corrigido o marshalling do JOBOBJECT_EXTENDED_LIMIT_INFORMATION com os quatro campos de memória e chamada por ref struct.", "command": "job-object-smoke.ps1 em 10 execuções", "result": "10/10 PASS; aliveBeforeClose=true e aliveAfterJobClose=false em todas", "saved_output": "argon/docs/goal/evidence/F0-02-followup.log"}
+  "followup": {"status": "PASS", "change": "Corrigido o marshalling do JOBOBJECT_EXTENDED_LIMIT_INFORMATION com os quatro campos de memória e chamada por ref struct.", "command": "job-object-smoke.ps1 em 10 execuções", "result": "10/10 PASS; aliveBeforeClose=true e aliveAfterJobClose=false em todas", "saved_output": "argon/docs/goal/evidence/F0-02-followup.log"},
+  "source_commit": "argon/f0-02-electron@558180d",
+  "current_recheck": "argon/docs/goal/evidence/F0-02-CHECK-HEAD-67fcc35-2026-12-13.log"
 }
