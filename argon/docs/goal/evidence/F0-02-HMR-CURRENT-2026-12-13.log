@@ -1,6 +1,6 @@
 
 > argon-f0-02-electron-spike@0.0.0 hmr:smoke
-> electron --no-sandbox hmr-smoke.mjs
+> electron hmr-smoke.mjs
 
 
 stage: module-loaded ready=false

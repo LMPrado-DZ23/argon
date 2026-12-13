@@ -61,12 +61,9 @@ const stopVite = async (child) => {
   ]);
 };
 
-const atomicReplace = async (filePath, from, to) => {
-  const before = await readFile(filePath, "utf8");
-  const after = before.replace(from, to);
-  if (after === before) throw new Error(`marker not found: ${from}`);
+const atomicWrite = async (filePath, content) => {
   const temporary = `${filePath}.${process.pid}.tmp`;
-  await writeFile(temporary, after, "utf8");
+  await writeFile(temporary, content, "utf8");
   let lastError;
   for (let attempt = 0; attempt < 40; attempt += 1) {
     try {
@@ -80,6 +77,13 @@ const atomicReplace = async (filePath, from, to) => {
     }
   }
   throw lastError;
+};
+
+const atomicReplace = async (filePath, from, to) => {
+  const before = await readFile(filePath, "utf8");
+  const after = before.replace(from, to);
+  if (after === before) throw new Error(`marker not found: ${from}`);
+  await atomicWrite(filePath, after);
 };
 
 let vite;
@@ -152,7 +156,7 @@ const run = async () => {
   console.error(error.stack || error);
   process.exitCode = 1;
   } finally {
-    await writeFile(sourcePath, initialSource, "utf8");
+    await atomicWrite(sourcePath, initialSource);
     console.error("stage: fixture-restored");
     if (vite) await stopVite(vite);
     window?.destroy();
