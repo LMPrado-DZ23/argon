@@ -33,3 +33,7 @@ O veredito daquela rodada foi `G1 BLOCKED / NOT_READY`; esta correção não pro
 ## Terceira revisão — achados residuais
 
 A auditoria seguinte confirmou a proveniência de F0.1 e a correção do schema F0.6, mas identificou duas sobras textuais: a descrição stale de M5 em F0.2 e o caminho relativo de F0.8. Ambas foram corrigidas no commit seguinte. O parecer manteve `G1 BLOCKED / NOT_READY`, corretamente, pelas lacunas técnicas de F0.2–F0.8 e pelo F0.5 bloqueado.
+
+## Veredito final — HEAD 241f452
+
+EVIDENCE: `multi_agent_v1__wait_agent` -> revisão independente somente leitura confirmou branch limpa, JSONs válidos, pares F0.1–F0.8 consistentes, correções documentais PASS e `G1 = BLOCKED / NOT_READY` por lacunas técnicas declaradas.
