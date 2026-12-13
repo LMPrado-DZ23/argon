@@ -1,7 +1,7 @@
 "use client";
 import {z} from 'zod';
 import type {RunEvent,RunSummary,EnqueueRequest} from './types';
-const eventSchema=z.object({eventId:z.string().uuid(),sequence:z.number().int().min(1),workspaceId:z.string().uuid(),projectId:z.string().uuid(),runId:z.string().uuid(),requestId:z.string().uuid(),traceId:z.string().regex(/^[a-f0-9]{32}$/),type:z.string().max(80),occurredAt:z.string().datetime(),payload:z.record(z.unknown())});
+const eventSchema=z.object({eventId:z.string().uuid(),sequence:z.number().int().min(1),workspaceId:z.string().uuid(),projectId:z.string().uuid(),runId:z.string().uuid(),requestId:z.string().uuid(),traceId:z.string().regex(/^[a-f0-9]{32}$/),type:z.string().max(80),occurredAt:z.string().datetime(),payload:z.record(z.string(),z.unknown())});
 /** A browser observer cannot start, cancel or approve work. It only consumes a bounded journal. */
 export async function readRunEvents(response:Response,runId:string,cursor:number,onEvent:(event:RunEvent)=>void):Promise<number>{
  if(!response.ok)throw new Error('N\u00e3o foi poss\u00edvel acompanhar a execu\u00e7\u00e3o ('+response.status+').');
