@@ -1,0 +1,51 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { inspectSandbox } from '../lib/sandbox/diagnostics';
+
+const providerWith = (stdout: string, result: Partial<{ success: boolean; exitCode: number; stderr: string }> = {}) => ({
+  runCommand: async () => ({ success: true, exitCode: 0, stdout, stderr: '', ...result }),
+});
+
+test('sandbox diagnostics certify a responding preview with a clean log', async () => {
+  const result = await inspectSandbox(providerWith(JSON.stringify({ httpStatus: 200, errors: [] })));
+  assert.deepEqual({ success: result.success, status: result.status, hasErrors: result.hasErrors, httpStatus: result.httpStatus }, {
+    success: true, status: 'responding', hasErrors: false, httpStatus: 200,
+  });
+  assert.equal(result.validation, 'http-and-logs');
+});
+
+test('sandbox diagnostics preserve bounded compile errors without claiming health', async () => {
+  const result = await inspectSandbox(providerWith(JSON.stringify({
+    httpStatus: 200,
+    errors: [{ type: 'vite-log', message: "Failed to resolve import 'missing' from 'src/App.jsx'" }],
+  })));
+  assert.equal(result.success, false);
+  assert.equal(result.status, 'errors');
+  assert.equal(result.hasErrors, true);
+  assert.equal(result.errors[0]?.type, 'vite-log');
+  assert.match(result.errors[0]?.message ?? '', /missing/);
+});
+
+test('sandbox diagnostics fail closed for malformed, oversized and failed probe output', async () => {
+  const malformed = await inspectSandbox(providerWith('{"httpStatus":200,"errors":"bad"}'));
+  assert.deepEqual({ status: malformed.status, success: malformed.success, hasErrors: malformed.hasErrors }, {
+    status: 'unavailable', success: false, hasErrors: null,
+  });
+
+  const oversized = await inspectSandbox(providerWith('x'.repeat(65_537)));
+  assert.equal(oversized.status, 'unavailable');
+  assert.equal(oversized.success, false);
+
+  const failed = await inspectSandbox(providerWith('', { success: false, exitCode: 7, stderr: 'probe failed' }));
+  assert.equal(failed.status, 'unavailable');
+  assert.equal(failed.success, false);
+});
+
+test('sandbox diagnostics reject more than twenty-one error records', async () => {
+  const result = await inspectSandbox(providerWith(JSON.stringify({
+    httpStatus: 200,
+    errors: Array.from({ length: 22 }, (_, index) => ({ type: 'vite-log', message: `error-${index}` })),
+  })));
+  assert.equal(result.status, 'unavailable');
+  assert.equal(result.hasErrors, null);
+});
