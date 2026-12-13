@@ -24,3 +24,6 @@ RESULT_6A: EXIT 0; paint width=800 height=600 empty=false; capture 800x600 non-e
 COMMAND_6B: npm exec -- electron argon/spikes/f0-02-electron/main.mjs --no-sandbox --disable-gpu
 RESULT_6B: EXIT 0; paint width=800 height=600 empty=false; capture 800x600 non-empty; IPC pong; utilityExit.code=0; rendererErrors=[]; permission API NOT_AVAILABLE.
 INTERPRETATION_6: M2 first paint is now PROVEN for this fixture in GPU and disabled-GPU runs. M3 HMR/repaint, M4 diagnostics, M5 full crash tree, WebContentsView/CDP and backend sandbox remain NOT_TESTED.
+COMMAND_7: .\node_modules\\.bin\\electron.cmd --no-sandbox hmr-smoke.mjs (from argon/spikes/f0-02-electron)
+RESULT_7: EXIT 0; Vite 8.4.2; atomicWrite=true; initialText=ARGON-HMR-V1; updatedText=ARGON-HMR-V2; initialCaptureNonEmpty=true; updatedCaptureNonEmpty=true; captureChanged=true; updatePaintCount=3.
+INTERPRETATION_7: Save-by-atomic-replace propagated through Vite HMR from V1 to V2 and produced a changed non-empty capture; initial paint event counter remained 0 in this fixture, so M2 evidence remains the canonical main.mjs result and this run proves M3 capture-based repaint only.
