@@ -9,3 +9,5 @@ COMMAND: npm ci --ignore-scripts; npm ls next zod @vercel/sandbox --depth=0
 RESULT: EXIT 0; installed Next 15.5.29, Zod 4.6.7, @vercel/sandbox 5.3.1; audit 0 vulnerabilities.
 MIGRATION: Zod 4 schema compatibility fixed in 6cfdc9f; clean typecheck PASS after npm ci.
 LIMIT: This remediation fixes CI dependency audit only. F0.4 remains PARTIAL; rebuild-from-source, full ADR-005 corpus, random kills, adversarial writer, ENOSPC/EPERM, power-loss/filesystem matrix and native handle integration remain NOT_TESTED.
+COMMAND: npm run check
+RESULT: EXIT 0; admission PASS; 275 tests PASS; 131 roadmap tests PASS; 8 MJS tests PASS; Next.js 15.5.29 production build PASS; worker build PASS.
