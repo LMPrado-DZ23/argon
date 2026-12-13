@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "item": "F0.2",
+  "slice": "electron-runtime-ipc-and-utility-process",
+  "date": "2026-12-13",
+  "branch": "argon/f0-02-electron",
+  "status": "PARTIAL",
+  "acceptance": {
+    "electron_launch": "PASS",
+    "renderer_main_ipc": "PASS",
+    "utility_process_lifecycle": "PASS",
+    "electron_permission_api": "NOT_PROVEN",
+    "standalone_node_permission_compatibility": "PASS"
+  },
+  "evidence": [
+    "argon/docs/goal/evidence/F0-02-electron-run.log",
+    "argon/docs/goal/evidence/F0-02-ELECTRON-2026-12-13.md"
+  ],
+  "next": "investigar isolamento compatível com Electron sem declarar N9 atendido"
+}
