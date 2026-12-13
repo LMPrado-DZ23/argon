@@ -3,7 +3,7 @@
   "titulo": "Spike SQLite em Electron: node:sqlite e better-sqlite3",
   "status": "PARTIAL",
   "data": "2026-12-13T11:00:00-03:00",
-  "comando": "npm exec -- electron argon/spikes/f0-04-sqlite/sqlite-main.mjs; npm exec -- electron argon/spikes/f0-04-sqlite/better-sqlite3-main.mjs",
+  "comando": "node argon/spikes/f0-04-checkpoint-journal/run.mjs; npm exec -- electron argon/spikes/f0-04-sqlite/sqlite-main.mjs; npm exec -- electron argon/spikes/f0-04-sqlite/better-sqlite3-main.mjs",
   "exit_code": 0,
   "saida": "checkpoint-journal v2: 3 faults x 5 repetitions, 15 cases, allPass=true, restoredByteForByte=true, allJournalTerminal=true, allOutboxReconciled=true, allIntegrityChecksOk=true; node:sqlite e better-sqlite3 em Electron 45.7.0 também retornaram durable=true.",
   "artefatos": [
@@ -14,6 +14,8 @@
     "argon/spikes/f0-04-checkpoint-journal/run.mjs",
     "argon/docs/goal/checkpoints/F0-04.json",
     "argon/docs/goal/evidence/F0-04-BETTER-SQLITE3-ELECTRON-2026-12-13.log",
+    "argon/docs/goal/evidence/F0-04-CHECKPOINT-JOURNAL-2026-12-13.log",
+    "argon/docs/goal/evidence/F0-04-RECHECK-2026-12-13.log",
     "argon/docs/goal/evidence/F0-04-INDEPENDENT-REVIEW-BETTER-SQLITE3-2026-12-13.md"
   ],
   "nao_provado": [
