@@ -11,7 +11,7 @@
     "product_removal": {"branch":"argon/f0-continuation","head":"d858951","status":"PARTIAL","remote_ci":"GREEN_ALL_REQUIRED_CHECKS"},
     "f0_2": {"branch":"argon/f0-02-electron","head":"b8626fe","status":"PARTIAL","evidence":"fixture HMR/M5 PASS; product WebContentsView/CDP/provider/sandbox NOT_TESTED"},
     "f0_3": {"branch":"argon/f0-03-path-jail","head":"4d7b57d","status":"PARTIAL","evidence":"Windows C: native fixture limited PASS; D:/cross-platform/product writer NOT_TESTED"},
-    "f0_4": {"branch":"argon/f0-04-sqlite","head":"b2ca592","status":"PARTIAL","evidence":"journal and node:sqlite default PASS; better-sqlite3/current no-sandbox discrepancy; ABI/full matrix NOT_TESTED"},
+    "f0_4": {"branch":"argon/f0-04-sqlite","head":"75398ae","status":"PARTIAL","evidence":"journal 15/15, node:sqlite default and better-sqlite3 default PASS; node:sqlite no-sandbox PASS; better-sqlite3 no-sandbox fails; ABI/full matrix NOT_TESTED"},
     "f0_5": {"branch":"argon/f0-05-isolation","head":"e0f16a5","status":"PARTIAL","evidence":"pinned Docker boundary limited PASS; AppContainer/N4/N6/N8/N9/product runner NOT_TESTED"},
     "f0_6": {"branch":"argon/f0-06-cli-protocol","head":"f672029","status":"PARTIAL","evidence":"control-plane handshake limited PASS; streaming/cancel/resume/MCP/native actions NOT_TESTED"},
     "f0_7": {"branch":"argon/f0-07-benchmark","head":"37a7e72","status":"PARTIAL","evidence":"five-sample synthetic benchmark limited PASS; real Electron/event bus/RSS/provider/preview/disk NOT_TESTED"},
@@ -20,8 +20,8 @@
   "remote_ci": {
     "status":"GREEN_ALL_REQUIRED_CHECKS",
     "prs": [15,16,17],
-    "heads": {"15":"61434178e5cc5787175154d12eb79d55e4eadfec","16":"b8626feb5304e682f3971591e53a05a6562f52b6","17":"b2ca5929e05997a9d0e37659c65fe47e948d7f8d"},
-    "runs": {"15":49173015651,"16":49167922163,"17":49170606212},
+    "heads": {"15":"61434178e5cc5787175154d12eb79d55e4eadfec","16":"b8626feb5304e682f3971591e53a05a6562f52b6","17":"75398ae1281a812292328df5d1250f2d70c77c48"},
+    "runs": {"15":49173015651,"16":49167922163,"17":49175828665},
     "required_jobs":["verify","auth-server-contracts","portability (macos-latest)","portability (windows-latest)","postgres-contracts"],
     "result":"all required checks SUCCESS; PRs remain open drafts; no merge performed"
   },
