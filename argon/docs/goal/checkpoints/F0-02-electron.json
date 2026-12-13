@@ -29,11 +29,15 @@
     "argon/docs/goal/evidence/F0-02-CI-REMEDIATION-2026-12-13.log",
     "argon/docs/goal/evidence/F0-02-WEBCONTENTSVIEW-EXPERIMENT-2026-12-13.log",
     "argon/docs/goal/evidence/F0-02-HMR-20-CYCLES-2026-12-13.log",
-    "argon/docs/goal/evidence/F0-02-M5-CURRENT-2026-12-13.log"
+    "argon/docs/goal/evidence/F0-02-M5-CURRENT-2026-12-13.log",
+    "argon/docs/goal/evidence/F0-02-HMR-CURRENT-2026-12-13.log",
+    "argon/docs/goal/evidence/F0-02-HMR-RETRY-CURRENT-2026-12-13.log",
+    "argon/docs/goal/evidence/F0-02-M5-LATEST-2026-12-13.log"
   ],
   "next": "integrar HMR ao preview real com WebContentsView/CDP e executar o probe através do provider/sandbox real; fechar diagnóstico M4, crash/árvore M5, adicionar timeout global e validar portabilidade; Electron permission API permanece não disponível",
   "recheck_evidence": "argon/docs/goal/evidence/F0-02-RECHECK-2026-12-13.log",
-  "source_commit": "argon/f0-02-electron@deb6bb7"
+  "source_commit": "argon/f0-02-electron@deb6bb7; latest evidence uncommitted",
+  "latest_recheck": {"status":"PASS","result":"HMR normal/retry 20/20 and M5 three scenarios PASS; product integration remains NOT_TESTED"}
   ,"independent_review": {
     "status": "PASS_LIMITED_FIXTURE",
     "evidence": "argon/docs/goal/evidence/F0-02-INDEPENDENT-REVIEW-HMR-20-CYCLES-2026-12-13.md",
