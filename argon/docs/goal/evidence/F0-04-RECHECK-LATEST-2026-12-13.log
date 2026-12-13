@@ -1,6 +1,6 @@
 COMMAND=electron --no-sandbox sqlite-main.mjs
 
-Error: sqlite utility failed: 
+Error: sqlite utility failed:
     at run (file:///C:/Users/lmpra/Documents/Codex/Argon-Open-Lovable/spikes/f0-04-sqlite/argon/spikes/f0-04-sqlite/sqlite-main.mjs:19:48)
 EXIT_SQLITE_NO_SANDBOX=1
 COMMAND=electron --no-sandbox better-sqlite3-main.mjs
