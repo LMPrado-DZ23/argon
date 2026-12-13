@@ -22,7 +22,7 @@ Modo: somente leitura
 
 ## Limites que permanecem
 
-1. O caminho de retry `EPERM`/`EBUSY` não foi forçado empiricamente.
+1. O caminho de retry foi exercitado com `EPERM` determinístico na fixture; falha real de `rename` por lock/antivírus/Windows e o código `EBUSY` ainda não foram forçados.
 2. A limpeza cobre apenas o padrão temporário do fixture, não qualquer artefato de processo interrompido.
 3. F0.2 ainda não prova WebContentsView/CDP/broker do produto, provider/sandbox real, diagnóstico M4, crash do main, árvore completa, portabilidade ou integração real do preview.
 
@@ -33,5 +33,7 @@ Modo: somente leitura
 - Evidência: `argon/docs/goal/evidence/F0-02-HMR-RETRY-2026-12-13.log`.
 
 O retry foi provado no fixture; as limitações de integração do preview real e portabilidade permanecem. O veredito continua `PARTIAL`.
+
+O follow-up também não prova exaustão dos 40 attempts nem a limpeza após uma falha definitiva; esses cenários permanecem `NOT_TESTED`.
 
 EVIDENCE: revisão independente somente leitura -> `PARTIAL`; não autoriza push, merge ou fechamento do G1.
