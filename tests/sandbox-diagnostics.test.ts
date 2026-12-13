@@ -2,11 +2,27 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { spawn } from 'node:child_process';
+import { mkdir, rm, writeFile } from 'node:fs/promises';
+import path from 'node:path';
 import { inspectSandbox, probeScript } from '../lib/sandbox/diagnostics';
 
 const providerWith = (stdout: string, result: Partial<{ success: boolean; exitCode: number; stderr: string }> = {}) => ({
   runCommand: async () => ({ success: true, exitCode: 0, stdout, stderr: '', ...result }),
 });
+
+const runProbe = async () => {
+  const child = spawn(process.execPath, ['--input-type=module', '-e', probeScript], { stdio: ['ignore', 'pipe', 'pipe'] });
+  let stdout = '';
+  let stderr = '';
+  child.stdout.on('data', (chunk) => { stdout += chunk.toString(); });
+  child.stderr.on('data', (chunk) => { stderr += chunk.toString(); });
+  const exit = await new Promise<{ code: number | null; signal: NodeJS.Signals | null }>((resolve, reject) => {
+    child.once('error', reject);
+    child.once('exit', (code, signal) => resolve({ code, signal }));
+  });
+  assert.deepEqual(exit, { code: 0, signal: null }, stderr);
+  return JSON.parse(stdout.trim()) as { httpStatus: number | null; errors: Array<{ type: string; message: string }> };
+};
 
 test('sandbox diagnostics certify a responding preview with a clean log', async () => {
   const result = await inspectSandbox(providerWith(JSON.stringify({ httpStatus: 200, errors: [] })));
@@ -69,18 +85,35 @@ test('the real diagnostic probe reports a local healthy HTTP endpoint', async ()
     server.listen(5173, '127.0.0.1', () => resolve());
   });
   try {
-    const child = spawn(process.execPath, ['--input-type=module', '-e', probeScript], { stdio: ['ignore', 'pipe', 'pipe'] });
-    let stdout = '';
-    let stderr = '';
-    child.stdout.on('data', (chunk) => { stdout += chunk.toString(); });
-    child.stderr.on('data', (chunk) => { stderr += chunk.toString(); });
-    const exit = await new Promise<{ code: number | null; signal: NodeJS.Signals | null }>((resolve, reject) => {
-      child.once('error', reject);
-      child.once('exit', (code, signal) => resolve({ code, signal }));
-    });
-    assert.deepEqual(exit, { code: 0, signal: null }, stderr);
-    assert.deepEqual(JSON.parse(stdout.trim()), { httpStatus: 200, errors: [] });
+    assert.deepEqual(await runProbe(), { httpStatus: 200, errors: [] });
   } finally {
     await new Promise<void>((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
+  }
+});
+
+test('the real diagnostic probe reports an unavailable local endpoint', async () => {
+  assert.deepEqual(await runProbe(), {
+    httpStatus: null,
+    errors: [{ type: 'connection', message: 'Preview HTTP endpoint is not responding' }],
+  });
+});
+
+test('the real diagnostic probe extracts a Vite compile error from its bounded log', async () => {
+  const logPath = '/tmp/vite.log';
+  await mkdir(path.dirname(logPath), { recursive: true });
+  await writeFile(logPath, "[vite] Internal server error: Failed to resolve import 'missing' from 'src/App.jsx'\n", 'utf8');
+  const server = createServer((_request, response) => response.end('fixture'));
+  await new Promise<void>((resolve, reject) => {
+    server.once('error', reject);
+    server.listen(5173, '127.0.0.1', () => resolve());
+  });
+  try {
+    const result = await runProbe();
+    assert.equal(result.httpStatus, 200);
+    assert.equal(result.errors[0]?.type, 'vite-log');
+    assert.match(result.errors[0]?.message ?? '', /Failed to resolve import/);
+  } finally {
+    await new Promise<void>((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
+    await rm(logPath, { force: true });
   }
 });
