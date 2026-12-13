@@ -27,8 +27,9 @@
     "ReplaceFileW/semântica de FILE_SHARE_DELETE e desempenho p50/p95/p99"
   ],
   "autor": "self-verified; independent review PARTIAL",
-  "source_commit": "argon/f0-04-sqlite@35d98e6",
+  "source_commit": "argon/f0-04-sqlite@6435719",
   "recheck": "argon/docs/goal/evidence/F0-04-RECHECK-2026-12-13.log",
   "checkpoint_journal_evidence": "argon/docs/goal/evidence/F0-04-CHECKPOINT-JOURNAL-2026-12-13.log",
-  "independent_review": "PARTIAL; hardened allPass invariants and traceability confirmed; full ADR-005 matrix, random kills, adversarial writer, ENOSPC/EPERM, power-loss/filesystem matrix, native integration, rebuild and benchmarks remain NOT_TESTED"
+  "independent_review": "PARTIAL; hardened allPass invariants and traceability confirmed; full ADR-005 matrix, random kills, adversarial writer, ENOSPC/EPERM, power-loss/filesystem matrix, native integration, rebuild and benchmarks remain NOT_TESTED",
+  "current_recheck": {"status": "PASS", "command": ".\\node_modules\\.bin\\electron.cmd --no-sandbox sqlite-main.mjs; .\\node_modules\\.bin\\electron.cmd --no-sandbox better-sqlite3-main.mjs; node argon/spikes/f0-04-checkpoint-journal/run.mjs", "result": "checkpoint journal allPass=true with 15/15 cases; node:sqlite Electron 45.7.0 durable=true exit=0; better-sqlite3 Electron 45.7.0 durable=true exit=0", "saved_output": "argon/docs/goal/evidence/F0-04-RECHECK-CURRENT-2026-12-13.log", "interpretation": "Current local smoke remains PASS; rebuild-from-source, full ADR-005 corpus, random/adversarial/power-loss/filesystem matrix remain NOT_TESTED"}
 }
