@@ -1,6 +1,6 @@
 import { app, BrowserWindow } from "electron";
 import { spawn } from "node:child_process";
-import { readdir, readFile, rename, unlink, writeFile } from "node:fs/promises";
+import { readdir, readFile, rename as fsRename, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -62,18 +62,27 @@ const stopVite = async (child) => {
   ]);
 };
 
-const atomicWrite = async (filePath, content) => {
+const atomicWrite = async (filePath, content, { injectedFailures = 0 } = {}) => {
   const temporary = `${filePath}.${process.pid}.tmp`;
   await writeFile(temporary, content, "utf8");
   let lastError;
+  let remainingInjectedFailures = injectedFailures;
+  let retryCount = 0;
   for (let attempt = 0; attempt < 40; attempt += 1) {
     try {
-      await rename(temporary, filePath);
-      return;
+      if (remainingInjectedFailures > 0) {
+        remainingInjectedFailures -= 1;
+        const injected = new Error("injected retry probe");
+        injected.code = "EPERM";
+        throw injected;
+      }
+      await fsRename(temporary, filePath);
+      return { retryCount };
     } catch (error) {
       lastError = error;
       const code = error?.code;
       if (code !== "EPERM" && code !== "EBUSY") throw error;
+      retryCount += 1;
       await new Promise((resolve) => setTimeout(resolve, 50));
     }
   }
@@ -85,7 +94,9 @@ const atomicReplace = async (filePath, from, to) => {
   const before = await readFile(filePath, "utf8");
   const after = before.replace(from, to);
   if (after === before) throw new Error(`marker not found: ${from}`);
-  await atomicWrite(filePath, after);
+  return atomicWrite(filePath, after, {
+    injectedFailures: Number(process.env.ARGON_F0_02_INJECT_RENAME_FAILURES ?? 0),
+  });
 };
 
 const removeStaleTemps = async () => {
@@ -140,7 +151,7 @@ const run = async () => {
   const initialCapture = await window.webContents.capturePage();
   const initialPixels = initialCapture.toPNG();
   updatePhase = true;
-  await atomicReplace(sourcePath, "ARGON-HMR-V1", "ARGON-HMR-V2");
+  const replaceResult = await atomicReplace(sourcePath, "ARGON-HMR-V1", "ARGON-HMR-V2");
   await wait(async () => (await window.webContents.executeJavaScript("document.querySelector('#app')?.textContent")) === "ARGON-HMR-V2", 10000, "HMR update");
   console.error("stage: hmr-updated");
   window.webContents.invalidate();
@@ -161,6 +172,7 @@ const run = async () => {
     updatedCaptureNonEmpty: !updatedCapture.isEmpty(),
     captureChanged: !initialPixels.equals(updatedPixels),
     atomicWrite: true,
+    renameRetryCount: replaceResult.retryCount,
   }));
 } catch (error) {
   console.error(error.stack || error);

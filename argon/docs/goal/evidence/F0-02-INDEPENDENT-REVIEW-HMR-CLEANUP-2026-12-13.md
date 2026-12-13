@@ -26,4 +26,12 @@ Modo: somente leitura
 2. A limpeza cobre apenas o padrão temporário do fixture, não qualquer artefato de processo interrompido.
 3. F0.2 ainda não prova WebContentsView/CDP/broker do produto, provider/sandbox real, diagnóstico M4, crash do main, árvore completa, portabilidade ou integração real do preview.
 
+## Follow-up técnico
+
+- O fixture agora permite injetar falhas `EPERM` antes do `rename`, sem alterar o produto.
+- Execução normal passou com `renameRetryCount=0`; execução com três falhas injetadas passou com `renameRetryCount=3`, HMR V1→V2, captura alterada e limpeza do fixture.
+- Evidência: `argon/docs/goal/evidence/F0-02-HMR-RETRY-2026-12-13.log`.
+
+O retry foi provado no fixture; as limitações de integração do preview real e portabilidade permanecem. O veredito continua `PARTIAL`.
+
 EVIDENCE: revisão independente somente leitura -> `PARTIAL`; não autoriza push, merge ou fechamento do G1.
