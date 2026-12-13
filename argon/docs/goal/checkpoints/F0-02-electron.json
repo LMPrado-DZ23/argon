@@ -20,7 +20,9 @@
     "argon/docs/goal/evidence/F0-02-ELECTRON-2026-12-13.md",
     "argon/docs/goal/evidence/F0-02-ELECTRON-PACKAGED-2026-12-13.log"
   ],
-  "next": "investigar isolamento compatível com Electron sem declarar N9 atendido; empacotamento win32/x64 e smoke test já comprovados"
+  "next": "investigar isolamento compatível com Electron sem declarar N9 atendido; empacotamento win32/x64 e smoke test já comprovados",
+  "recheck_evidence": "argon/docs/goal/evidence/F0-02-RECHECK-2026-12-13.log",
+  "source_commit": "argon/f0-02-electron@6355e3c"
   ,"independent_review": {
     "status": "PARTIAL",
     "evidence": "argon/docs/goal/evidence/F0-02-INDEPENDENT-REVIEW-PACKAGED-2026-12-13.md",

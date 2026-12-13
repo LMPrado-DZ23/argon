@@ -1,0 +1,7 @@
+DATE: 2026-12-13
+BRANCH: argon/f0-02-electron
+HEAD_AT_RUN: 6355e3c
+COMMAND: npm exec -- electron argon/spikes/f0-02-electron/main.mjs --no-sandbox
+RESULT: PASS; Electron 45.7.0, bundled Node 24.23.0, renderer-main IPC value=pong, rendererErrors=[], utilityExit.code=0.
+LIMIT: bundled Electron reported permissionApi=false and all permission checks NOT_AVAILABLE; native permission isolation remains NOT_PROVEN. Existing console-message deprecation warning remains non-blocking.
+NOTE: an earlier command using .\\main.mjs from the worktree root failed because that path does not exist; no product code was changed.
