@@ -41,3 +41,7 @@ EVIDENCE: `multi_agent_v1__wait_agent` -> revisão independente somente leitura 
 ## Atualização F0.6 — 2026-12-12
 
 O schema que antes estava apenas referenciado foi localizado na branch de origem e materializado nesta consolidação: 483 arquivos JSON, 5.073.213 bytes. O subresultado `schema_gerado` agora é `PASS`; o status global de F0.6 permanece `PARTIAL` porque streaming, cancelamento ativo, retomada, MCP, ações nativas, autenticação e termos continuam não testados.
+
+## Auditoria final após materialização do schema — HEAD 7062d48
+
+EVIDENCE: `multi_agent_v1__wait_agent` -> revisão independente confirmou `json_count=483`, `bytes=5073213`, `parse_failures=0`, ausência de assinaturas conhecidas de segredo, branch limpa, paths e pares F0.1–F0.8 válidos. Veredito: `G1 BLOCKED / NOT_READY`; as lacunas técnicas de F0.2–F0.8 permanecem.
