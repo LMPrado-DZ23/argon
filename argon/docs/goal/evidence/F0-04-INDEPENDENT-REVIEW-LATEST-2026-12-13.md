@@ -10,6 +10,8 @@ O harness usa `node:sqlite`, WAL e `synchronous=FULL`; o log detalhado registra 
 
 Os commits de código são `ae87291`/`35d98e6` para o journal e `b951fa3` para better-sqlite3; os metadados foram alinhados a esses commits, não aos commits meramente documentais.
 
+Follow-up executado após a revisão: cinco repetições com `electron --no-sandbox sqlite-main.mjs` passaram; uma repetição sem `--no-sandbox` também passou. Isso reduz, mas não elimina, a discrepância do log anterior; a causa da falha histórica continua sem diagnóstico reproduzível.
+
 ## Limitações
 
 Rebuild-from-source/ABI, matriz completa ADR-005, kills aleatórios, writer adversarial, ENOSPC/EPERM, power-loss/filesystem, concorrência externa, benchmarks e integração do writer nativo permanecem `NOT_TESTED`. A incompatibilidade node:sqlite sem `--no-sandbox` permanece risco aberto.
