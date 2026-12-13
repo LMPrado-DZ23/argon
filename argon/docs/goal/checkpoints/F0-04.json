@@ -39,5 +39,6 @@
   "independent_review": {"status": "PARTIAL", "evidence": "independent review of hardened v2 harness in conversation; reviewer Aristotle; allPass invariants confirmed; full ADR-005 matrix remains NOT_TESTED", "reviewer": "Aristotle", "commit_reviewed": "6011dd4"},
   "source_commit": "argon/f0-04-sqlite@6435719",
   "recheck_evidence": "argon/docs/goal/evidence/F0-04-RECHECK-CURRENT-2026-12-13.log",
-  "recheck_result": "PASS; checkpoint journal 15/15 and both Electron SQLite bindings durable; rebuild-from-source and full ADR-005 matrix remain NOT_TESTED"
+  "recheck_result": "PASS with --no-sandbox; checkpoint journal 15/15 and both Electron SQLite bindings durable. Compatibility recheck found node:sqlite failure without --no-sandbox; rebuild-from-source and full ADR-005 matrix remain NOT_TESTED",
+  "sandbox_compatibility_evidence": "argon/docs/goal/evidence/F0-04-RECHECK-LATEST-2026-12-13.log"
 }

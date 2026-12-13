@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated_at": "2026-12-13T11:00:00-03:00",
+ "updated_at": "2026-12-13T14:45:00-03:00",
  "phase_items": {
   "F0.1": { "status": "PASS", "closure": "self-verified; independent follow-up PASS", "evidence": "argon/docs/goal/evidence/F0-01.json", "checkpoint": "argon/docs/goal/checkpoints/F0-01.json" },
   "F0.2": { "status": "PARTIAL", "closure": "self-verified; independent review PARTIAL; Electron IPC and utility lifecycle PASS; permission boundary NOT_PROVEN", "evidence": "argon/docs/goal/evidence/F0-02-electron-run.log", "checkpoint": "argon/docs/goal/checkpoints/F0-02-electron.json", "independent_review": "argon/docs/goal/evidence/F0-02-INDEPENDENT-REVIEW-2026-12-13.md" },
