@@ -2,7 +2,7 @@
   "fase": "F0",
   "item": "F0-02",
   "status": "PARTIAL",
-  "data": "2026-12-12T20:51:55-03:00",
+  "data": "2026-12-13T21:30:00-03:00",
   "objetivo": "Provar a prontidão tripla de um Vite real sem anúncio e testar o Job Object.",
   "feito": "Fixture react-ts com Vite 8.4.2 fixado; build PASS; Vite real iniciou em 5/5 com prontidão tripla; 20 escritas atômicas executadas. A tentativa inicial do Job Object falhou; o follow-up corrigiu o marshalling e passou 10/10, com aliveAfterJobClose=false. Electron offscreen corrigido para webPreferences.offscreen; primeira pintura observada em duas execuções, com e sem GPU. Smoke HMR real passou com render inicial, HMR V1→V2, 2 pinturas após atualização, capturas não vazias, pixels alterados e escrita atômica; retry limitado de rename e userData isolado tornam a prova repetível no Windows.",
   "evidencia": "argon/docs/goal/evidence/F0-02.json",
@@ -14,7 +14,9 @@
   "proximo": "Integrar diagnóstico e prova de crash/árvore ao runner do produto; manter o critério Electron/WebContentsView e sandbox sem reduzi-lo.",
   "followup_evidence": "argon/docs/goal/evidence/F0-02-followup.log",
   "source_commit": "argon/f0-02-electron@deb6bb7",
-  "hmr_recheck": "argon/docs/goal/evidence/F0-02-HMR-20-CYCLES-2026-12-13.log",
-  "m5_recheck": "argon/docs/goal/evidence/F0-02-M5-CURRENT-2026-12-13.log",
-  "cleanup_recheck": "argon/docs/goal/evidence/F0-02-HMR-CLEANUP-2026-12-13.log"
+  "hmr_recheck": "argon/docs/goal/evidence/F0-02-HMR-CURRENT-2026-12-13.log",
+  "hmr_retry_recheck": "argon/docs/goal/evidence/F0-02-HMR-RETRY-CURRENT-2026-12-13.log",
+  "m5_recheck": "argon/docs/goal/evidence/F0-02-M5-LATEST-2026-12-13.log",
+  "cleanup_recheck": "argon/docs/goal/evidence/F0-02-HMR-CLEANUP-2026-12-13.log",
+  "independent_review": "argon/docs/goal/evidence/F0-02-INDEPENDENT-REVIEW-LATEST-2026-12-13.md"
 }
