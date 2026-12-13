@@ -66,6 +66,8 @@ HEAD revisado: `50dc0dd`
 
 Veredito final: `G1 BLOCKED / PARTIAL — não READY`. Permanecem os gaps técnicos já declarados: provider/sandbox e integração de produto, matrizes multiplataforma/ABI, CI remoto, autenticação/licenças e demais itens `NOT_TESTED`/`NOT_VERIFIED`.
 
+Closure check adicional: `npm run check` -> `EXIT 0`; admission/lint/typecheck/tests/roadmap/MJS/Next.js build/worker build PASS. Saída salva em `argon/docs/goal/evidence/F0-G1-CLOSURE-CHECK-2026-12-13.log`.
+
 ## Critério de fechamento
 
 Executar os gaps técnicos no HEAD exato que será publicado, reconciliar cada `source_commit`, manter NOT_TESTED explícito quando a execução não for possível, executar CI remoto verde e obter revisão independente final do conjunto. Até isso, não marcar G1 READY, não iniciar F1 e não fazer push/merge sem autorização adicional.
