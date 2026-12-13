@@ -13,7 +13,7 @@
   "bloqueios": ["M2 integração CDP/WebContentsView do produto não está presente nesta fixture mínima", "M4 diagnóstico não foi instrumentado", "M5 ainda não cobre crash do main e árvore completa de subprocessos", "backend sandbox continua fora deste spike"],
   "proximo": "Integrar diagnóstico e prova de crash/árvore ao runner do produto; manter o critério Electron/WebContentsView e sandbox sem reduzi-lo.",
   "followup_evidence": "argon/docs/goal/evidence/F0-02-followup.log",
-  "source_commit": "argon/f0-02-electron@87fd0f2",
+  "source_commit": "argon/f0-02-electron@8f26d76",
   "hmr_recheck": "argon/docs/goal/evidence/F0-02-HMR-CURRENT-2026-12-13.log",
   "m5_recheck": "argon/docs/goal/evidence/F0-02-M5-CURRENT-2026-12-13.log",
   "cleanup_recheck": "argon/docs/goal/evidence/F0-02-HMR-CLEANUP-2026-12-13.log"
