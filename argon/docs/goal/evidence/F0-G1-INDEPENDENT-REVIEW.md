@@ -19,3 +19,13 @@ Esta branch `argon/f0-closure` materializa os artefatos já produzidos nos workt
 O parecer inicial não é aprovação deste fechamento consolidado. É uma descoberta independente do defeito de fonte. A aceitação de G1 permanece pendente até o mesmo revisor auditar esta branch consolidada e confirmar que cada comando apontado existe, que os estados são coerentes e que as lacunas continuam explícitas.
 
 EVIDENCE: `multi_agent_v1__wait_agent` -> parecer inicial independente recebido; resultado salvo nesta revisão.
+
+## Segunda revisão da consolidação — 2026-12-12
+
+O revisor auditou a branch antes do commit de consolidação e encontrou três inconsistências, todas corrigidas antes da nova submissão:
+
+1. F0.1 referenciava um commit que não existia no clone do produto; a referência agora aponta para `argon/f0-closure@3545495` e conserva a origem histórica como não resolvível.
+2. F0.2 misturava a tentativa inicial falha com o follow-up 10/10; evidência e checkpoint agora distinguem os dois resultados.
+3. F0.6 chamava o schema ausente de PASS; agora está `NOT_VERIFIED_IN_CHECKOUT`, com o caminho explicitamente marcado como não materializado.
+
+O veredito daquela rodada foi `G1 BLOCKED / NOT_READY`; esta correção não promove nenhum spike a PASS nem fecha G1. É necessária uma nova auditoria somente leitura após o commit corretivo.

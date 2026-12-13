@@ -7,7 +7,7 @@
   "feito": "ADR-000 e ADR-001..005 materializados na fonte de verdade; revisão independente follow-up registrada como PASS.",
   "evidencia": "argon/docs/goal/evidence/F0-01.json",
   "base": "e50c9b3",
-  "branch_origem": "argon/f0-closure (materialização); origem histórica: planning-clone argon/f0@cfd23f1, não resolvível neste clone",
+  "branch_origem": "argon/f0-closure@3545495; origem histórica: planning-clone argon/f0@cfd23f1, não resolvível neste clone",
   "isolamento": { "processo": "documental", "filesystem": "repo-local artifacts only", "rede": "not used", "credencial": "not used" },
   "nao_provado": ["spikes F0.2–F0.8", "implementação de produto"],
   "proximo": "Consolidar evidências F0.2–F0.8 e repetir revisão independente do G1."
