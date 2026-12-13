@@ -1,6 +1,17 @@
 {
  "schema": 1,
- "updated_at": "2026-12-10T00:09:23-03:00",
+ "updated_at": "2026-12-12T02:00:00-03:00",
+ "phase_items": {
+  "F0.1": { "status": "PASS", "closure": "self-verified; independent follow-up PASS", "evidence": "argon/docs/goal/evidence/F0-01.json", "checkpoint": "argon/docs/goal/checkpoints/F0-01.json" },
+  "F0.2": { "status": "PARTIAL", "closure": "self-verified", "evidence": "argon/docs/goal/evidence/F0-02.json", "checkpoint": "argon/docs/goal/checkpoints/F0-02.json" },
+  "F0.3": { "status": "PARTIAL", "closure": "self-verified", "evidence": "argon/docs/goal/evidence/F0-03.json", "checkpoint": "argon/docs/goal/checkpoints/F0-03.json" },
+  "F0.4": { "status": "PARTIAL", "closure": "self-verified", "evidence": "argon/docs/goal/evidence/F0-04.json", "checkpoint": "argon/docs/goal/checkpoints/F0-04.json" },
+  "F0.5": { "status": "BLOCKED", "closure": "self-verified", "evidence": "argon/docs/goal/evidence/F0-05.json", "checkpoint": "argon/docs/goal/checkpoints/F0-05.json" },
+  "F0.6": { "status": "PARTIAL", "closure": "self-verified", "evidence": "argon/docs/goal/evidence/F0-06.json", "checkpoint": "argon/docs/goal/checkpoints/F0-06.json" },
+  "F0.7": { "status": "PARTIAL", "closure": "self-verified", "evidence": "argon/docs/goal/evidence/F0-07.json", "checkpoint": "argon/docs/goal/checkpoints/F0-07.json" },
+  "F0.8": { "status": "PARTIAL", "closure": "self-verified", "evidence": "argon/docs/goal/evidence/F0-08.json", "checkpoint": "argon/docs/goal/checkpoints/F0-08.json" },
+  "G1": { "status": "PENDING_INDEPENDENT_REVIEW", "evidence": "evidence/F0-G1-INDEPENDENT-REVIEW.md" }
+ },
  "note": "PENDING nao conta como funcional. PASS exige evidence/ com comando e saida real.",
  "counts": {
   "parity": 64,

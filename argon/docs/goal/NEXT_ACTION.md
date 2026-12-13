@@ -1,10 +1,9 @@
 # PROXIMA ACAO
 
-item: F0.1 (conciliacao)
-titulo: Conciliar e aceitar os 5 ADRs
-comando: devolver aos autores os bloqueadores de docs/adr/REVISAO-CODEX-ADRS.md e REVISAO-DEEPSEEK-ADRS.md,
-         alinhando cada decisao a base real (fork e50c9b3: Next.js + worker duravel + node:sqlite)
-criterio: 0 bloqueador aberto nas duas revisoes; ADRs com Status ACEITO; evidencia em evidence/F0-01.json
-pre-condicao: authorization.granted = true (D-17) — OK
-depois: F0.2..F0.7 em paralelo, um worktree por agente a partir de argon/dev, branches argon/f0-<item>
-leitura obrigatoria: AGENTS.md (raiz) e argon/docs/handoff/HANDOFF.md
+item: F0 fechamento / G1
+titulo: Consolidar evidências F0.2–F0.8, revisar branches e decidir G1
+estado_anterior: F0.1 PASS; F0.2–F0.4/F0.6/F0.7 PARTIAL; F0.5 BLOCKED; F0.8 PARTIAL; evidências agora materializadas nesta branch de consolidação
+evidencias: evidence/F0-01.json, evidence/F0-02.json, evidence/F0-03.json, evidence/F0-04.json, evidence/F0-05.json, evidence/F0-06.json, evidence/F0-07.json, evidence/F0-08.json
+criterio: todas as evidências têm comandos reais, checkpoints válidos, branches limpas e nenhuma alegação PASS sem prova
+limite: G1 não fecha com lacuna crítica; não iniciar F1; não fazer push/merge sem revisão e autorização externa pontual
+proximo: repetir revisão independente nesta branch consolidada; se qualquer lacuna crítica permanecer, manter G1 BLOCKED/NOT_READY e apresentar relatório ao proprietário

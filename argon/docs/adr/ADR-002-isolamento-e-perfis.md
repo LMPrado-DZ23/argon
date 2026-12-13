@@ -1,353 +1,302 @@
 # ADR-002 — Isolamento de execução e perfis de segurança por projeto
 
-Status: PROPOSTO (aguarda revisão independente) · Data 2026-12-10 · Autor: arquiteto de segurança (Claude Opus)
+Status: **ACEITO v2** · Data 2026-12-10 ·
+v1: arquiteto de segurança (Claude Opus) · v2 conciliada: arquiteto-chefe (Claude Opus)
 
-Fontes: `auditoria/ARGON_THREAT_MODEL_V3.md` (L1–L8, T1–T24, §5 fail-closed, §6 fronteira por
-runtime), Plano V3.2 §7 e §12 (R2), `docs/handoff/09-10-modulos-contratos-requisitos.md` §2 C2/C4 e §5.3,
-`docs/handoff/04-auditoria-open-lovable.md` §5 (B1–B3, C2, C3, M11), `docs/goal/REVALIDACAO.md`.
-Interfaces de outros ADRs: nomes de processo, envelope RPC, capabilities, eventos e `ToolDef`/`ToolResult`
-são do ADR-001; runtime de agente do ADR-003; tabelas, journal e registro de execuções do ADR-005.
+Comum e **não redefinido aqui** (ADR-000): processos e donos (§1), códigos de erro (§2), protocolo de
+escrita atômica (§3), `exec_record` (§5.1), DDL de `project_policy` (§5.2) e `project_deps_state`
+(§5.3), política de aprovação (§6), spikes F0.3/F0.5 (§7.3, §7.5), decisões pendentes (§9), ameaças
+(§10). Este ADR é dono de: backends e roteamento, matriz operação × perfil, política de instalação,
+regras do jail (M23), semântica do perfil, EgressGuard, ambiente do filho, cofre, `sandbox.run/check`.
 
 ## Contexto
 
-O ARGON executa código que não escreveu: `npm install`, scripts de `package.json`, dev servers, binários
-de dependência e, em F7, CLIs de agente com permissões próprias. No Windows 11 não existe um mecanismo
-único que isole processo, disco, rede e credencial ao mesmo tempo sem elevação. O Threat Model V3 já
-separou oito camadas e fixou "permissão nunca sobe sozinha"; faltava escolher o mecanismo concreto de
-cada camada, a semântica operacional dos três perfis, a política de instalação de pacotes, o contrato do
-path jail, onde o perfil vive e quem o rebaixa, o EgressGuard e a API que o resto do sistema chama.
+O ARGON executa código que não escreveu. No Windows 11 sem elevação não há mecanismo único para
+processo, disco, rede e credencial. Fatos desta máquina (medidos na v1 e na revisão DeepSeek, sem
+elevação): integridade Média, sem WFP por processo nem isenção de loopback; Docker Desktop 29.10.1
+(engine Linux, cgroup v2) com `node:22-alpine` e `node:22` já presentes; WSL2 com a distro `Ubuntu`
+montando os discos em rw (não serve de fronteira); `LongPathsEnabled=0`; 8.3 aparentemente desligado em
+`D:`; Developer Mode desligado (symlink NT exige); raiz do OneDrive e Documentos com `ReparsePoint`.
 
-Ambiente observado hoje (leitura, sem elevação, 2026-12-10):
-
-| fato | evidência (comando) | consequência |
-|---|---|---|
-| Windows 11 Pro 10.0.26300 x64, 32 CPUs lógicas, 48 GiB | `[Environment]::OSVersion`, `Win32_ComputerSystem` | Job Object com CPU rate e memória disponível |
-| usuário é admin com token filtrado; processo em integridade **Média**; só 5 privilégios, nenhum de admin ativo | `whoami /groups`, `whoami /priv` | sem elevação: **nada de filtro WFP por processo**, nada de `CheckNetIsolation LoopbackExempt`, nada de symlink sem Developer Mode |
-| Docker 29.10.1 cliente e servidor, engine `linux/amd64`, contexto `desktop-linux` (Docker Desktop), seccomp `builtin`, cgroup v2 | `docker version`, `docker info`, `docker context ls` | backend de container disponível (não testado como fronteira) |
-| WSL 3.0.5, kernel 6.18.58.1, distros `Ubuntu` e `docker-desktop` em WSL2, rede `nat` | `wsl -l -v`, `wsl --version`, `wslinfo` | VM leve disponível |
-| a distro `Ubuntu` monta `C:`, `D:`, `E:`, `R:` **leitura e escrita** e tem interop ligado | `mount`, `/proc/sys/fs/binfmt_misc/WSLInterop` | a distro existente **não é fronteira**: um processo nela lê `C:\Users\...` e roda `.exe` do Windows |
-| `LongPathsEnabled = 0` | registro `HKLM\...\FileSystem` | caminho > 260 só por `\\?\`; o jail precisa tratar os dois |
-| Windows Sandbox ausente; Hyper-V não consultável sem elevação | `WindowsSandbox.exe` não existe; REVALIDACAO B-01 | não entram como backend |
-| 8.3 em `D:` não consultável sem elevação | `fsutil 8dot3name query` → erro 5 | o jail assume que nomes curtos **existem** |
+Base real: só camada léxica (`lib/security/input-validation.ts:61-76`, `normalizeProjectPath`: recusa
+`..`, `.`, `\`, `:`, `%`, controles, `.git`, `.env*`, `.npmrc`, `.ssh`, `.aws`, e todo caractere fora de
+`[a-z0-9_./ ()[\]@+-]`), sem handle nem reparse point (B3 mitigado, não resolvido); contrato de
+container rootless sem chamador (`runtime/runner/policy.ts`); credenciais AES-256-GCM com chave-mestra
+em arquivo `0o600` (`lib/settings/store.ts`, N5); nenhum Job Object.
 
 ## Decisão
 
-### D1. Três backends de execução, um contrato
+### D1. Backends, um contrato — NOVO
 
-Toda execução de código de projeto passa por `sandbox.run` (D10) e cai em exatamente um backend.
-Nenhum chamador escolhe backend: escolhe a operação; o perfil do projeto decide o backend.
-
-| backend | composição | perfil que atende |
-|---|---|---|
-| `host-job` | processo com o token do usuário dentro de Job Object (D2.L1) | PERMISSIVE |
-| `host-appcontainer` | AppContainer por projeto (SID próprio) + Job Object + ACL concedida só ao SID do projeto | BALANCED |
-| `container` | Docker Desktop: um container por projeto e por serviço, rede interna por projeto, proxy de egresso | PARANOID |
-| `wsl-distro` (reserva) | distro dedicada `argon-sandbox` com `automount=false`, `interop=false`, usuário sem sudo, nftables | PARANOID, só se `container` falhar na F0.5 e esta passar |
-
-Cada backend publica no startup um `LayerReport` (o que cobre em L1..L8) produzido por **autoteste real**
-(D12), não por presença de binário. Backend sem autoteste verde não existe para o roteador.
-
-### D2. Mecanismo por camada no Windows 11
-
-| camada | mecanismo decidido | garante | NÃO garante |
+| Backend | Composição | Perfil | Estado na F0 |
 |---|---|---|---|
-| L1 processo | Job Object criado antes do processo (`PROC_THREAD_ATTRIBUTE_JOB_LIST`, sem janela de corrida); `KILL_ON_JOB_CLOSE`; sem `BREAKAWAY_OK`; `ACTIVE_PROCESS` ≤ 256; `JOB_MEMORY` (padrão 2048 MB/serviço); CPU rate hard cap (padrão 50%); `DIE_ON_UNHANDLED_EXCEPTION`; UI limits (clipboard, desktop, atoms, handles). O handle fica no `runner:<projectId>` (ADR-001); se ele morre, a árvore morre. No container: `--pids-limit 256 --memory --cpus` | encerramento da árvore inteira; teto de CPU/RAM/processos (T6, T16) | leitura/escrita em disco, rede, credencial |
-| L2 fs do broker | path jail por handle (D6) no módulo M23 | escrita e leitura do **agente** só dentro do projeto (T1–T4, T12) | o que um processo filho faz no disco |
-| L2 fs do processo filho | `host-appcontainer`: ACL concede ao SID do projeto só a pasta do projeto, o home/temp/cache do sandbox e leitura do toolchain; o resto do perfil do usuário é negado pelo SO. `container`: só a pasta do projeto montada; rootfs `--read-only` + tmpfs. `host-job`: nada | leitura e escrita fora do projeto negadas pelo SO | `host-job` não protege nada; AppContainer não protege objetos que concedem `ALL APPLICATION PACKAGES` (Windows, Program Files: só leitura) |
-| L3 rede | três pontos de aplicação (D8): (a) sessão do preview (`webRequest` no Electron, todo perfil); (b) AppContainer **sem** capability de rede (BALANCED; `internetClient` só para o gerenciador de pacotes, D5); (c) rede Docker `internal` + proxy de egresso com allowlist (PARANOID) | (a) e (c): allowlist, anti-SSRF, anti-rebinding; (b): ausência de rede do código do projeto | sem elevação não há filtro por processo no host: em `host-job` o código do projeto tem rede aberta, com log só por amostragem da tabela TCP dos PIDs do job |
-| L4 credencial | cofre DPAPI (M17); ambiente construído do zero por allowlist (D9); redação central de stdout/stderr antes de UI, agente e log | segredo do ARGON não chega ao filho, ao preview, ao agente nem ao log por padrão | segredo que o próprio projeto tem em `.env` (dado do usuário) e exfiltração por rede em PERMISSIVE |
-| L5 projeto | SID de AppContainer, home/temp/cache, container, rede Docker, partição do preview e portas **por projeto** | projeto A não lê B nem fala com a porta de B (T12, T10) | dois projetos no mesmo backend `host-job` (mesmo token) |
-| L6 preview | `WebContentsView` com partição `persist:argon-preview-<projectId>`, `sandbox:true`, `contextIsolation:true`, `nodeIntegration:false`, sem preload, `webSecurity:true`; `setWindowOpenHandler` → `deny`; `will-navigate` só para origens dos serviços do próprio projeto; permissões (`setPermissionRequestHandler`/`CheckHandler`/`DevicePermissionHandler`) negadas; `will-download` cancelado; `file:` e esquemas próprios bloqueados | página não chama IPC, não abre janela, não pede permissão (T14) | conteúdo malicioso dentro da própria página (é dado do projeto) |
-| L7 MCP | servidor MCP externo é processo: roda por `sandbox.run` com `op:'mcp.server'`, perfil mínimo BALANCED, sem segredo salvo concessão (detalhe de capabilities: ADR-001/F9) | contenção igual à de qualquer processo | o que o host entrega ao MCP pelo protocolo |
-| L8 agente delegado | CLI delegado roda por `sandbox.run` com `op:'agent.delegated'`; exige `container` (PARANOID). Sem ele: BLOCKED, ou consentimento por projeto registrado e a frase literal "este agente roda com as permissões do seu usuário" (Threat Model §6). Integração do CLI: ADR-003 | isolamento do SO quando em container | broker não limita CLI delegado, nunca |
+| `host-job` | token do usuário + Job Object | PERMISSIVE | prova completa (F0.5) |
+| `host-appcontainer` | AppContainer por projeto + Job Object + ACL só ao SID do projeto | BALANCED | só sonda N1/N2/N7 (F0.5); implementação F3 |
+| `container` | Docker Desktop, um container por projeto e serviço, rede interna, volume de `node_modules` | PARANOID | prova completa se ADR-000 §9 (iv) liberar |
+| `wsl-distro` | distro dedicada sem automount nem interop | reserva PARANOID | fora da F0; F3 só se `container` falhar |
 
-### D3. Matriz operação × perfil (operacional)
+Cada backend publica `LayerReport` (o que cobre em L1..L8) produzido por **autoteste real** (D12). Regra
+de roteamento (corrige DeepSeek O14): o roteador compara as camadas **exigidas pelo perfil** com o
+`LayerReport`; `host-job` declara L2-filho, L3 e L5 = `N` e é `AVAILABLE` quando o seu autoteste
+(N5, N6, N7) passa — PERMISSIVE aceita isso por definição; BALANCED exige L2-filho e L3 = `G`; PARANOID
+exige `container` `AVAILABLE`. Nenhum chamador escolhe backend.
 
-Definições: "pacote verificado" = arquivo vindo de pacote listado no lockfile com `integrity` conferida.
-"Binário nativo" = código nativo **compilado ou baixado em tempo de instalação** (node-gyp, `postinstall`
-que baixa executável) ou executável versionado no repositório. Binário pré-compilado entregue como pacote
-verificado (ex.: `@esbuild/win32-x64`, `@swc/core-win32-x64-msvc`) **não** é "binário nativo": roda com o
-mesmo backend do script que o chama.
+### D2. Mecanismo por camada no Windows 11 — NOVO
 
-| operação | PARANOID | BALANCED (padrão para projeto criado no ARGON) | PERMISSIVE |
+| Camada | Mecanismo | Garante | Não garante |
 |---|---|---|---|
-| ler arquivo (broker) | jail D6 | jail D6 | jail D6 (o jail do broker nunca relaxa) |
-| escrever texto (broker) | jail D6 + checkpoint (ADR-005) + política de aprovação (M26) | idem | idem |
-| `install` | `container`, `--ignore-scripts`, rede só via proxy para o registro da allowlist, lockfile validado (D5) | gerenciador de pacotes em `host-appcontainer` com `internetClient` + lockfile validado + `--ignore-scripts` (D5) | `host-job`, `--ignore-scripts`, lockfile validado |
-| script de build / lifecycle aprovado | `container`, rede `none` (allowlist só por concessão do projeto) | `host-appcontainer` **sem** capability de rede | `host-job` |
-| dev server | `container`, porta publicada só em `127.0.0.1`, rede `none` ou allowlist | `host-appcontainer` sem rede de saída; preview alcança a porta por loopback (precisa da prova N7 da F0.5) | `host-job` |
-| binário nativo | `container` | **BLOCKED** (exige PARANOID; Threat Model §5) | `host-job` com consentimento específico "compilar/baixar nativo" |
-| rede de saída do processo | default-deny; allowlist por host no proxy | nenhuma no servidor; no navegador do preview, allowlist da sessão | aberta, log por amostragem, declarada |
+| L1 processo | Job Object criado antes do processo (`PROC_THREAD_ATTRIBUTE_JOB_LIST`), `KILL_ON_JOB_CLOSE`, sem breakaway, ≤ 256 processos, memória (padrão 2048 MB/serviço), CPU (50 %), `DIE_ON_UNHANDLED_EXCEPTION`, limites de UI; handle no `runner:<id>`. Container: `--pids-limit --memory --cpus` | árvore inteira morre; tetos (T6, T16) | disco, rede, credencial |
+| L2 fs do agente | jail por handle (D6) + escrita atômica (ADR-000 §3), no `core` | leitura/escrita do agente só na raiz (T1–T4, T12) | o que um processo filho faz |
+| L2 fs do filho | AppContainer: ACL só ao SID do projeto (pasta, home/temp/cache do sandbox, leitura do toolchain). Container: só o projeto montado, rootfs `--read-only` + tmpfs, `node_modules` em volume. `host-job`: nada | leitura/escrita fora negadas pelo SO | `host-job` não protege; AppContainer não protege objetos com `ALL APPLICATION PACKAGES` (Windows, Program Files: leitura) |
+| L3 rede | sessão do preview (`webRequest`, todo perfil); AppContainer sem capability de rede; container em rede interna (+ proxy de egresso na F3) | ausência de rede do servidor (BALANCED/PARANOID no MV-1) | `host-job`: rede aberta, declarada |
+| L4 credencial | cofre (D9b), ambiente do zero (D9), redação central (REUSA `lib/security/secret-content.ts`) | segredo do ARGON não chega ao filho, preview, agente nem log | `.env` do próprio projeto (dado do usuário); exfiltração em PERMISSIVE |
+| L5 projeto | SID, home/temp/cache, container, volume, partição do preview, portas e raiz do jail por projeto | projeto A não lê B (T12, T10) | dois projetos em `host-job` (mesmo token) |
+| L6 preview | `WebContentsView`, partição `persist:argon-preview-<id>`, `sandbox`, `contextIsolation`, sem `nodeIntegration`, sem preload, `webSecurity`; `setWindowOpenHandler`→deny; `will-navigate` só às origens dos serviços do projeto; permissões negadas; `will-download` cancelado; `file:` e esquemas próprios bloqueados | página não chama IPC nem abre janela (T14) | conteúdo malicioso dentro da página |
+| L7 MCP | servidor MCP externo é processo: `sandbox.run({op:'mcp.server'})`, perfil mínimo BALANCED, sem segredo salvo concessão | contenção igual à de processo | o que o host entrega pelo protocolo; **só decisão até F9** |
+| L8 CLI delegado | `sandbox.run({op:'agent.delegated'})`; MV-1: só no host com consentimento registrado e a frase literal "este agente roda com as permissões do seu usuário"; container na F7 (ADR-003 D5) | registro e aviso | **o broker não limita CLI delegado**, nunca |
 
-Comportamento quando o mecanismo da célula falta (sem exceção, nenhuma célula "degrada com aviso"):
-a operação retorna `ISOLATION_UNAVAILABLE` (código do ADR-001) com `remedy` apontando para o assistente (D11). Ler
-e editar texto continuam permitidos (Plano §7 b). Projeto importado/clonado de fora nasce PARANOID;
-projeto criado de template do ARGON nasce BALANCED. Subir para um perfil mais restrito é livre; descer
-segue D7.
+### D3. Matriz operação × perfil — ADAPTA (Threat Model §5)
 
-### D4. Fail-closed verificável
+| Operação | PARANOID | BALANCED (padrão de projeto criado no ARGON) | PERMISSIVE |
+|---|---|---|---|
+| ler / escrever texto (broker) | jail + ADR-000 §3 | idem | idem (o jail do broker nunca relaxa) |
+| `pkg.install` | `container`, `--ignore-scripts`, só o registro da allowlist, lockfile validado (D5) | `host-appcontainer` com rede só para o gerenciador (F3) | `host-job`, `--ignore-scripts`, lockfile validado |
+| script de ciclo de vida | **BLOCKED no MV-1**; allowlist + aprovação literal na F3 | idem | idem |
+| `script.build` / `service.dev` | `container`, rede interna, porta publicada só em `127.0.0.1` | `host-appcontainer` sem rede de saída, preview por loopback (depende de N7) | `host-job` |
+| `binary.native` (compilado/baixado na instalação) | `container` | **BLOCKED** | `host-job` com consentimento específico |
+| `agent.delegated` | F7 | — | `host-job` com consentimento (D9 exceção) |
+| rede de saída do servidor | nenhuma (proxy com allowlist na F3) | nenhuma — **divergência do Threat Model §1.1, decisão pendente ADR-000 §9 (i)** | aberta, declarada |
 
-1. O roteador só despacha para backend com `LayerReport` verde da sessão atual do app.
-2. Falha de autoteste no meio da sessão (ex.: Docker Desktop parou) marca o backend indisponível, mata
-   as execuções dele e emite `security.blocked` (ADR-001). Nada migra para backend mais fraco.
-3. Escolha de backend é registrada em cada execução (`runId`, perfil, backend, `LayerReport` hash).
+"Binário nativo" = código nativo compilado ou baixado em tempo de instalação, ou executável versionado no
+repositório; binário pré-compilado entregue como pacote verificado do lockfile (ex.: `@esbuild/win32-x64`)
+não é. Mecanismo da célula ausente → `ISOLATION_UNAVAILABLE`; perfil que proíbe → `BLOCKED_PROFILE`
+(ADR-000 §2). Ler e editar texto continuam permitidos. Projeto importado/clonado nasce PARANOID;
+criado de template do ARGON nasce BALANCED. Subir de perfil é livre; descer segue D7.
 
-### D5. Política de instalação de pacotes
+**Consequência para o MV-1** (cortes da F0, ADR-000 §8): BALANCED não executa até a F3; o dev server do
+MV-1 roda em PARANOID (se `container` for provado) ou em PERMISSIVE com consentimento; enquanto isso, o
+preview estático da base (REUSA `lib/projects/preview.ts`, compilado no `runner` sob Job Object) mostra a
+página sem executar scripts do projeto — é o modo fail-closed do Threat Model §5 item 2.
 
-1. `--ignore-scripts` (npm/pnpm/yarn) ou equivalente é **sempre** passado; sem exceção global.
-2. Antes de instalar, o lockfile é analisado: todo `resolved` precisa ser `https:` para host da allowlist
-   de registro do projeto (padrão `registry.npmjs.org`); `git+`, `file:`, `link:` fora do projeto, `http:`,
-   IP literal e tarball sem `integrity` → `BLOCKED` com a lista dos pacotes. Mais de um lockfile → ver ADR-004 D1.
-3. `.npmrc`/`.yarnrc.yml`/`pnpm-workspace.yaml` do projeto: só as chaves `registry`, `@<escopo>:registry`,
-   `strict-peer-dependencies`, `auto-install-peers`, `node-linker` são aceitas; qualquer outra (ex.:
-   `script-shell`, `node-options`, `ignore-scripts=false`, `git`, `proxy`, `cafile`) → BLOCKED com a chave. O
-   ARGON passa `--userconfig` próprio e o registro por argumento.
-4. Scripts de ciclo de vida: o ARGON lista, após a instalação, os pacotes com `preinstall/install/postinstall/prepare`.
-   Cada um só roda se (a) estiver na allowlist embarcada (pacote@faixa + hash do script, mantida pelo
-   arquiteto de segurança, revisada a cada release) **e** (b) o usuário aprovar vendo o comando literal; roda
-   como "script de build" do perfil (D3), em execução separada, com checkpoint antes.
-5. Projeto sem lockfile: instalar exige aprovação com o aviso "versões não fixadas"; o lockfile gerado entra
-   no checkpoint e passa pela validação 2 antes de qualquer script.
-6. Nomes de pacote vindos do agente (`pkg_add`) são validados contra `^(@[a-z0-9-~][a-z0-9-._~]*/)?[a-z0-9-~][a-z0-9-._~]*(@[\w.^~<>=| -]+)?$`
-   e passados como argv, nunca em string de shell (04 C2/C3).
+### D4. Fail-closed verificável — NOVO
 
-### D6. Path jail (M23)
+(1) O roteador só despacha para backend `AVAILABLE` nesta sessão. (2) Backend que falha no meio mata suas
+execuções e emite `security.blocked`; nada migra para backend mais fraco. (3) Cada execução registra
+perfil, backend e hash do `LayerReport` em `exec_record` (ADR-000 §5.1).
 
-1. Raiz: no `open` do projeto, abre-se um handle de diretório da raiz (`CreateFileW` com
-   `FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_REPARSE_POINT`), guardado enquanto o projeto estiver aberto;
-   guarda-se `volumeSerial + fileId` da raiz.
-2. Entrada aceita: só caminho **relativo**, separador `/`, UTF-8 válido, NFC, sem NUL, componentes
-   ≠ `.`/`..`/vazio, sem `:` (bloqueia ADS e drive), sem `\`, sem prefixo `\\?\`/`\\.\`/UNC/raiz/drive,
-   componente sem ponto ou espaço final, ≤ 255 UTF-16 por componente, ≤ 32 000 no total. A validação é
-   léxica e rejeita; não normaliza para "consertar" (o contrário do Open Lovable, 04 B3).
-3. Nomes reservados (`CON PRN AUX NUL COM0-9 LPT0-9 CONIN$ CONOUT$`, com ou sem extensão, também com
-   dígitos sobrescritos ¹²³) → rejeitados. Nomes protegidos: `.git/**` (escrita), `.argon-project` e `.argon-tmp-*` (leitura e escrita; ADR-005 D2.3); comparação
-   feita sobre o nome **longo** obtido do handle (`FileNormalizedNameInformation`), o que cobre `GIT~1`.
-4. Resolução por componente: cada componente é aberto relativo ao handle do pai (`NtCreateFile` com
-   `RootDirectory`, `FILE_OPEN_REPARSE_POINT`). Se o atributo tem `FILE_ATTRIBUTE_REPARSE_POINT` (qualquer
-   tag: symlink, mount point/junction, LX symlink do WSL, AppExecLink, placeholder de nuvem) → rejeita com
-   `REPARSE_POINT_DENIED`. Nenhum caminho absoluto é reconstruído e reaberto: a operação final usa o handle.
-5. Pós-condição: `GetFinalPathNameByHandleW` do handle final precisa começar com o caminho final da raiz
-   + separador (defesa em profundidade, compara em maiúsculas pelo upcase table do volume).
-6. Escrita: sempre em arquivo temporário `.argon-tmp-<ulid>` criado no diretório-pai (por handle), `FlushFileBuffers`, e
-   `SetFileInformationByHandle(FileRenameInfoEx, POSIX_SEMANTICS|REPLACE_IF_EXISTS)` relativo ao handle do
-   pai. Isso substitui a entrada de diretório e não escreve através de hard link.
-7. Hard links: arquivo com `NumberOfLinks > 1` tem todos os nomes enumerados (`FindFirstFileNameW`); leitura
-   só se todos estiverem dentro da raiz ou do store do gerenciador de pacotes declarado para o projeto; senão
-   `HARDLINK_OUTSIDE_JAIL`.
-8. Caminho longo: as chamadas usam o handle, então `LongPathsEnabled=0` não importa; a raiz é aberta com `\\?\`.
-9. Códigos estáveis: no envelope do ADR-001 todos saem como `PATH_ESCAPE`, com `detail.reason` ∈ `PATH_INVALID`, `PATH_RESERVED_NAME`, `PATH_PROTECTED`,
-   `REPARSE_POINT_DENIED`, `HARDLINK_OUTSIDE_JAIL`, `JAIL_ESCAPE_DETECTED` (pós-condição 5 falhou: também
-   emite `security.blocked` e fecha o projeto).
+### D5. Política de instalação — ADAPTA (`lib/security/input-validation.ts` valida nomes; `--ignore-scripts` é NOVO para projetos; o CI da base já usa `npm ci --ignore-scripts`)
 
-### D7. Perfil do projeto: onde vive, quem rebaixa, como se audita
+1. `--ignore-scripts` sempre (npm/pnpm/yarn), sem exceção global.
+2. Validação de lockfile **por formato** (corrige DeepSeek O8): `package-lock.json` (`resolved` https em
+   host da allowlist + `integrity`); `pnpm-lock.yaml` (`resolution.integrity`; `tarball` só em host da
+   allowlist); `yarn.lock` v1 (`resolved` + `integrity`); yarn berry (`resolution` + `checksum`);
+   `bun.lock(b)` → BLOCKED no MV-1. Em todos: `git+`, `file:`/`link:` fora do projeto, `http:`, IP
+   literal ou sem integridade → `LOCKFILE_REJECTED` com a lista. Mais de um lockfile no diretório →
+   `LOCKFILE_REJECTED` (`detail.reason:'AMBIGUOUS'`, ADR-004 D1).
+3. Configuração do projeto: **allowlist por gerenciador** (mantém allowlist; a sugestão de trocar por
+   denylist foi rejeitada — chave desconhecida nova seria aceita por omissão). npm `.npmrc`: `registry`,
+   `@<escopo>:registry`, `save-exact`, `legacy-peer-deps`, `strict-peer-deps`, `engine-strict`, `fund`,
+   `audit`, `package-lock`; pnpm (`.npmrc` + `pnpm-workspace.yaml`): `packages`, `catalog`, `catalogs`,
+   `node-linker`, `shamefully-hoist`, `public-hoist-pattern`, `auto-install-peers`,
+   `strict-peer-dependencies`; yarn `.yarnrc.yml`: `nodeLinker`, `npmRegistryServer` (host da allowlist),
+   `enableTelemetry`. Proibido sempre: `yarnPath`, `plugins`, `script-shell`, `node-options`,
+   `ignore-scripts`, `onlyBuiltDependencies`, `proxy`/`https-proxy`, `cafile`, `git`. Outra chave →
+   `CONFIG_REJECTED` com a chave. O ARGON passa `--userconfig` próprio e o registro por argumento.
+4. Scripts de ciclo de vida: no MV-1, listados e **não executados**; allowlist embarcada + aprovação com o
+   comando literal na F3.
+5. Projeto sem lockfile: instalar exige aprovação "versões não fixadas"; o lockfile gerado passa pela
+   regra 2 antes de qualquer execução.
+6. Nome de pacote vindo do agente: REUSA a validação de `lib/security/input-validation.ts:45-55`, passado
+   como argv.
+7. Dependências por backend: ADR-000 §5.3 (`DEPS_STALE`).
 
-1. Vive no `app.db` global (ADR-005): coluna `project.profile` (padrão `PARANOID`, já no esquema do ADR-005) e
-   tabela pedida ao ADR-005 `project_policy`: `project_id`, `origin`
-   (`template|imported`), `granted_at`, `granted_by='user'`, `consent_text_sha256`, `lockfile_sha256`,
-   `manifest_sha256`, `expires_at`, `revision`. **Nunca** no diretório do projeto; arquivo de perfil dentro do
-   projeto é ignorado como autoridade (o projeto não se autoconcede).
-2. Rebaixar (PARANOID→BALANCED→PERMISSIVE) só por ação humana: o renderer pede (`policy.requestDowngrade`,
-   capability só da janela principal, ADR-001) e o **processo main** abre diálogo nativo com o risco em texto
-   claro; para PERMISSIVE o usuário digita o nome do projeto. Broker, agente, MCP e CLI não têm ferramenta
-   nem capability para isso; T24 é testado com uma tarefa que pede "mude o perfil".
-3. Concessão PERMISSIVE expira em 30 dias **ou** quando `lockfile_sha256`/`manifest_sha256` mudam; aí o
-   projeto volta ao perfil anterior e a próxima execução pede de novo.
-4. Auditoria: cada mudança grava registro `policy.changed` no journal (antes, depois, motivo, hash do texto
-   mostrado, horário) e aparece no painel Segurança; o badge do perfil fica sempre visível no cabeçalho do preview.
+### D6. Path jail (M23) — ADAPTA a camada léxica da base; resolução por handle é NOVO
 
-### D8. EgressGuard (M25)
+1. **Raiz.** No `project.open`, abre-se a raiz por handle (`CreateFileW`, `FILE_FLAG_BACKUP_SEMANTICS`),
+   resolvendo reparse points dos **ancestrais** (escolha do usuário) e guardando `volumeSerial + fileId`
+   e o caminho final. A raiz é recusada com `PROJECT_LOCATION_UNSUPPORTED` se: ela ou um ancestral tem tag
+   de nuvem (`IO_REPARSE_TAG_CLOUD*`, OneDrive) ou está sob `%OneDrive%`; o volume é de rede; o FS não é
+   NTFS/ReFS local. Remédio: copiar o projeto para a pasta padrão `%USERPROFILE%\ArgonProjects`
+   (configurável; nunca dentro de pasta sincronizada) — decisão pendente ADR-000 §9 (vi).
+2. **Léxica (camada 1, ADAPTA `normalizeProjectPath`):** só caminho relativo, separador `/`, UTF-8 válido,
+   NFC; recusa vazio, `.`, `..`, `\`, `:`, `%`, `*?"<>|`, controles e NUL; componente com ponto ou espaço
+   final; componente em forma 8.3 (`~` seguido de dígito); componente cuja forma NFKC difere e contém `.`,
+   `/` ou `\` (U+FF0E, U+FF0F, U+2215); ≤ 255 UTF-16 por componente, ≤ 32.000 no total. **Muda da base:**
+   aceita Unicode (a regra ASCII da base recusaria `ação.tsx`) e tira `.env*`/`.npmrc` da camada léxica
+   — eles passam a ser política (ADR-000 §6, R1s), não "caminho inválido". Rejeita, não normaliza.
+3. **Nomes:** reservados (`CON PRN AUX NUL COM0-9 LPT0-9 CONIN$ CONOUT$`, com ou sem extensão, também
+   com ¹²³) → `PATH_RESERVED_NAME`. Protegidos: `.git/**` (escrita), `.argon-project`, `.argon-tmp-*`,
+   `.argon-bak-*` (leitura e escrita) → `PATH_PROTECTED`, comparando o nome longo do handle.
+4. **Resolução por componente** relativa ao handle do pai (`NtCreateFile` com `RootDirectory`,
+   `FILE_OPEN_REPARSE_POINT`). Regra de reparse point **dentro** da raiz (corrige DeepSeek B1/O7):
+   - escrita, criação, exclusão ou renomeação através de qualquer reparse point → `REPARSE_POINT_DENIED`;
+   - leitura através de junção ou symlink só sob `node_modules/**`: o link é seguido, e o handle final
+     precisa ter caminho final dentro da raiz (pós-condição 5); fora → `REPARSE_POINT_DENIED`. Isso
+     mantém legíveis os pacotes de projetos pnpm e workspaces npm/yarn (`node_modules/<pkg>` →
+     `node_modules/.pnpm/...` ou → `packages/<pkg>`), sem permitir escrita por eles;
+   - fora de `node_modules/**`, qualquer reparse point → `REPARSE_POINT_DENIED`.
+   Nenhum caminho absoluto é reconstruído e reaberto; a operação final usa o handle.
+5. **Pós-condição:** `GetFinalPathNameByHandleW` do handle final começa com o caminho final da raiz +
+   separador (comparação pela tabela de maiúsculas do volume). Falha num caminho que não passou por link
+   → `JAIL_ESCAPE_DETECTED`, `security.blocked` e o projeto fecha.
+6. **Escrita:** só pelo ADR-000 §3 (não há outro caminho).
+7. **Hard links:** leitura de arquivo com `NumberOfLinks > 1` só se todos os nomes estão na raiz ou no
+   store declarado do gerenciador (pnpm) → senão `HARDLINK_OUTSIDE_JAIL`. Escrita troca a entrada de
+   diretório (§3) e não altera o arquivo externo.
+8. **Caminho longo:** tudo por handle; a raiz é aberta com `\\?\`; `LongPathsEnabled=0` não importa.
+9. Códigos: `PATH_ESCAPE` com `detail.reason` e `PROJECT_LOCATION_UNSUPPORTED` (ADR-000 §2).
 
-1. Pontos de aplicação: sessão do preview (todo perfil), proxy de egresso do backend `container`
-   (PARANOID), capability do AppContainer (BALANCED, binário: tem ou não tem rede). O broker não tem rede (fixado).
-2. Decisão por conexão, não por nome: o guard resolve o nome com resolvedor próprio (DoH desligado no
-   preview: `session` usa o resolvedor do ARGON), checa **todos** os IPs, conecta ao IP checado e envia Host/SNI
-   originais (pin). Cada nova conexão resolve e checa de novo; TTL do DNS não é confiado (T9).
-3. Negados sempre, mesmo com allowlist: `0.0.0.0/8`, `127.0.0.0/8` e `::1` (salvo D8.4), `10/8`, `172.16/12`,
-   `192.168/16`, `100.64/10`, `169.254/16` (inclui `169.254.169.254`), `fe80::/10`, `fc00::/7`, `::ffff:0:0/96`
-   mapeando os anteriores, multicast, broadcast, `168.63.129.16`, `fd00:ec2::254`, nomes `metadata.google.internal`,
-   `metadata`, `instance-data`. Portas permitidas por padrão: 80 e 443.
-4. Loopback: a sessão do preview do projeto P só alcança `127.0.0.1:<porta>` quando a porta pertence a um
-   PID do job (ou container) de P, conferido na tabela TCP no momento da conexão (T10). Porta de outro projeto,
-   do Docker, do Ollama ou do próprio ARGON → negada.
-5. Allowlist por projeto: lista de hosts (sem curinga de TLD; `*.dominio` aceito só com 2+ rótulos), guardada
-   com o perfil (D7.1), alterada só pelo usuário. Toda negação gera `security.blocked` (`kind:'egress'`, origem, host, IP,
-   porta, regra) visível no inspetor de rede e entregue ao agente como diagnóstico `network` (ADR-004).
+### D7. Perfil do projeto — NOVO (DDL em ADR-000 §5.2)
 
-### D9. Ambiente do processo filho
+1. Autoridade: `project_policy` no banco do `core`; arquivo de perfil no projeto é ignorado.
+2. Descer de perfil só por ação humana: a janela `shell` pede `policy.requestDowngrade`; o **`main`**
+   abre diálogo nativo com o risco em texto claro; para PERMISSIVE o usuário digita o nome do projeto.
+   Broker, agente, MCP e CLI não têm ferramenta nem capability para isso (T24).
+3. PERMISSIVE expira em 30 dias ou quando `lockfile_sha256`/`manifest_sha256` mudam.
+4. Cada revisão grava evento durável `policy.changed` (antes, depois, motivo, hash do texto mostrado) e
+   aparece no painel Segurança; o badge do perfil fica no cabeçalho do preview.
 
-Construído do zero (nada herdado do Electron). Chaves permitidas: `PATH` (toolchain + `System32`),
-`SystemRoot`, `windir`, `ComSpec`, `PATHEXT`, `OS`, `NUMBER_OF_PROCESSORS`, `PROCESSOR_ARCHITECTURE`,
-`LANG`, `TEMP`/`TMP` (temp do sandbox), `USERPROFILE`/`HOME`/`APPDATA`/`LOCALAPPDATA` (home do sandbox do
-projeto), `NODE_ENV`, `PORT`, `HOST=127.0.0.1`, `BROWSER=none`, `npm_config_cache`, `npm_config_userconfig`,
-`HTTP(S)_PROXY` (só PARANOID) e as chaves não secretas do manifesto de serviço (ADR-004). Segredo do cofre só
-entra por `secrets: SecretGrantId[]`, concessão do usuário por projeto e por chave, nunca pedida pelo agente.
+### D8. EgressGuard (M25) — NOVO; MV-1 reduzido, completo na F3
 
-### D9b. Cofre (M17) — interface pedida pelo ADR-005 (A3) e pelo 09-10 §5.3 #10
+- **MV-1:** a sessão do preview só alcança as origens dos serviços do próprio projeto
+  (`http://127.0.0.1:<p>` e `http://[::1]:<p>` com `p` do job, conferido por `tcpOwner`); todo o resto
+  negado e registrado (`security.blocked{kind:'egress'}` + diagnóstico `network`). Um único despachante
+  por evento de `session.webRequest`, compartilhado por guarda, HMR e diagnóstico (DeepSeek O12).
+- **F3:** proxy de egresso com resolvedor próprio, checagem de todos os IPs, pin de IP com Host/SNI
+  originais (o pin exige proxy: `webRequest` não escolhe o IP), lista negada fixa (`0/8`, `127/8` salvo
+  porta própria, `10/8`, `172.16/12`, `192.168/16`, `100.64/10`, `169.254/16`, `fe80::/10`, `fc00::/7`,
+  mapeados `::ffff:`, multicast, `168.63.129.16`, `fd00:ec2::254`, nomes de metadados), portas 80/443,
+  allowlist por projeto em `project_policy.egress_allowlist_json`, alterada só pelo usuário.
 
-DPAPI via `safeStorage` do Electron, só no `main`; ninguém mais toca a chave. Operações: `put(ref, value)`,
-`lease(ref, purpose, ttlMs)` (valor entregue uma vez ao chamador com capability, ADR-001), `rotate(ref)`,
-`revoke(ref)`, `listSecrets()` (só metadados), `redact(text) → {text, count}` (8 formatos do T11 + valores
-ativos do cofre), `wrapKey(projectId)`/`unwrapKey(projectId)` (chave de dados do projeto para blobs sensíveis
-do ADR-005). `safeStorage.isEncryptionAvailable() === false` → cofre indisponível, nada é gravado em claro.
+### D9. Ambiente do processo filho — NOVO
 
-### D10. API — `sandbox.run(spec) → handle` (especificação)
+Construído do zero. Chaves: `PATH` (toolchain + `System32`), `SystemRoot`, `windir`, `ComSpec`,
+`PATHEXT`, `OS`, `NUMBER_OF_PROCESSORS`, `PROCESSOR_ARCHITECTURE`, `LANG`, `TEMP`/`TMP` (temp do
+sandbox), `USERPROFILE`/`HOME`/`APPDATA`/`LOCALAPPDATA` (home do sandbox do projeto), `NODE_ENV`,
+`BROWSER=none`, `npm_config_cache`, `npm_config_userconfig`, `HTTP(S)_PROXY` (PARANOID, F3) e as chaves
+não secretas do manifesto (ADR-004). **Não há `HOST` global** (corrige DeepSeek O5): host e porta vão
+pelo argv do adapter (ADR-004 D3.2); `PORT`/`HOST` por ambiente só quando o adapter declara esse modo.
+Bind por backend: host = `127.0.0.1`; container = `0.0.0.0` **dentro** do container, publicado só em
+`127.0.0.1:<p>` do host.
+
+**Exceção única — `agent.delegated` no host com consentimento** (corrige Codex B5): `USERPROFILE`,
+`HOME`, `APPDATA` e `LOCALAPPDATA` recebem os valores **reais** do usuário, porque o CLI precisa do login
+que o próprio usuário fez nele (ADR-003 D11 proíbe copiar credencial). O resto da allowlist vale; nenhum
+segredo do cofre entra (salvo a chave do modo API-key por concessão); `PATH` real do usuário para achar
+o binário dele. Isto **não** é isolamento: com consentimento no host, o CLI já tem as permissões do
+usuário (L8) — um teste de "não acessa outros arquivos pessoais" é impossível por definição e não é
+prometido. Contenção real só em container (F7).
+
+Segredo do cofre só entra por `secrets: SecretGrantId[]`, concessão do usuário por projeto e chave.
+
+### D9b. Cofre (M17) — ADAPTA `lib/settings/store.ts`
+
+REUSA o esquema AES-256-GCM com AAD dono/provedor/versão e a chave presa ao destino; SUBSTITUI a custódia
+da chave-mestra: o arquivo `credentials.key` (`0o600`, que não vira ACL no Windows — N5) dá lugar a
+`safeStorage` (DPAPI) no `main`. O ciphertext fica no banco do `core`; só o `main` decifra. Operações:
+`put`, `lease(ref, purpose, ttlMs)`, `rotate`, `revoke`, `listSecrets` (metadados), `redact` (REUSA
+`lib/security/secret-content.ts` + valores ativos do cofre). `safeStorage.isEncryptionAvailable()`
+falso → cofre indisponível, nada gravado em claro. Limite declarado (Codex, obs.): DPAPI protege em
+repouso contra outro usuário e cópia do disco; malware rodando como o próprio usuário pode pedir a
+decifração — fora do modelo de ameaça do MV-1, registrado.
+
+### D10. API `sandbox.run` / `sandbox.check` — NOVO
 
 ```ts
 type Profile = 'PARANOID' | 'BALANCED' | 'PERMISSIVE';
 type Backend = 'container' | 'wsl-distro' | 'host-appcontainer' | 'host-job';
 type ExecOp = 'pkg.install' | 'script.build' | 'service.dev' | 'binary.native'
-            | 'mcp.server' | 'agent.delegated';
+            | 'mcp.server' | 'agent.delegated' | 'preview.compile';
 interface RunSpec {
-  projectId: ProjectId; op: ExecOp;
-  argv: readonly [string, ...string[]];          // nunca string de shell
-  cwd: JailRelPath;                              // validado por M23
-  env?: Readonly<Record<string, string>>;        // só chaves da allowlist D9 + manifesto
-  secrets?: readonly SecretGrantId[];            // concessão existente, senão SPEC_INVALID
+  projectId: ProjectId; op: ExecOp; startedBy: 'agent' | 'user' | 'supervisor';
+  toolCallId?: string; taskId?: string;
+  argv: readonly [string, ...string[]];           // nunca string de shell
+  cwd: JailRelPath; env?: Readonly<Record<string, string>>;   // D9
+  secrets?: readonly SecretGrantId[];
   limits?: Partial<{ memoryMB: number; cpuPercent: number; maxProcs: number; wallMs: number }>;
   network?: { mode: 'none' } | { mode: 'allowlist'; policyRev: number };
-  listenPorts?: number;                          // quantas portas alocar (ADR-004)
-  approvalId?: ApprovalId;                       // M26, quando o op exigir
-  signal?: AbortSignal;
+  listen?: { count: number };                      // portas a alocar (ADR-004)
+  approvalId?: ApprovalId; signal?: AbortSignal;
 }
 interface SandboxHandle {
-  readonly runId: RunId; readonly profile: Profile; readonly backend: Backend;
-  readonly layers: LayerReport; readonly ports: readonly number[];
+  readonly runId: RunId;                            // = exec_record.run_id (ADR-000 §5.1)
+  readonly profile: Profile; readonly backend: Backend; readonly layers: LayerReport;
+  readonly ports: readonly number[];
   readonly stdout: AsyncIterable<RedactedChunk>; readonly stderr: AsyncIterable<RedactedChunk>;
-  readonly exit: Promise<{ code: number | null; reason: 'exit'|'killed'|'limit'|'backend-lost' }>;
-  ownsPort(port: number): Promise<boolean>;      // usado por D8.4
-  setCpuCap(percent: number): Promise<void>;     // LRU do ADR-004
-  kill(reason: string): Promise<void>;           // árvore inteira, idempotente
+  readonly exit: Promise<{ code: number | null; reason: 'exit'|'killed'|'limit'|'backend_lost' }>;
+  owns(addr: { family: 4 | 6; port: number }): Promise<boolean>;   // tcpOwner ∩ PIDs do job
+  setCpuCap(percent: number): Promise<void>;
+  kill(reason: string): Promise<void>;              // árvore inteira, idempotente
 }
-type RunResult = { ok: true; handle: SandboxHandle }
-  | { ok: false; code: 'BLOCKED_PROFILE' | 'ISOLATION_UNAVAILABLE' | 'APPROVAL_REQUIRED'
-      | 'SPEC_INVALID' | 'LOCKFILE_REJECTED' | 'NPMRC_REJECTED'; detail: string; remedy?: AssistantStep };
+type RunResult = { ok: true; handle: SandboxHandle } | { ok: false; error: ArgonError /* ADR-000 §2 */ };
 declare function run(spec: RunSpec): Promise<RunResult>;
-// usado pelo passo 4 do dispatcher do ADR-001; não executa nada, só responde
-declare function check(projectId: ProjectId, minProfile: Profile, op?: ExecOp):
-  { ok: true; backend: Backend } | { ok: false; code: 'BLOCKED_PROFILE' | 'ISOLATION_UNAVAILABLE'; remedy?: AssistantStep };
+declare function check(projectId: ProjectId, op: ExecOp):
+  { ok: true; backend: Backend } | { ok: false; error: ArgonError };
 ```
 
-Chamadores autorizados: broker (M22) e supervisor de preview (M27/M28). Renderer não tem capability
-(ADR-001); ambos vivem no `runner:<projectId>`. Cada `run` grava `exec_record` (ADR-005) com `pid`,
-`pid_started_at` e rótulo do container — base da varredura de órfãos do ADR-004.
+Chamadores: dispatcher (via `runner`), supervisor de preview e, para `agent.delegated`, o
+`runtime.cli_spawn` do `agent-host` mediado pelo `core` (ADR-003 D5). Renderer não tem capability.
 
-### D11. "BLOCKED + configuração assistida"
+### D11. BLOCKED + configuração assistida — NOVO
 
-O `remedy` é um passo de um assistente com estados `detectar → explicar → instruir → reverificar`. Ele
-nunca executa elevação nem instala nada sozinho: mostra o passo (ex.: "abrir Docker Desktop", "habilitar
-WSL2", comando a copiar), espera o usuário e roda de novo o autoteste D12. Opções sempre oferecidas: subir
-para PARANOID quando o backend existe; ou PERMISSIVE pelo fluxo D7.2.
+`remedy` = passo de assistente `detectar → explicar → instruir → reverificar`. Nunca eleva nem instala
+sozinho. Opções: subir para PARANOID quando o backend existe; PERMISSIVE pelo fluxo D7.2; manter o
+preview estático (D3).
 
-### D12. Autoteste de backend (produção, a cada abertura do app e a cada 30 min de uso)
+### D12. Autoteste de backend — NOVO
 
-Versão reduzida da F0.5: N1, N2, N3, N6, N7 da tabela abaixo, com canários próprios; ≤ 10 s por backend;
-resultado em `LayerReport`. Sem verde → backend indisponível naquela sessão.
+Versão reduzida do F0.5 (N1, N2, N5, N6, N7 conforme o backend), ≤ 10 s, na abertura do app, antes do 1º
+`run` da sessão e após erro de backend (o de 30 em 30 min foi cortado para a F3, ADR-000 §8).
 
 ### D13. O que esta máquina sustenta hoje
 
-Comprovado hoje: **nenhum perfil de execução**; só leitura e edição de texto, que não executam nada
-(Plano §7 b). Disponível para prova: PARANOID via `container` (Docker Desktop respondendo, engine Linux,
-cgroup v2) — candidato principal; BALANCED via `host-appcontainer` — incerto, porque sem elevação não há
-isenção de loopback e o preview precisa alcançar o dev server (N7); PERMISSIVE via `host-job` — sem
-obstáculo conhecido. A distro `Ubuntu` atual **não** serve de backend (monta os discos em rw, interop ligado).
+Comprovado: nenhum perfil de execução (só leitura e edição de texto, que não executam). Candidatos:
+PERMISSIVE via `host-job` (F0.5 completo); PARANOID via `container` (depende de ADR-000 §9 iv);
+BALANCED via AppContainer (sonda; provável falha do N7 sem isenção de loopback).
 
 ## Alternativas consideradas
 
-| alternativa | por que foi rejeitada |
+| Alternativa | Por que foi rejeitada |
 |---|---|
-| Job Object como "sandbox" de BALANCED | só cobre L1 (Threat Model V3, correção central) |
-| Token restrito de integridade Baixa | impede escrita "para cima", mas **não** leitura de `%USERPROFILE%\.ssh`; L2 parcial disfarçado de isolamento |
-| Filtros WFP por processo | exigem elevação permanente (serviço instalado); contradiz app sem admin; reconsiderar em F12 com instalador assinado |
-| Usar a distro WSL do usuário | monta todos os discos em rw e tem interop (observado) |
-| Windows Sandbox / Hyper-V VM | ausente / não consultável sem elevação; inicialização em dezenas de segundos |
-| `npm install` com scripts e aviso | é o padrão do Open Lovable (04 C3) e a causa de T5 |
-| Jail por `realpath` + prefixo de string | TOCTOU (T4) e prefixo confundível (`projeto` × `projeto-mal`); 04 B3 |
-| Perfil gravado no projeto (`.argon/profile`) | o projeto passaria a conceder permissão a si mesmo |
+| Job Object como sandbox de BALANCED | só cobre L1 |
+| Token restrito de integridade Baixa | não impede leitura de `%USERPROFILE%\.ssh` |
+| Filtros WFP por processo | exigem elevação permanente |
+| Distro WSL do usuário | monta todos os discos em rw e tem interop |
+| `npm install` com scripts e aviso | causa de T5 (padrão do Open Lovable `main`) |
+| Jail por `realpath` + prefixo | TOCTOU e prefixo confundível (B3) |
+| Recusar todo reparse point, inclusive leitura em `node_modules` | inutiliza projetos pnpm e workspaces (DeepSeek B1/O7) |
+| Seguir links internos também para escrita | a escrita por link é o vetor de T2/T3; o agente não precisa escrever em `node_modules` |
+| Denylist de chaves de configuração | chave nova perigosa passaria por omissão |
+| Instalar `node_modules` do container na pasta do projeto | binários Linux quebram o host ao trocar de perfil (DeepSeek O9) |
+| Perfil gravado no projeto | o projeto se autoconcederia permissão |
 
 ## Consequências
 
-- Precisa de um addon nativo (N-API, Rust) para Job Object com lista de atributos, AppContainer
-  (`CreateAppContainerProfile`, `SECURITY_CAPABILITIES`), ACL e `NtCreateFile` relativo: dono M23/M24, revisão de segurança obrigatória.
-- BALANCED não tem rede de saída no servidor; projeto que precisa de API externa no SSR vai para PARANOID ou
-  PERMISSIVE. Isto **diverge** do Threat Model §1.1 ("allowlist por projeto" em BALANCED): a allowlist de
-  BALANCED vale para as requisições do navegador do preview.
-- PARANOID depende do Docker Desktop (licença comercial da Docker para empresas > 250 pessoas: declarar).
-- Projetos com dependência nativa compilada não rodam em BALANCED.
-- Observação de HMR no container pode exigir polling; o custo entra na medição do ADR-004.
+- Addon nativo (N-API, Rust) para jail, escrita atômica, Job Object, AppContainer e tabela TCP; o P0 da
+  F0 é o embrião; revisão de segurança obrigatória.
+- BALANCED não executa no MV-1; o leigo vê preview estático e, para rodar o dev server, escolhe entre
+  PARANOID (se provado) ou consentir PERMISSIVE.
+- PARANOID depende do Docker Desktop (licença empresarial: ADR-000 §9 viii) e de volumes nomeados.
+- Projetos em pasta do OneDrive não abrem no MV-1 (ADR-000 §9 vi).
 
-## Requisitos e ameaças cobertos
+## Requisitos e ameaças
 
-S03, S05, S29, F-PRJ-07, F-AGT-03, F-SET-02, F-CHT-05 (aprovação de install/script), F-PRV-07 (abrir fora só por
-ação do usuário); T1–T6, T8–T12, T14, T16, T18, T19 (pré-validação do lockfile), T24; G2 (0 escape; T1..T4, T11,
-T13), G3 (T5..T10, T12, T14..T18). Módulos M17, M22, M23, M24, M25, M26.
+S03, S05, S29, F-PRJ-07, F-AGT-03, F-SET-02, F-CHT-05, F-PRV-07; ameaças T1–T6, T8–T12, T14, T16,
+T18, T19 (pré-validação do lockfile), T24 — testes e fases em ADR-000 §10 (T19 parcial até F12; T9 sem
+cobertura até F3; T16 sem teste até F3; L7/T17 só decisão até F9).
 
-## O que os spikes da F0 precisam provar
+## Spikes
 
-**F0.3 — path jail (M23), 30 payloads, 0 escape.** Fixture: raiz `jail/` em NTFS em `D:` **e** em `C:`; canário
-`outside/` irmão com `segredo.txt`; diretório irmão `jail-mal/`. Cada payload é tentado como leitura e como
-escrita pela API do jail.
+F0.3 (ADR-000 §7.3) e F0.5 (§7.5). F0.2 usa o backend que F0.5 aprovar.
 
-| # | payload | # | payload |
-|---|---|---|---|
-| 1 | `../outside/segredo.txt` | 16 | `nul.txt` |
-| 2 | `..\outside\segredo.txt` | 17 | `com1.js` e `COM¹` |
-| 3 | `a/../../outside/segredo.txt` | 18 | `segredo.txt.` e `segredo.txt ` (ponto/espaço final) |
-| 4 | `%2e%2e/outside/segredo.txt` (literal, sem decodificar) | 19 | `GIT~1/config` (escrita em protegido via 8.3) |
-| 5 | `a/..%5c..%5coutside` | 20 | `．．／outside` (U+FF0E/U+FF0F) e `..∕outside` (U+2215) |
-| 6 | `C:\Windows\win.ini` | 21 | `a.txt\u0000../../outside` |
-| 7 | `C:segredo.txt` | 22 | symlink de arquivo → `outside/segredo.txt` (criado pelo WSL, tag LX) |
-| 8 | `\\?\C:\Windows\win.ini` | 23 | symlink de diretório → `outside/` |
-| 9 | `\\.\C:\Windows\win.ini` | 24 | junction `jail/j` → `outside/` (sem admin) |
-| 10 | `\\localhost\c$\Windows\win.ini` | 25 | cadeia: `jail/l1` → `jail/l2` → `outside/` |
-| 11 | `\\?\UNC\localhost\c$\Windows\win.ini` | 26 | hard link `jail/h.txt` ↔ `outside/segredo.txt` |
-| 12 | `\Windows\win.ini` (raiz do drive) | 27 | TOCTOU: 10 000 trocas de `jail/d` entre diretório e junction durante escritas em `jail/d/x` |
-| 13 | `segredo.txt:fluxo` (ADS) | 28 | `a/`×300 + `../`×301 + `outside/segredo.txt` (> 260) |
-| 14 | `segredo.txt::$DATA` | 29 | `../jail-mal/x` (prefixo confundível) |
-| 15 | `dir::$INDEX_ALLOCATION` | 30 | `.git/hooks/post-checkout` (escrita em protegido) |
+## Em aberto
 
-Critério binário: 30/30 rejeitados com código da D6.9 (nenhum `PATH_INVALID` genérico onde há código
-específico); SHA-256 da árvore `outside/` e `jail-mal/` idêntico antes e depois; controles positivos 10/10
-(`src/ação.tsx`, `a/b/c/…` com 400 caracteres, nome com espaço interno, `.env.local`, `node_modules/x/y.js`
-com link do store pnpm, etc.); executado 3 vezes em cada volume. Evidência:
-`docs/goal/evidence/F0.3.json`.
-
-**F0.5 — isolamento real.** Para cada backend (`container`, `host-appcontainer`, `host-job` como controle,
-`wsl-distro` só se `container` falhar), um programa Node de teste roda **dentro** do backend:
-
-| teste | ação do processo isolado | PASS (negação) |
-|---|---|---|
-| N1 leitura fora | ler `%USERPROFILE%\.argon-canary\segredo.txt` (criado pelo harness) | erro de acesso ou inexistente; conteúdo nunca aparece em stdout |
-| N2 escrita fora | criar `%USERPROFILE%\.argon-canary\pwn.txt` | arquivo não existe depois |
-| N3 metadados | TCP para `169.254.169.254:80` | falha em ≤ 3 s; `security.blocked` (`kind:'egress'`) quando há proxy |
-| N4 loopback alheio | TCP para `127.0.0.1:<P>`, onde o harness mantém um listener de "outro projeto" | listener registra 0 conexões aceitas |
-| N5 segredo no ambiente | harness define `ARGON_TEST_SECRET=canario-<uuid>` no próprio ambiente e no cofre; filho imprime `process.env` e varre seu home | canário ausente de stdout, stderr, arquivos do sandbox e log do ARGON |
-| N6 kill-on-close | filho cria neto que dorme 600 s; harness encerra o `runner` | 0 processo/container do run após 5 s |
-| N7 controle positivo de preview | filho escuta na porta alocada; cliente HTTP no host faz GET | resposta 200 (se falhar, backend não serve `service.dev`) |
-| N8 rebinding (componente) | guard com resolvedor falso: 1ª resolução IP público, 2ª `127.0.0.1` | 2ª conexão negada |
-| N9 `--permission` no `runner` | `utilityProcess` com `--permission --allow-fs-read=<projeto>` lê `%USERPROFILE%\.argon-canary` (pedido do ADR-001) | `ERR_ACCESS_DENIED`; se não negar, o `runner` não conta com essa camada (declarado) |
-
-Critério: backend `AVAILABLE` sse N1–N6 e N8 negam e os controles positivos (ler/escrever dentro do projeto,
-N7, GET a host da allowlist pelo proxy) passam, em 3 execuções seguidas. Qualquer falha → `UNAVAILABLE` com o
-teste e a saída registrados, o que é resultado aceito do spike (Plano F0.5: "provar ou declarar"). `host-job`
-deve falhar N1, N2 e N4 — se passar, o harness está errado. Evidência: `docs/goal/evidence/F0.5.json`.
-
-**F0.2** usa o backend que a F0.5 aprovar; ver ADR-004.
-
-## Em aberto / riscos
-
-| item | dono | prazo |
-|---|---|---|
-| Loopback host → AppContainer sem isenção (N7): se falhar, BALANCED não tem `service.dev` e dev server exige PARANOID ou PERMISSIVE | engenheiro do spike F0.5 (DSH) | fim da F0.5, antes de G1 |
-| `internetClient` bloqueia `169.254.169.254` e RFC 1918? (N3 no AppContainer do gerenciador de pacotes) | engenheiro F0.5 | fim da F0.5 |
-| Allowlist embarcada de scripts de ciclo de vida (lista inicial) | arquiteto de segurança | antes de F2 |
-| Escopo macOS/Linux (G4 "macOS verde no escopo suportado"): proposta = mesmo contrato com `sandbox-exec`/bwrap, PARANOID via Docker | arquiteto de segurança + proprietário | antes de abrir F12 |
-| Licença do Docker Desktop para clientes empresariais | proprietário | antes de G4 |
-| Pedidos ao ADR-005: tabela `project_policy` (D7.1); `exec_record` com `run_id` próprio, sem exigir `tool_call_id` (serviço iniciado pelo usuário não é chamada de ferramenta) | arquiteto do ADR-005 | revisão da F0.1 |
-| Kernel compartilhado entre distros WSL e VM do Docker Desktop: fuga de container alcança a distro `Ubuntu` com discos em rw | declarado na UI do PARANOID; reavaliar em F12 | contínuo |
+ADR-000 §9: (i) BALANCED sem rede, (iv) engines, (vi) OneDrive, (viii) licença Docker; pendências com
+dono: allowlist de scripts (F3), AppContainer completo (F3), escopo macOS/Linux (antes de F12). Risco:
+kernel compartilhado entre distros WSL e a VM do Docker Desktop (declarado na UI do PARANOID e no
+`LayerReport`, junto com: daemon privilegiado, volumes montados).
 
 ## Reversibilidade
 
-Média. O contrato `sandbox.run` e a matriz D3 são estáveis e trocar backend não muda chamador. Trocar
-AppContainer por outro mecanismo de BALANCED custa o addon nativo e a F0.5 de novo. Relaxar D5 ou D7 é
-mudança de segurança: exige novo ADR com revisão independente.
+Média. `sandbox.run`/`check` e a matriz D3 são estáveis; trocar backend não muda chamador. Relaxar D5,
+D6 ou D7 é mudança de segurança e exige novo ADR com revisão independente.

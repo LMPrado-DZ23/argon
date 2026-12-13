@@ -1,0 +1,9 @@
+{
+    "junction_open_reparse":  "7a30b550:00060000004ee6d4:links=1:attrs=00000410",
+    "junction_follow":  "7a30b550:013b0000001dfe54:links=1:attrs=00000010",
+    "target_identity":  "7a30b550:003c0000001dfe59:links=2:attrs=00000020",
+    "hardlink_identity":  "7a30b550:003c0000001dfe59:links=2:attrs=00000020",
+    "hardlink_same_identity":  true,
+    "outside_unchanged":  true
+}
+EXIT_CODE=0

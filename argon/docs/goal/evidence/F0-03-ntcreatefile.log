@@ -1,0 +1,22 @@
+{
+    "iterations":  10000,
+    "safe_open":  10000,
+    "hardlink_rejected":  10000,
+    "escape_rejected":  10000,
+    "safe_samples":  [
+                         "status=0x00000000;success=True;links=1",
+                         "status=0x00000000;success=True;links=1",
+                         "status=0x00000000;success=True;links=1"
+                     ],
+    "hardlink_samples":  [
+                             "status=0x00000000;success=False;reason=HARDLINK_OUTSIDE_JAIL;links=2",
+                             "status=0x00000000;success=False;reason=HARDLINK_OUTSIDE_JAIL;links=2",
+                             "status=0x00000000;success=False;reason=HARDLINK_OUTSIDE_JAIL;links=2"
+                         ],
+    "escape_samples":  [
+                           "status=0xc000050b;success=False",
+                           "status=0xc000050b;success=False",
+                           "status=0xc000050b;success=False"
+                       ]
+}
+EXIT_CODE=0
