@@ -35,7 +35,7 @@
   "proximo": "Preservar o smoke test empacotado como PASS; resolver o rebuild-from-source quando houver toolchain autorizada e continuar as demais lacunas de F0.4/G1.",
   "better_sqlite3_electron_packaged_smoke": "PASS",
   "electron_rebuild_from_source": "NOT_TESTED",
-  "followup_evidence": ["argon/docs/goal/evidence/F0-04-CHECKPOINT-JOURNAL-2026-12-13.log", "argon/docs/goal/evidence/F0-04-BETTER-SQLITE3-ELECTRON-2026-12-13.log", "argon/docs/goal/evidence/F0-04-RECHECK-2026-12-13.log"],
+  "followup_evidence": ["argon/docs/goal/evidence/F0-04-CHECKPOINT-JOURNAL-2026-12-13.log", "argon/docs/goal/evidence/F0-04-BETTER-SQLITE3-ELECTRON-2026-12-13.log", "argon/docs/goal/evidence/F0-04-RECHECK-2026-12-13.log", "argon/docs/goal/evidence/F0-04-CI-REMEDIATION-2026-12-13.log"],
   "independent_review": {"status": "PARTIAL", "evidence": "independent review of hardened v2 harness in conversation; reviewer Aristotle; allPass invariants confirmed; full ADR-005 matrix remains NOT_TESTED", "reviewer": "Aristotle", "commit_reviewed": "6011dd4"},
-  "source_commit": "argon/f0-04-sqlite@35d98e6"
+  "source_commit": "argon/f0-04-sqlite@3efea88"
 }
