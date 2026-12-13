@@ -48,3 +48,9 @@ INTERPRETATION_14: M5 local graceful+crash matrix is independently reviewed as P
 COMMAND_15: npm run m5:smoke twice (HEAD 6d6e483)
 RESULT_15: Each run executed graceful, pre-handshake-failure and crash scenarios; exit codes were respectively 0, 23 and 4294930435; all had valid childPid, childAliveAfterClose=false, descendantsAfterClose=[], cleanup=PASS.
 INTERPRETATION_15: M5 local matrix now covers graceful close, post-fork/pre-handshake failure and induced crash; Windows/Win32_Process, spontaneous fork failure, IPC work and detached-process limits remain NOT_PROVEN.
+
+COMMAND_16: npm run check (HEAD 67fcc35)
+RESULT_16: EXIT 0; admission PASS; lint PASS; typecheck PASS; test suite PASS; roadmap PASS; MJS gate PASS; Next.js production build PASS; worker build PASS. Full output saved in F0-02-CHECK-HEAD-67fcc35-2026-12-13.log.
+COMMAND_17: npm run m5:smoke twice (HEAD 67fcc35)
+RESULT_17: Both runs EXIT 0; graceful code=0, pre-handshake-failure code=23, crash code=4294930435; every scenario had childAliveAfterClose=false, descendantsAfterClose=[], cleanup=PASS. Outputs saved in F0-02-M5-CHECK-67fcc35-2026-12-13.log and F0-02-M5-CHECK-67fcc35-2026-12-13-run2.log.
+INTERPRETATION_17: Current local HEAD remains green and the M5 Windows matrix is repeatably clean; this does not promote F0.2 beyond PARTIAL because provider/sandbox real, product preview/WebContentsView/CDP, portability, spontaneous fork failure, functional IPC and detached-process limits remain NOT_PROVEN.
