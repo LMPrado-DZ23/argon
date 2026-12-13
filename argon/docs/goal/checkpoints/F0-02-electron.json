@@ -8,6 +8,7 @@
   "acceptance": {
     "electron_launch": "PASS",
     "renderer_main_ipc": "PASS",
+    "preload_runtime_boundary": "PASS",
     "utility_process_lifecycle": "PASS",
     "electron_permission_api": "NOT_PROVEN",
     "standalone_node_permission_compatibility": "PASS"
