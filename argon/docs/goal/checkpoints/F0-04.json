@@ -35,10 +35,11 @@
   "proximo": "Preservar o smoke test empacotado como PASS; resolver o rebuild-from-source quando houver toolchain autorizada e continuar as demais lacunas de F0.4/G1.",
   "better_sqlite3_electron_packaged_smoke": "PASS",
   "electron_rebuild_from_source": "NOT_TESTED",
-  "followup_evidence": ["argon/docs/goal/evidence/F0-04-CHECKPOINT-JOURNAL-2026-12-13.log", "argon/docs/goal/evidence/F0-04-BETTER-SQLITE3-ELECTRON-2026-12-13.log", "argon/docs/goal/evidence/F0-04-RECHECK-2026-12-13.log", "argon/docs/goal/evidence/F0-04-CI-REMEDIATION-2026-12-13.log"],
+  "followup_evidence": ["argon/docs/goal/evidence/F0-04-CHECKPOINT-JOURNAL-2026-12-13.log", "argon/docs/goal/evidence/F0-04-BETTER-SQLITE3-ELECTRON-2026-12-13.log", "argon/docs/goal/evidence/F0-04-RECHECK-2026-12-13.log", "argon/docs/goal/evidence/F0-04-UTILITY-DIAGNOSTIC-2026-12-13.log", "argon/docs/goal/evidence/F0-04-CI-REMEDIATION-2026-12-13.log"],
   "independent_review": {"status": "PARTIAL", "evidence": "argon/docs/goal/evidence/F0-04-INDEPENDENT-REVIEW-LATEST-2026-12-13.md", "reviewer": "Aristotle", "commit_reviewed": "8eb52ab plus latest evidence diff"},
   "source_commit": "argon/f0-04-sqlite@ae87291+35d98e6 (journal harness); better-sqlite3 smoke @b951fa3",
   "recheck_evidence": "argon/docs/goal/evidence/F0-04-RECHECK-CURRENT-2026-12-13.log",
-  "recheck_result": "PARTIAL; latest detailed log shows node:sqlite no-sandbox failure, better-sqlite3 durable=true and journal 15/15; separate no-sandbox follow-up passes node:sqlite. Rebuild-from-source and full ADR-005 matrix remain NOT_TESTED",
+  "diagnostic_evidence": "argon/docs/goal/evidence/F0-04-UTILITY-DIAGNOSTIC-2026-12-13.log",
+  "recheck_result": "PARTIAL; diagnostic follow-up observed intermittent node:sqlite no-sandbox utility exit code 0 with empty stdout/stderr (1/5 in sample), while sandbox mode, better-sqlite3 and journal pass. Rebuild-from-source and full ADR-005 matrix remain NOT_TESTED",
   "sandbox_compatibility_evidence": "argon/docs/goal/evidence/F0-04-RECHECK-LATEST-2026-12-13.log"
 }
