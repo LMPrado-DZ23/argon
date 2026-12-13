@@ -1,0 +1,179 @@
+[
+  {
+    "baseRefName": "argon/dev",
+    "headRefName": "argon/f0-continuation",
+    "isDraft": true,
+    "number": 15,
+    "statusCheckRollup": [
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-13T09:20:27Z",
+        "conclusion": "FAILURE",
+        "detailsUrl": "https://github.com/LMPrado-DZ23/argon/actions/runs/49091748563/job/151009614568",
+        "name": "verify",
+        "startedAt": "2026-12-13T09:17:06Z",
+        "status": "COMPLETED",
+        "workflowName": "Verify security foundation"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-13T09:20:23Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/LMPrado-DZ23/argon/actions/runs/49091748563/job/151009614363",
+        "name": "portability (windows-latest)",
+        "startedAt": "2026-12-13T09:17:06Z",
+        "status": "COMPLETED",
+        "workflowName": "Verify security foundation"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-13T09:19:52Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/LMPrado-DZ23/argon/actions/runs/49091748563/job/151009614687",
+        "name": "portability (macos-latest)",
+        "startedAt": "2026-12-13T09:17:06Z",
+        "status": "COMPLETED",
+        "workflowName": "Verify security foundation"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-13T09:18:21Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/LMPrado-DZ23/argon/actions/runs/49091748563/job/151009614741",
+        "name": "postgres-contracts",
+        "startedAt": "2026-12-13T09:17:06Z",
+        "status": "COMPLETED",
+        "workflowName": "Verify security foundation"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-13T09:18:20Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/LMPrado-DZ23/argon/actions/runs/49091748563/job/151009614641",
+        "name": "auth-server-contracts",
+        "startedAt": "2026-12-13T09:17:06Z",
+        "status": "COMPLETED",
+        "workflowName": "Verify security foundation"
+      }
+    ],
+    "title": "F0: integrar remoção das rotas legadas e check verde"
+  },
+  {
+    "baseRefName": "argon/dev",
+    "headRefName": "argon/f0-02-electron",
+    "isDraft": true,
+    "number": 16,
+    "statusCheckRollup": [
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-13T09:18:12Z",
+        "conclusion": "FAILURE",
+        "detailsUrl": "https://github.com/LMPrado-DZ23/argon/actions/runs/49091751354/job/151009622597",
+        "name": "verify",
+        "startedAt": "2026-12-13T09:17:07Z",
+        "status": "COMPLETED",
+        "workflowName": "Verify security foundation"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-13T09:20:24Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/LMPrado-DZ23/argon/actions/runs/49091751354/job/151009622504",
+        "name": "portability (windows-latest)",
+        "startedAt": "2026-12-13T09:17:07Z",
+        "status": "COMPLETED",
+        "workflowName": "Verify security foundation"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-13T09:19:23Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/LMPrado-DZ23/argon/actions/runs/49091751354/job/151009622581",
+        "name": "portability (macos-latest)",
+        "startedAt": "2026-12-13T09:17:08Z",
+        "status": "COMPLETED",
+        "workflowName": "Verify security foundation"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-13T09:18:30Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/LMPrado-DZ23/argon/actions/runs/49091751354/job/151009622325",
+        "name": "postgres-contracts",
+        "startedAt": "2026-12-13T09:17:07Z",
+        "status": "COMPLETED",
+        "workflowName": "Verify security foundation"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-13T09:18:11Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/LMPrado-DZ23/argon/actions/runs/49091751354/job/151009622595",
+        "name": "auth-server-contracts",
+        "startedAt": "2026-12-13T09:17:07Z",
+        "status": "COMPLETED",
+        "workflowName": "Verify security foundation"
+      }
+    ],
+    "title": "F0.2: provar Electron IPC e utility process"
+  },
+  {
+    "baseRefName": "argon/dev",
+    "headRefName": "argon/f0-04-sqlite",
+    "isDraft": true,
+    "number": 17,
+    "statusCheckRollup": [
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-13T09:18:20Z",
+        "conclusion": "FAILURE",
+        "detailsUrl": "https://github.com/LMPrado-DZ23/argon/actions/runs/49091756226/job/151009637445",
+        "name": "verify",
+        "startedAt": "2026-12-13T09:17:10Z",
+        "status": "COMPLETED",
+        "workflowName": "Verify security foundation"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-13T09:20:29Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/LMPrado-DZ23/argon/actions/runs/49091756226/job/151009637748",
+        "name": "portability (windows-latest)",
+        "startedAt": "2026-12-13T09:17:10Z",
+        "status": "COMPLETED",
+        "workflowName": "Verify security foundation"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-13T09:19:57Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/LMPrado-DZ23/argon/actions/runs/49091756226/job/151009637627",
+        "name": "portability (macos-latest)",
+        "startedAt": "2026-12-13T09:17:11Z",
+        "status": "COMPLETED",
+        "workflowName": "Verify security foundation"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-13T09:18:19Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/LMPrado-DZ23/argon/actions/runs/49091756226/job/151009637722",
+        "name": "postgres-contracts",
+        "startedAt": "2026-12-13T09:17:10Z",
+        "status": "COMPLETED",
+        "workflowName": "Verify security foundation"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-13T09:18:22Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/LMPrado-DZ23/argon/actions/runs/49091756226/job/151009637634",
+        "name": "auth-server-contracts",
+        "startedAt": "2026-12-13T09:17:10Z",
+        "status": "COMPLETED",
+        "workflowName": "Verify security foundation"
+      }
+    ],
+    "title": "F0.4: provar SQLite nativo no utility process"
+  }
+]
