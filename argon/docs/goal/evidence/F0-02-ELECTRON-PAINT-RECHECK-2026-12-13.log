@@ -37,3 +37,6 @@ RESULT_10: EXIT 0; admission PASS; lint PASS; typecheck PASS; 280 tests PASS; ro
 COMMAND_11: npm run m5:smoke (executed twice at HEAD 93be825)
 RESULT_11: EXIT 0 on both runs; utility-ready handshake observed; childAliveAfterClose=false; descendantsAfterClose=[]; cleanupPollMs=2000; cleanup=PASS.
 INTERPRETATION_11: M5 graceful-close contract is independently reviewed as PASS for the reproduced Electron→utilityProcess scenario. Crash/forced-exit cleanup remains NOT_PROVEN.
+COMMAND_12: npx tsx --import ./tests/setup.mjs --test tests/sandbox-diagnostics.test.ts (HEAD 5f233de)
+RESULT_12: EXIT 0; 8 tests PASS, including real probe healthy endpoint, unavailable endpoint, Vite error extraction from /tmp/vite.log, synthetic bounds and provider rejection; Test-Path C:\tmp\vite.log=false after cleanup.
+INTERPRETATION_12: M4 real probe paths are independently reviewed as PASS locally; provider/sandbox isolation, rendering and additional HTTP boundary cases remain NOT_PROVEN.

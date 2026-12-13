@@ -15,7 +15,7 @@
   },
   "nao_provado": ["M2 integração CDP/WebContentsView — NOT_TESTED: a primeira pintura da fixture mínima foi observada", "M3 integração do HMR ao preview real do produto — NOT_TESTED: o harness sintético foi aprovado independentemente, mas não cobre WebContentsView/CDP/broker", "M4 probe real em sandbox — NOT_TESTED: contrato sintético aprovado, mas sem execução real do probeScript", "M5 crash/encerramento forçado e árvore completa sob falha — NOT_TESTED: fechamento gracioso foi aprovado com handshake e polling", "backend sandbox declarado pela F0.5"],
   "autor": "self-verified; independent review PARTIAL",
-  "source_commit": "argon/f0-02-electron@93be825",
+  "source_commit": "argon/f0-02-electron@5f233de",
   "recheck": "argon/docs/goal/evidence/F0-02-RECHECK-2026-12-13.log",
   "followup": {"status": "PASS", "change": "Corrigido o marshalling do JOBOBJECT_EXTENDED_LIMIT_INFORMATION com os quatro campos de memória e chamada por ref struct.", "command": "job-object-smoke.ps1 em 10 execuções", "result": "10/10 PASS; aliveBeforeClose=true e aliveAfterJobClose=false em todas", "saved_output": "argon/docs/goal/evidence/F0-02-followup.log"}
 }
