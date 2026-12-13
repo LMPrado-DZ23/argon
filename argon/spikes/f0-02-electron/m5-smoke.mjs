@@ -49,30 +49,33 @@ const descendantsOf = (rows, rootPid) => {
   return [...descendants];
 };
 
-const child = spawn(electron, ["--no-sandbox", "m5-main.mjs"], { cwd: root, stdio: ["ignore", "pipe", "pipe"], windowsHide: true });
-let stdout = "";
-let stderr = "";
-child.stdout.on("data", (chunk) => { stdout += chunk.toString(); });
-child.stderr.on("data", (chunk) => { stderr += chunk.toString(); });
+const runScenario = async (mode) => {
+  const child = spawn(electron, ["--no-sandbox", "m5-main.mjs"], {
+    cwd: root,
+    env: { ...process.env, M5_MODE: mode },
+    stdio: ["ignore", "pipe", "pipe"],
+    windowsHide: true,
+  });
+  let stdout = "";
+  let stderr = "";
+  child.stdout.on("data", (chunk) => { stdout += chunk.toString(); });
+  child.stderr.on("data", (chunk) => { stderr += chunk.toString(); });
+  const exit = await new Promise((resolve, reject) => {
+    child.once("error", reject);
+    child.once("exit", (code, signal) => resolve({ code, signal }));
+  });
+  const treeLine = stdout.trim().split(/\r?\n/).find((line) => line.includes("tree-ready"));
+  if (!treeLine) throw new Error(`missing tree handshake for ${mode}; stderr=${stderr}`);
+  const treeEvent = JSON.parse(treeLine);
+  const cleanup = await waitForCleanup(treeEvent.parentPid, treeEvent.childPid);
+  if (cleanup.childAlive || cleanup.descendants.length) {
+    await execFileAsync("taskkill.exe", ["/PID", String(treeEvent.childPid), "/T", "/F"], { windowsHide: true }).catch(() => undefined);
+    throw new Error(`owned processes remained after ${mode}: child=${treeEvent.childPid} alive=${cleanup.childAlive}; descendants=${cleanup.descendants.join(",")}`);
+  }
+  const expectedGraceful = mode === "graceful";
+  if (expectedGraceful && exit.code !== 0) throw new Error(`Electron graceful exit failed: ${JSON.stringify(exit)}; stderr=${stderr}`);
+  if (!expectedGraceful && exit.code === 0 && exit.signal === null) throw new Error(`Electron crash scenario exited cleanly: ${JSON.stringify(exit)}`);
+  return { mode, electronExit: exit, parentPid: treeEvent.parentPid, childPid: treeEvent.childPid, childAliveAfterClose: cleanup.childAlive, descendantsAfterClose: cleanup.descendants, cleanupPollMs: 2000, cleanup: "PASS" };
+};
 
-const exit = await new Promise((resolve, reject) => {
-  child.once("error", reject);
-  child.once("exit", (code, signal) => resolve({ code, signal }));
-});
-const treeEvent = JSON.parse(stdout.trim().split(/\r?\n/).find((line) => line.includes("tree-ready")));
-const cleanup = await waitForCleanup(treeEvent.parentPid, treeEvent.childPid);
-const { childAlive: childStillAlive, descendants: remainingDescendants } = cleanup;
-if (exit.code !== 0) throw new Error(`Electron exited ${JSON.stringify(exit)}; stderr=${stderr}`);
-if (childStillAlive || remainingDescendants.length) {
-  throw new Error(`owned processes remained after close: child=${treeEvent.childPid} alive=${childStillAlive}; descendants=${remainingDescendants.join(",")}`);
-}
-
-console.log(JSON.stringify({
-  electronExit: exit,
-  parentPid: treeEvent.parentPid,
-  childPid: treeEvent.childPid,
-  childAliveAfterClose: childStillAlive,
-  descendantsAfterClose: remainingDescendants,
-  cleanupPollMs: 2000,
-  cleanup: "PASS",
-}));
+console.log(JSON.stringify({ scenarios: [await runScenario("graceful"), await runScenario("crash")] }));

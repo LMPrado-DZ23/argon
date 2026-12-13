@@ -21,7 +21,8 @@ const run = async () => {
     child.once("error", reject);
   });
   console.log(JSON.stringify({ event: "tree-ready", parentPid: process.pid, childPid: child.pid }));
-  setTimeout(() => app.quit(), 1000);
+  if (process.env.M5_MODE === "crash") setTimeout(() => process.crash(), 1000);
+  else setTimeout(() => app.quit(), 1000);
 };
 
 app.on("before-quit", () => {
