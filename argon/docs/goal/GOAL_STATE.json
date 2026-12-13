@@ -9,8 +9,8 @@
   "granted_at": "2026-12-13T00:00:00-03:00",
   "granted_by": "proprietario (Leandro Prado)",
   "origin": "mensagem do proprietário recebida em 2026-12-13: autorização de continuidade integral do Goal Master",
-  "scope": "F0 até a última fase prevista no Plano Master e Goal Master oficiais; sem reduzir requisitos ou critérios de aceite",
-  "status": "CONCEDIDA_INTEGRAL"
+  "scope": "F0 até fechar o gate G1; F1 e fases posteriores exigem autorização adicional explícita do proprietário",
+  "status": "CONCEDIDA_F0_ATÉ_G1"
  },
  "spend_limits": {
   "MAX_NEW_SPEND_BRL": 0,
@@ -19,7 +19,7 @@
   "ALLOW_UNAPPROVED_INFRA_COST": false,
   "ALLOW_FREE_DEPENDENCY_INSTALLATION": true,
   "ALLOW_LOCAL_DEVELOPMENT": true,
-  "ALLOW_ALL_PLANNED_PHASES": true,
+  "ALLOW_ALL_PLANNED_PHASES": false,
   "ALLOW_REQUIRED_TECHNICAL_SPIKES": true,
   "ALLOW_PRODUCTION_DEPLOY": false,
   "ALLOW_UNAPPROVED_REMOTE_PUSH": false,
@@ -38,7 +38,7 @@
  "gate": null,
  "gate_state": "PENDING",
  "revision": 6,
- "updated_at": "2026-12-13T12:20:00-03:00",
+ "updated_at": "2026-12-13T13:00:00-03:00",
  "f0_1": { "status": "PASS", "closure": "self-verified; independent follow-up PASS", "evidence": "argon/docs/goal/evidence/F0-01.json", "checkpoint": "argon/docs/goal/checkpoints/F0-01.json", "source_commit": "argon/f0-closure@3545495; historical origin argon/f0@cfd23f1 is documented but not resolvable in this clone" },
  "f0_product_removal": { "status": "PASS", "closure": "self-verified; legacy execution/install routes and only-used code removed; integrated check PASS", "evidence": "argon/docs/goal/evidence/F0-PRODUCT-REMOVAL.json", "check_evidence": "argon/docs/goal/evidence/F0-PRODUCT-REMOVAL-CONTINUATION.check.log", "checkpoint": "argon/docs/goal/checkpoints/F0-PRODUCT-REMOVAL.json", "source_commit": "argon/f0-continuation@7f70576" },
  "f0_2": { "status": "PARTIAL", "closure": "self-verified; current HEAD full check, first paint, synthetic HMR, real diagnostic probe, and Windows graceful+pre-handshake+crash cleanup matrix PASS; independent review PARTIAL; provider sandbox, spontaneous fork failure, portability, functional IPC work, and product preview integration remain open", "evidence": "argon/docs/goal/evidence/F0-02.json", "recheck": "argon/docs/goal/evidence/F0-02-ELECTRON-PAINT-RECHECK-2026-12-13.log", "check_evidence": "argon/docs/goal/evidence/F0-02-CHECK-HEAD-67fcc35-2026-12-13.log", "checkpoint": "argon/docs/goal/checkpoints/F0-02.json", "independent_review": "argon/docs/goal/evidence/F0-02-INDEPENDENT-REVIEW-PROCESS-TREE-PREHANDSHAKE-2026-12-13.md", "source_commit": "argon/f0-02-electron@b595dff" },
@@ -49,7 +49,7 @@
  "f0_7": { "status": "PARTIAL", "closure": "self-verified; current deterministic synthetic recheck PASS (5 samples); real Electron IPC/event bus/RSS/provider/HMR/preview/disk and competitive baseline remain NOT_TESTED", "evidence": "argon/docs/goal/evidence/F0-07.json", "checkpoint": "argon/docs/goal/checkpoints/F0-07.json", "source_commit": "argon/f0-07-benchmark@47e5340" },
  "f0_8": { "status": "PARTIAL", "closure": "self-verified; current npm audit and npm run check PASS; independent review PARTIAL; Electron/ABI, remote CI, provider/license matrices and production authentication remain NOT_VERIFIED", "evidence": "argon/docs/goal/evidence/F0-08.json", "checkpoint": "argon/docs/goal/checkpoints/F0-08-dependency-security.json", "source_commit": "argon/f0-08-dependency-security@af4b9bd" },
  "g1_review": { "status": "BLOCKED_INDEPENDENT_REVIEW_CURRENT", "evidence": "argon/docs/goal/evidence/F0-G1-INDEPENDENT-REVIEW-CURRENT-2026-12-13.md", "reviewed_head": "9111b10; F0.2 b595dff, F0.3 e3561b5, F0.4 1455239, F0.5 454c281, F0.6 14e944d, F0.7 47e5340, F0.8 af4b9bd", "verdict": "G1 BLOCKED / PARTIAL; current evidence materialized, technical gaps remain" },
- "continuation": { "status": "AUTHORIZED", "evidence": "argon/docs/goal/evidence/AUTHORIZATION-CONTINUITY-2026-12-13.md", "branch": "argon/f0-continuation" },
+ "continuation": { "status": "AUTHORIZED_F0_ONLY", "evidence": "argon/docs/goal/evidence/AUTHORIZATION-CONTINUITY-2026-12-13.md", "branch": "argon/f0-continuation", "next_phase_requires_owner_authorization": true, "publish_requires_green_remote_ci": true },
  "counters": {
   "planning_pct": 100,
   "implementation_pct": 0,

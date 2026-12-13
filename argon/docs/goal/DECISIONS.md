@@ -193,3 +193,14 @@ Decisao do proprietario entra com `status: pendente` ate resposta.
 - motivo: o README da pagina inicial e o clone padrao precisam mostrar o ARGON; a `main` fica intocada
   (os PRs #1..#14 do proprietario tem a `main` como base da pilha).
 - reverter: `gh repo edit LMPrado-DZ23/argon --default-branch main`.
+
+## D-26 — Continuidade atual limitada a F0/G1 e publicação condicionada a CI verde
+- data: 2026-12-13
+- autor: proprietario (Leandro Prado)
+- origem: instrucao de continuidade do goal no chat
+- escolha: a autorização operacional vigente cobre somente F0 até fechar G1; F1 e fases
+  posteriores exigem autorização adicional explícita. Push/merge não é permitido sem essa
+  autorização adicional e só pode ocorrer depois de CI remoto verde. Enquanto o CI não estiver
+  verde, o trabalho permanece local, em branches de fase, sem publicação.
+- status: aprovada
+- reversivel: sim (nova instrução explícita do proprietário)
