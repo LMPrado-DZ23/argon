@@ -1,0 +1,60 @@
+import { spawn, execFile } from "node:child_process";
+import { promisify } from "node:util";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const execFileAsync = promisify(execFile);
+const root = path.dirname(fileURLToPath(import.meta.url));
+const electron = path.join(root, "node_modules", "electron", "dist", "electron.exe");
+
+const processRows = async () => {
+  const script = "Get-CimInstance Win32_Process | Select-Object ProcessId,ParentProcessId,Name | ConvertTo-Json -Compress";
+  const { stdout } = await execFileAsync("powershell.exe", ["-NoProfile", "-Command", script], { windowsHide: true });
+  const parsed = JSON.parse(stdout.trim());
+  return Array.isArray(parsed) ? parsed : [parsed];
+};
+
+const descendantsOf = (rows, rootPid) => {
+  const children = new Map();
+  for (const row of rows) {
+    const parent = Number(row.ParentProcessId);
+    const pid = Number(row.ProcessId);
+    if (!children.has(parent)) children.set(parent, []);
+    children.get(parent).push(pid);
+  }
+  const descendants = new Set();
+  const pending = [rootPid];
+  while (pending.length) {
+    const parent = pending.pop();
+    for (const child of children.get(parent) ?? []) {
+      if (descendants.has(child)) continue;
+      descendants.add(child);
+      pending.push(child);
+    }
+  }
+  return [...descendants];
+};
+
+const child = spawn(electron, ["--no-sandbox", "m5-main.mjs"], { cwd: root, stdio: ["ignore", "pipe", "pipe"], windowsHide: true });
+let stdout = "";
+let stderr = "";
+child.stdout.on("data", (chunk) => { stdout += chunk.toString(); });
+child.stderr.on("data", (chunk) => { stderr += chunk.toString(); });
+
+const exit = await new Promise((resolve, reject) => {
+  child.once("error", reject);
+  child.once("exit", (code, signal) => resolve({ code, signal }));
+});
+const treeEvent = JSON.parse(stdout.trim().split(/\r?\n/).find((line) => line.includes("tree-ready")));
+const afterRows = await processRows();
+const remainingDescendants = descendantsOf(afterRows, treeEvent.parentPid).filter((pid) => pid !== process.pid);
+if (exit.code !== 0) throw new Error(`Electron exited ${JSON.stringify(exit)}; stderr=${stderr}`);
+if (remainingDescendants.length) throw new Error(`owned descendants remained after close: ${remainingDescendants.join(",")}`);
+
+console.log(JSON.stringify({
+  electronExit: exit,
+  parentPid: treeEvent.parentPid,
+  childPid: treeEvent.childPid,
+  descendantsAfterClose: remainingDescendants,
+  cleanup: "PASS",
+}));

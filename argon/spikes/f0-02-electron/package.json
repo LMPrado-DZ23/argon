@@ -4,7 +4,8 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "hmr:smoke": "electron --no-sandbox hmr-smoke.mjs"
+    "hmr:smoke": "electron --no-sandbox hmr-smoke.mjs",
+    "m5:smoke": "node m5-smoke.mjs"
   },
   "engines": {
     "node": ">=22.12.0"
