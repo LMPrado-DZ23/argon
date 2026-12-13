@@ -3,3 +3,4 @@ BRANCH: argon/f0-02-electron
 COMMAND: npm exec -- electron argon/spikes/f0-02-electron/webcontentsview-paint-smoke.mjs --no-sandbox
 RESULT: NOT_TESTED; experimental WebContentsView smoke produced no output within the observation window and was interrupted. No product code or fixture was retained.
 DECISION: Do not promote first-paint evidence and do not substitute capturePage for the paint criterion.
+FOLLOW-UP: `window.show()` variant of the existing offscreen fixture also returned `paint.observed=false` after timeout while capture remained non-empty; the change was reverted and is not part of the source commit.
