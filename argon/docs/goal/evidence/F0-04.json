@@ -5,7 +5,7 @@
   "data": "2026-12-13T11:00:00-03:00",
   "comando": "npm exec -- electron argon/spikes/f0-04-sqlite/sqlite-main.mjs; npm exec -- electron argon/spikes/f0-04-sqlite/better-sqlite3-main.mjs",
   "exit_code": 0,
-  "saida": "node:sqlite em utilityProcess: Electron 45.7.0, WAL, durable=true, exit=0; better-sqlite3 em utilityProcess: Electron 45.7.0, WAL, durable=true, exit=0. Detalhes nos logs F0-04-SQLITE-2026-12-13.log e F0-04-RECHECK-2026-12-13.log.",
+  "saida": "node:sqlite em utilityProcess: Electron 45.7.0, WAL, durable=true, exit=0; better-sqlite3 em utilityProcess: Electron 45.7.0, WAL, durable=true, exit=0. Detalhes em F0-04-SQLITE-2026-12-13.md e F0-04-RECHECK-2026-12-13.log.",
   "artefatos": [
     "argon/spikes/f0-04-sqlite/sqlite-main.mjs",
     "argon/spikes/f0-04-sqlite/sqlite-utility.mjs",
@@ -24,6 +24,6 @@
     "ReplaceFileW/semântica de FILE_SHARE_DELETE e desempenho p50/p95/p99"
   ],
   "autor": "self-verified; independent review PARTIAL",
-  "source_commit": "argon/f0-04-sqlite@6042ea9",
+  "source_commit": "argon/f0-04-sqlite@3f10d3c",
   "recheck": "argon/docs/goal/evidence/F0-04-RECHECK-2026-12-13.log"
 }

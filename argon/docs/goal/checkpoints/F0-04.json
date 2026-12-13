@@ -36,5 +36,6 @@
   "better_sqlite3_electron_packaged_smoke": "PASS",
   "electron_rebuild_from_source": "NOT_TESTED",
   "followup_evidence": ["argon/docs/goal/evidence/F0-04-BETTER-SQLITE3-ELECTRON-2026-12-13.log", "argon/docs/goal/evidence/F0-04-RECHECK-2026-12-13.log"],
-  "independent_review": {"status": "PARTIAL", "evidence": "argon/docs/goal/evidence/F0-04-INDEPENDENT-REVIEW-BETTER-SQLITE3-2026-12-13.md", "reviewer": "Aristotle", "commit_reviewed": "b951fa3"}
+  "independent_review": {"status": "PARTIAL", "evidence": "argon/docs/goal/evidence/F0-04-INDEPENDENT-REVIEW-BETTER-SQLITE3-2026-12-13.md", "reviewer": "Aristotle", "commit_reviewed": "3f10d3c"},
+  "source_commit": "argon/f0-04-sqlite@3f10d3c"
 }
