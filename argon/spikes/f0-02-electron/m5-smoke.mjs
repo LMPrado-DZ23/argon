@@ -50,7 +50,7 @@ const descendantsOf = (rows, rootPid) => {
 };
 
 const runScenario = async (mode) => {
-  const child = spawn(electron, ["--no-sandbox", "m5-main.mjs"], {
+  const child = spawn(electron, ["m5-main.mjs"], {
     cwd: root,
     env: { ...process.env, M5_MODE: mode },
     stdio: ["ignore", "pipe", "pipe"],

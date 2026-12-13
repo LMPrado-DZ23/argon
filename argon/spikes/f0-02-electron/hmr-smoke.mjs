@@ -1,6 +1,6 @@
 import { app, BrowserWindow } from "electron";
 import { spawn } from "node:child_process";
-import { readFile, rename, writeFile } from "node:fs/promises";
+import { readFile, rename, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -76,6 +76,7 @@ const atomicWrite = async (filePath, content) => {
       await new Promise((resolve) => setTimeout(resolve, 50));
     }
   }
+  await unlink(temporary).catch(() => undefined);
   throw lastError;
 };
 
