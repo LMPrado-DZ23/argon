@@ -14,7 +14,7 @@
     "perfil": "node:sqlite local; Electron/better-sqlite3 NOT_TESTED"
   },
   "nao_provado": [
-    "better-sqlite3 dentro do main do Electron 45 empacotado",
+    "rebuild-from-source de better-sqlite3 no Electron 45 (Visual Studio ausente)",
     "carga integral do ADR-005: 28 pontos x 50, kill aleatório, escritor adversarial e ENOSPC/EPERM",
     "queda de energia, volumes não-NTFS e desempenho p50/p95/p99"
   ],
@@ -31,5 +31,8 @@
     "G-D1 depende de Electron 45 empacotado e binding better-sqlite3; permanece NOT_TESTED.",
     "F0.4 não fecha G1 isoladamente; F0.1 e demais fatias continuam governando o gate."
   ],
-  "proximo": "F0.5 ou fechamento coordenado do G1 após revisão independente e resolução dos itens NOT_TESTED aplicáveis."
+  "proximo": "Preservar o smoke test empacotado como PASS; resolver o rebuild-from-source quando houver toolchain autorizada e continuar as demais lacunas de F0.4/G1.",
+  "better_sqlite3_electron_packaged_smoke": "PASS",
+  "electron_rebuild_from_source": "NOT_TESTED",
+  "followup_evidence": "argon/docs/goal/evidence/F0-04-BETTER-SQLITE3-ELECTRON-2026-12-13.log"
 }
