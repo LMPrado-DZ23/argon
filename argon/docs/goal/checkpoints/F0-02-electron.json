@@ -23,8 +23,8 @@
   "next": "investigar isolamento compatível com Electron sem declarar N9 atendido; empacotamento win32/x64 e smoke test já comprovados"
   ,"independent_review": {
     "status": "PARTIAL",
-    "evidence": "argon/docs/goal/evidence/F0-02-INDEPENDENT-REVIEW-2026-12-13.md",
+    "evidence": "argon/docs/goal/evidence/F0-02-INDEPENDENT-REVIEW-PACKAGED-2026-12-13.md",
     "reviewer": "Aristotle",
-    "commit_reviewed": "0a340a8"
+    "commit_reviewed": "e996697"
   }
 }
