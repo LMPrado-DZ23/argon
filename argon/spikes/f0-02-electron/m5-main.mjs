@@ -8,6 +8,14 @@ let child;
 const run = async () => {
   await app.whenReady();
   child = utilityProcess.fork(path.join(root, "m5-utility.mjs"), [], { stdio: "pipe" });
+  const pidDeadline = Date.now() + 5000;
+  while (!child.pid && Date.now() < pidDeadline) await new Promise((resolve) => setTimeout(resolve, 25));
+  if (!child.pid) throw new Error("utility pid unavailable");
+  console.log(JSON.stringify({ event: "tree-started", parentPid: process.pid, childPid: child.pid }));
+  if (process.env.M5_MODE === "pre-handshake-failure") {
+    setTimeout(() => process.exit(23), 200);
+    return;
+  }
   await new Promise((resolve, reject) => {
     let output = "";
     const timer = setTimeout(() => reject(new Error("utility ready timeout")), 5000);

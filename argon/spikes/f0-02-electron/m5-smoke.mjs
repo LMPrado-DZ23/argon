@@ -64,20 +64,31 @@ const runScenario = async (mode) => {
     child.once("error", reject);
     child.once("exit", (code, signal) => resolve({ code, signal }));
   });
-  const treeLine = stdout.trim().split(/\r?\n/).find((line) => line.includes("tree-ready"));
+  const lines = stdout.trim().split(/\r?\n/);
+  const treeLine = lines.find((line) => line.includes("tree-ready")) ?? lines.find((line) => line.includes("tree-started"));
   if (!treeLine) throw new Error(`missing tree handshake for ${mode}; stderr=${stderr}`);
   const treeEvent = JSON.parse(treeLine);
+  if (!Number.isInteger(treeEvent.parentPid) || !Number.isInteger(treeEvent.childPid)) {
+    throw new Error(`invalid process tree event for ${mode}: ${treeLine}`);
+  }
+  if (mode !== "pre-handshake-failure" && treeEvent.event !== "tree-ready") {
+    throw new Error(`missing utility handshake for ${mode}; stdout=${stdout}; stderr=${stderr}`);
+  }
   const cleanup = await waitForCleanup(treeEvent.parentPid, treeEvent.childPid);
   if (cleanup.childAlive || cleanup.descendants.length) {
     await execFileAsync("taskkill.exe", ["/PID", String(treeEvent.childPid), "/T", "/F"], { windowsHide: true }).catch(() => undefined);
     throw new Error(`owned processes remained after ${mode}: child=${treeEvent.childPid} alive=${cleanup.childAlive}; descendants=${cleanup.descendants.join(",")}`);
   }
   const expectedGraceful = mode === "graceful";
+  const expectedPreHandshakeFailure = mode === "pre-handshake-failure";
   if (expectedGraceful && exit.code !== 0) throw new Error(`Electron graceful exit failed: ${JSON.stringify(exit)}; stderr=${stderr}`);
-  if (!expectedGraceful && (exit.code !== 4294930435 || exit.signal !== null)) {
+  if (expectedPreHandshakeFailure && (exit.code !== 23 || exit.signal !== null)) {
+    throw new Error(`Electron pre-handshake failure did not produce exit code 23: ${JSON.stringify(exit)}`);
+  }
+  if (!expectedGraceful && !expectedPreHandshakeFailure && (exit.code !== 4294930435 || exit.signal !== null)) {
     throw new Error(`Electron crash scenario did not produce the expected Windows crash exit: ${JSON.stringify(exit)}`);
   }
   return { mode, electronExit: exit, parentPid: treeEvent.parentPid, childPid: treeEvent.childPid, childAliveAfterClose: cleanup.childAlive, descendantsAfterClose: cleanup.descendants, cleanupPollMs: 2000, cleanup: "PASS" };
 };
 
-console.log(JSON.stringify({ scenarios: [await runScenario("graceful"), await runScenario("crash")] }));
+console.log(JSON.stringify({ scenarios: [await runScenario("graceful"), await runScenario("pre-handshake-failure"), await runScenario("crash")] }));
