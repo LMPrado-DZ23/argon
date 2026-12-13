@@ -1,0 +1,9 @@
+COMMAND: npm exec --yes --package=electron-builder@26.18.0 -- electron-builder --dir --config.asar=false --config.directories.output=.f0-work/electron-dist2 --config.extraMetadata.main=main.mjs
+RESULT: PASS; electron-builder 26.18.0 generated win32/x64 unpacked application for Electron 45.7.0; main.mjs and executable were present.
+
+COMMAND: packaged electron executable with --no-sandbox, timeout 30s
+RESULT: PASS; exit=0; Electron 45.7.0; Node 24.23.0; IPC channel renderer-main value pong; rendererErrors []; utilityExit code 0.
+RESULT: NOT_PROVEN for isolation; bundled Electron Node reported process.permission=false and returned NOT_AVAILABLE for permission checks.
+RESULT: WARNING only; Electron emitted its existing deprecated console-message API warning.
+
+CLEANUP: generated .f0-work packaging directory removed; no generated artifact remains in the worktree.
