@@ -40,3 +40,5 @@ INTERPRETATION_11: M5 graceful-close contract is independently reviewed as PASS 
 COMMAND_12: npx tsx --import ./tests/setup.mjs --test tests/sandbox-diagnostics.test.ts (HEAD 5f233de)
 RESULT_12: EXIT 0; 8 tests PASS, including real probe healthy endpoint, unavailable endpoint, Vite error extraction from /tmp/vite.log, synthetic bounds and provider rejection; Test-Path C:\tmp\vite.log=false after cleanup.
 INTERPRETATION_12: M4 real probe paths are independently reviewed as PASS locally; provider/sandbox isolation, rendering and additional HTTP boundary cases remain NOT_PROVEN.
+COMMAND_13: npm run check (HEAD 5f233de plus final local test set)
+RESULT_13: EXIT 0; admission PASS; lint PASS; typecheck PASS; 283 tests PASS; roadmap 131 tests PASS; MJS gate 8 tests PASS; Next.js production build PASS; worker build PASS.
