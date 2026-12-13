@@ -21,8 +21,8 @@
       "worktree_clean": true,
       "check": "npm run check",
       "check_result": "EXIT 0; 275 tests, 131 roadmap, 8 MJS, Next.js build and worker build PASS; Electron first paint PASS in GPU and disabled-GPU smoke",
-      "source_code_commit": "a79ba45",
-      "promotion": "PARTIAL; first paint, synthetic HMR, synthetic diagnostic contract, and graceful process cleanup independently reviewed; real probe/crash-tree/WebContentsView and sandbox integration remain"
+      "source_code_commit": "3a8004e",
+      "promotion": "PARTIAL; first paint, synthetic HMR, real diagnostic probe, and graceful process cleanup independently reviewed; provider sandbox/crash-tree/WebContentsView integration remain"
     },
     {
       "branch": "argon/f0-04-sqlite",
