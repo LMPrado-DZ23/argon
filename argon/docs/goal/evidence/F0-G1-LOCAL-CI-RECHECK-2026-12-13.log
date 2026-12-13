@@ -1,0 +1,17 @@
+DATE: 2026-12-13
+SCOPE: local recheck after dependency and Zod 4 remediation; no remote mutation
+
+COMMAND: npm run check
+WORKTREE: spikes/f0-02-electron
+HEAD: 89d70f6
+RESULT: EXIT 0; admission PASS; 275 tests PASS; 131 roadmap tests PASS; 8 MJS tests PASS; Next.js 15.5.29 production build PASS; worker build PASS.
+LIMIT: F0.2 remains PARTIAL. Electron paint event, permission API, WebContentsView, integrated sandbox and M2/M3/M4/M5 runtime proofs remain NOT_PROVEN or NOT_TESTED.
+
+COMMAND: npm run check
+WORKTREE: spikes/f0-04-sqlite
+HEAD: 6435719
+RESULT: EXIT 0; admission PASS; 275 tests PASS; 131 roadmap tests PASS; 8 MJS tests PASS; Next.js 15.5.29 production build PASS; worker build PASS.
+LIMIT: F0.4 remains PARTIAL. Rebuild-from-source/ABI, full ADR-005 corpus, randomized kills, adversarial writer, ENOSPC/EPERM, power-loss/filesystem matrix and native-handle integration remain NOT_TESTED.
+
+REMOTE: No push, merge or rebase performed. Existing PR checks remain tied to older remote SHAs and are not evidence for these local commits.
+GATE: G1 remains BLOCKED/PARTIAL; this log does not promote any item or gate.
