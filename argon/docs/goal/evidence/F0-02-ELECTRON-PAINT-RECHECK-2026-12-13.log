@@ -27,3 +27,6 @@ INTERPRETATION_6: M2 first paint is now PROVEN for this fixture in GPU and disab
 COMMAND_7: .\node_modules\\.bin\\electron.cmd --no-sandbox hmr-smoke.mjs (from argon/spikes/f0-02-electron)
 RESULT_7: EXIT 0; Vite 8.4.2; atomicWrite=true; initialText=ARGON-HMR-V1; updatedText=ARGON-HMR-V2; initialCaptureNonEmpty=true; updatedCaptureNonEmpty=true; captureChanged=true; updatePaintCount=3.
 INTERPRETATION_7: Save-by-atomic-replace propagated through Vite HMR from V1 to V2 and produced a changed non-empty capture; initial paint event counter remained 0 in this fixture, so M2 evidence remains the canonical main.mjs result and this run proves M3 capture-based repaint only.
+COMMAND_8: .\node_modules\\.bin\\electron.cmd --no-sandbox hmr-smoke.mjs, executed twice consecutively after harness hardening
+RESULT_8: EXIT 0 on both runs; updatePaintCount=3 and captureChanged=true on both; fixture-restored marker emitted and source returned to V1 after each run.
+INTERPRETATION_8: HMR smoke is repeatable in the checkout and explicitly asserts updatePaintCount > 0; M3 remains PARTIAL because the synthetic proof uses capturePage plus update paint, not the full product preview/WebContentsView/CDP contract.

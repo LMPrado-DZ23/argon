@@ -7,6 +7,18 @@ import { fileURLToPath } from "node:url";
 const root = path.dirname(fileURLToPath(import.meta.url));
 const fixture = path.join(root, "hmr-fixture");
 const sourcePath = path.join(fixture, "src", "main.js");
+const initialSource = `export const label = "ARGON-HMR-V1";
+
+export function render() {
+  document.querySelector("#app").textContent = label;
+}
+
+render();
+
+if (import.meta.hot) {
+  import.meta.hot.accept((updated) => updated?.render());
+}
+`;
 const vitePath = path.join(root, "node_modules", "vite", "bin", "vite.js");
 const nodeExecutable = process.env.npm_node_execpath ?? process.env.NODE ?? process.execPath;
 const url = "http://127.0.0.1:4173";
@@ -65,6 +77,7 @@ const run = async () => {
   console.error("stage: app-ready");
 
   console.error("stage: start-vite");
+  await writeFile(sourcePath, initialSource, "utf8");
   vite = startVite();
   await wait(async () => {
     const response = await fetch(url);
@@ -109,6 +122,7 @@ const run = async () => {
 
   if (initialCapture.isEmpty() || updatedCapture.isEmpty()) throw new Error("capture was empty");
   if (initialPixels.equals(updatedPixels)) throw new Error("capture did not change after HMR update");
+  if (updatePaintCount < 1) throw new Error("paint after HMR update was not observed");
   console.log(JSON.stringify({
     vite: "8.4.2",
     initialText: "ARGON-HMR-V1",
@@ -124,9 +138,11 @@ const run = async () => {
   console.error(error.stack || error);
   process.exitCode = 1;
   } finally {
+    await writeFile(sourcePath, initialSource, "utf8");
+    console.error("stage: fixture-restored");
+    if (vite) await stopVite(vite);
     window?.destroy();
     if (app.isReady()) await app.quit();
-    if (vite) await stopVite(vite);
   }
 };
 
