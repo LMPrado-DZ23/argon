@@ -17,4 +17,10 @@
     "argon/docs/goal/evidence/F0-02-ELECTRON-2026-12-13.md"
   ],
   "next": "investigar isolamento compatível com Electron sem declarar N9 atendido"
+  ,"independent_review": {
+    "status": "PARTIAL",
+    "evidence": "argon/docs/goal/evidence/F0-02-INDEPENDENT-REVIEW-2026-12-13.md",
+    "reviewer": "Aristotle",
+    "commit_reviewed": "0a340a8"
+  }
 }
