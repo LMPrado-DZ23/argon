@@ -1,6 +1,6 @@
 import { app, BrowserWindow } from "electron";
 import { spawn } from "node:child_process";
-import { readFile, rename, unlink, writeFile } from "node:fs/promises";
+import { readdir, readFile, rename, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -9,6 +9,7 @@ app.commandLine.appendSwitch("disable-gpu");
 app.setPath("userData", path.join(root, ".electron-user-data"));
 const fixture = path.join(root, "hmr-fixture");
 const sourcePath = path.join(fixture, "src", "main.js");
+const sourceDirectory = path.dirname(sourcePath);
 const initialSource = `export const label = "ARGON-HMR-V1";
 
 export function render() {
@@ -87,6 +88,13 @@ const atomicReplace = async (filePath, from, to) => {
   await atomicWrite(filePath, after);
 };
 
+const removeStaleTemps = async () => {
+  const entries = await readdir(sourceDirectory);
+  await Promise.all(entries
+    .filter((entry) => /^main\.js\.\d+\.tmp$/.test(entry))
+    .map((entry) => unlink(path.join(sourceDirectory, entry)).catch(() => undefined)));
+};
+
 let vite;
 let window;
 const run = async () => {
@@ -96,7 +104,8 @@ const run = async () => {
   console.error("stage: app-ready");
 
   console.error("stage: start-vite");
-  await writeFile(sourcePath, initialSource, "utf8");
+  await removeStaleTemps();
+  await atomicWrite(sourcePath, initialSource);
   vite = startVite();
   await wait(async () => {
     const response = await fetch(url);
@@ -158,6 +167,7 @@ const run = async () => {
   process.exitCode = 1;
   } finally {
     await atomicWrite(sourcePath, initialSource);
+    await removeStaleTemps();
     console.error("stage: fixture-restored");
     if (vite) await stopVite(vite);
     window?.destroy();
