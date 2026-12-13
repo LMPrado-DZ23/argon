@@ -8,7 +8,7 @@
     "branches_clean": true,
     "pushes_or_merges_performed": false,
     "f0_1": {"branch": "argon/f0-01-adr-reconciliation", "head": "a9d134b", "status": "ACCEPTED_DOCUMENTARY_RUNTIME_PROOFS_PENDING"},
-    "product_removal": {"branch": "argon/f0-continuation", "head": "7794c84", "functional_head": "8e9e4f1", "status": "PARTIAL", "local_check": "PASS", "check_evidence": "argon/docs/goal/evidence/F0-PR15-CURRENT-CHECK-2026-12-13.log", "remote_ci": "GREEN_ALL_REQUIRED_CHECKS"},
+    "product_removal": {"branch": "argon/f0-continuation", "head": "37bed1a", "functional_head": "8e9e4f1", "status": "PARTIAL", "local_check": "PASS", "check_evidence": "argon/docs/goal/evidence/F0-PR15-CURRENT-CHECK-2026-12-13.log", "remote_ci": "GREEN_ALL_REQUIRED_CHECKS"},
     "f0_2": {"branch": "argon/f0-02-electron", "head": "830686e", "status": "PARTIAL", "evidence": "20/20 HMR cycles normal and 20/20 retry; real product preview/provider/sandbox NOT_TESTED"},
     "f0_3": {"branch": "argon/f0-03-path-jail", "head": "6d61867", "status": "PARTIAL", "evidence": "Windows C: native fixture; D:/cross-platform/product writer NOT_TESTED"},
     "f0_4": {"branch": "argon/f0-04-sqlite", "head": "be6f7fb", "status": "PARTIAL", "evidence": "published SQLite utility candidate and current check PASS; full corpus/environment matrix and final product integration NOT_TESTED"},
@@ -18,7 +18,7 @@
     "f0_8": {"branch": "argon/f0-08-revalidation", "head": "b1c300f", "status": "PARTIAL", "evidence": "versions reconciled; Electron ABI/provider/license/production auth NOT_VERIFIED"}
   },
   "gate": "G1",
-  "remote_ci": {"status": "GREEN_ALL_REQUIRED_CHECKS", "source": "argon/docs/goal/evidence/F0-REMOTE-CI-GREEN-CURRENT-2026-12-13.jsonl", "latest_pr15_run": "49161522275", "prs": [15, 16, 17], "heads": {"15": "7794c84bf82096d34af301580b37bc53dd6ae662", "16": "830686ee08e95a1f2b7516421df4dceae5b40678", "17": "be6f7fb417468fdecac123458766f6e73028b2c8"}, "required_jobs": ["verify", "auth-server-contracts", "portability (macos-latest)", "portability (windows-latest)", "postgres-contracts"], "result": "all required checks SUCCESS; PRs remain open drafts; no merge performed"},
+  "remote_ci": {"status": "GREEN_ALL_REQUIRED_CHECKS", "source": "argon/docs/goal/evidence/F0-REMOTE-CI-GREEN-CURRENT-2026-12-13.jsonl", "latest_pr15_run": "49163703207", "prs": [15, 16, 17], "heads": {"15": "37bed1af83318e2c4c987b99ae9deb1bee90b30f", "16": "830686ee08e95a1f2b7516421df4dceae5b40678", "17": "be6f7fb417468fdecac123458766f6e73028b2c8"}, "required_jobs": ["verify", "auth-server-contracts", "portability (macos-latest)", "portability (windows-latest)", "postgres-contracts"], "result": "all required checks SUCCESS; PRs remain open drafts; no merge performed"},
   "independent_review": {"status": "FINAL_BLOCKED_NOT_READY", "source": "argon/docs/goal/evidence/F0-G1-INDEPENDENT-REVIEW-FINAL-2026-12-13.md", "verdict": "CI green confirmed; technical proofs remain incomplete and G1 cannot close"},
   "verdict": "BLOCKED / NOT_READY",
   "blockers": ["F0.1 runtime proofs pending", "F0.2-F0.8 contain explicit NOT_TESTED/NOT_VERIFIED criteria", "final independent review of the green published snapshot pending", "G1 cannot close on CI alone"],

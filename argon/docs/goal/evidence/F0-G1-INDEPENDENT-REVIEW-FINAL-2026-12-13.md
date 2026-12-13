@@ -25,3 +25,7 @@ O checkout raiz `C:\Users\lmpra\Documents\Codex\Argon-Open-Lovable\argon` está 
 
 EVIDENCE: `gh api repos/LMPrado-DZ23/argon/actions/runs/{49161522275,49157699250,49158205884}` -> três runs `completed/success` nos HEADs registrados (este arquivo).
 EVIDENCE: revisão independente Aristotle -> `BLOCKED / NOT_READY`, sem edição nem push (este arquivo).
+
+## Atualização do HEAD documental
+
+Após esta revisão, a correção de proveniência foi publicada como `37bed1af83318e2c4c987b99ae9deb1bee90b30f` no PR #15. O CI correspondente `49163703207` terminou `completed/success` em todos os cinco checks obrigatórios. Essa mudança contém somente governança/evidência e não altera o veredito técnico: G1 continua bloqueado até as provas F0 pendentes.
