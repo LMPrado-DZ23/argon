@@ -1,0 +1,6 @@
+COMMAND: npm install --no-audit --no-fund
+RESULT: added 13 packages in 6s; electron 45.7.0 resolved in package-lock.json.
+COMMAND: npx electron .\main.mjs
+RESULT: electron=45.7.0; node=24.23.0; ipc={channel:renderer-main,value:pong}; rendererErrors=[]; utilityExit={code:0}; utility permissionApi=false and all three permission checks NOT_AVAILABLE.
+COMMAND: node --permission --allow-fs-read=$PWD\allowed --allow-fs-write=$PWD\allowed .\node-permission.mjs $PWD\allowed\input.txt $PWD\outside.txt
+RESULT: node=v26.13.1; permissionApi=true; allowed-read=true; outside-write denied ERR_ACCESS_DENIED; child-process denied ERR_ACCESS_DENIED.

@@ -1,0 +1,5 @@
+
+> argon-f0-02-electron-spike@0.0.0 m5:smoke
+> node m5-smoke.mjs
+
+{"scenarios":[{"mode":"graceful","electronExit":{"code":0,"signal":null},"parentPid":22852,"childPid":36648,"childAliveAfterClose":false,"descendantsAfterClose":[],"cleanupPollMs":2000,"cleanup":"PASS"},{"mode":"pre-handshake-failure","electronExit":{"code":23,"signal":null},"parentPid":29184,"childPid":38916,"childAliveAfterClose":false,"descendantsAfterClose":[],"cleanupPollMs":2000,"cleanup":"PASS"},{"mode":"crash","electronExit":{"code":4294930435,"signal":null},"parentPid":32492,"childPid":34340,"childAliveAfterClose":false,"descendantsAfterClose":[],"cleanupPollMs":2000,"cleanup":"PASS"}]}

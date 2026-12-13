@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "item": "F0.8",
+  "status": "PARTIAL",
+  "closure": "self-verified",
+  "base": "origin/argon/dev@9080261",
+  "evidence": "argon/docs/goal/evidence/F0-08.json",
+  "g1": "PENDING",
+  "reason": "Version divergences were reconciled as baseline-versus-observed; unresolved Electron, primary-source, license and production-authentication items prevent G1 closure."
+}

@@ -1,0 +1,1 @@
+{"command":"Get-PSDrive -Name D; Test-Path D:\\","drive_present":false,"status":"NOT_TESTED","reason":"volume D: ausente nesta máquina; matriz adicional não executada"}

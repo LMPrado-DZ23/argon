@@ -1,0 +1,19 @@
+F0.2 bounded product-path probe — 2026-12-13
+
+COMMAND: Test-Path apps/desktop
+False
+
+COMMAND: git ls-files matching apps/desktop or product Electron files
+NO_MATCH
+
+COMMAND: git grep product WebContentsView/CDP symbols excluding docs and spike
+NO_MATCH
+
+COMMAND: root package identity and Electron dependency
+{
+  "name": "open-lovable",
+  "scripts": [],
+  "electronDependency": false
+}
+
+RESULT: NOT_TESTED by product runner because the current product tree has no apps/desktop or Electron product path. The Electron/Vite fixture evidence remains valid but cannot be promoted to product integration PASS.

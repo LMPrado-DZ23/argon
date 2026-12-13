@@ -6,17 +6,24 @@
  "authorization": {
   "granted": true,
   "required": "mensagem propria, explicita e posterior do proprietario",
-  "granted_at": "2026-12-10T11:48:16-03:00",
+  "granted_at": "2026-12-13T00:00:00-03:00",
   "granted_by": "proprietario (Leandro Prado)",
-  "origin": "chat Claude Code, 2026-12-10: resposta 'Sim, autorizo a F0' a pergunta 'Voce autoriza iniciar o desenvolvimento do ARGON a partir da F0, com gasto novo limitado a R$ 0?' — posterior ao Goal Mestre de Transferencia",
-  "scope": "F0 (decisoes e provas de risco). Fases seguintes: conforme D-08/D-18.",
-  "status": "CONCEDIDA"
+  "origin": "mensagem do proprietário recebida em 2026-12-13: autorização de continuidade integral do Goal Master",
+  "scope": "F0 até a última fase prevista no Plano Master e Goal Master oficiais; sem reduzir requisitos ou critérios de aceite",
+  "status": "CONCEDIDA_INTEGRAL"
  },
  "spend_limits": {
   "MAX_NEW_SPEND_BRL": 0,
   "ALLOW_NEW_SUBSCRIPTIONS": false,
   "ALLOW_PAID_API_FALLBACK": false,
-  "ALLOW_UNAPPROVED_INFRA_COST": false
+  "ALLOW_UNAPPROVED_INFRA_COST": false,
+  "ALLOW_FREE_DEPENDENCY_INSTALLATION": true,
+  "ALLOW_LOCAL_DEVELOPMENT": true,
+  "ALLOW_ALL_PLANNED_PHASES": true,
+  "ALLOW_REQUIRED_TECHNICAL_SPIKES": true,
+  "ALLOW_PRODUCTION_DEPLOY": false,
+  "ALLOW_UNAPPROVED_REMOTE_PUSH": false,
+  "ALLOW_DESTRUCTIVE_OPERATIONS": false
  },
  "repository": {
   "url": "https://github.com/LMPrado-DZ23/argon",
@@ -31,7 +38,17 @@
  "gate": null,
  "gate_state": "PENDING",
  "revision": 6,
- "updated_at": "2026-12-10T11:48:16-03:00",
+ "updated_at": "2026-12-13T22:05:00-03:00",
+ "f0_1": { "status": "PASS", "closure": "self-verified; independent follow-up PASS", "evidence": "argon/docs/goal/evidence/F0-01.json", "checkpoint": "argon/docs/goal/checkpoints/F0-01.json", "source_commit": "argon/f0-closure@3545495; historical origin argon/f0@cfd23f1 is documented but not resolvable in this clone" },
+ "f0_2": { "status": "PARTIAL", "closure": "self-verified; latest normal and deterministic-retry HMR runs passed 20/20 and latest M5 graceful/pre-handshake/crash cleanup passed; bounded probe confirms no current product Electron path, so product WebContentsView/CDP/provider/sandbox remains NOT_TESTED", "evidence": "argon/docs/goal/evidence/F0-02.json", "checkpoint": "argon/docs/goal/checkpoints/F0-02-electron.json", "independent_review": "argon/docs/goal/evidence/F0-02-INDEPENDENT-REVIEW-LATEST-2026-12-13.md", "hmr_recheck": "argon/docs/goal/evidence/F0-02-HMR-CURRENT-2026-12-13.log", "m5_recheck": "argon/docs/goal/evidence/F0-02-M5-LATEST-2026-12-13.log", "cleanup_recheck": "argon/docs/goal/evidence/F0-02-HMR-CLEANUP-2026-12-13.log", "product_path_probe": "argon/docs/goal/evidence/F0-02-PRODUCT-PATH-PROBE-2026-12-13.log", "source_commit": "argon/f0-02-electron@deb6bb7; latest evidence recheck at 2026-12-13T21:17-03:00; product path probe at 2026-12-13T22:05-03:00" },
+ "f0_3": { "status": "PARTIAL", "closure": "self-verified", "evidence": "argon/docs/goal/evidence/F0-03.json", "checkpoint": "argon/docs/goal/checkpoints/F0-03.json", "source_commit": "argon/f0-03-path-jail@652f5be" },
+ "f0_4": { "status": "PARTIAL", "closure": "self-verified", "evidence": "argon/docs/goal/evidence/F0-04.json", "checkpoint": "argon/docs/goal/checkpoints/F0-04.json", "source_commit": "argon/f0-04-checkpoint-journal@5b4972f" },
+ "f0_5": { "status": "PARTIAL", "closure": "self-verified", "evidence": "argon/docs/goal/evidence/F0-05.json", "checkpoint": "argon/docs/goal/checkpoints/F0-05.json", "source_commit": "argon/f0-05-isolation@0312266 plus closure follow-up" },
+ "f0_6": { "status": "PARTIAL", "closure": "self-verified", "evidence": "argon/docs/goal/evidence/F0-06.json", "checkpoint": "argon/docs/goal/checkpoints/F0-06.json", "source_commit": "argon/f0-06-cli-protocol@a9b5bd2" },
+ "f0_7": { "status": "PARTIAL", "closure": "self-verified", "evidence": "argon/docs/goal/evidence/F0-07.json", "checkpoint": "argon/docs/goal/checkpoints/F0-07.json", "source_commit": "argon/f0-07-benchmark@11c2915" },
+ "f0_8": { "status": "PARTIAL", "closure": "self-verified", "evidence": "argon/docs/goal/evidence/F0-08.json", "checkpoint": "argon/docs/goal/checkpoints/F0-08.json", "source_commit": "argon/f0-08-revalidation@b1c300f" },
+ "g1_review": { "status": "BLOCKED_INDEPENDENT_REVIEW_CURRENT", "evidence": "argon/docs/goal/evidence/F0-02-INDEPENDENT-REVIEW-LATEST-2026-12-13.md", "reviewed_head": "7ba2149", "historical_evidence": "argon/docs/goal/evidence/F0-G1-INDEPENDENT-REVIEW.md", "verdict": "G1 BLOCKED / NOT_READY; F0.2 fixture evidence remains PARTIAL and current product Electron integration is NOT_TESTED" },
+ "continuation": { "status": "AUTHORIZED", "evidence": "argon/docs/goal/evidence/AUTHORIZATION-CONTINUITY-2026-12-13.md", "branch": "argon/f0-continuation" },
  "counters": {
   "planning_pct": 100,
   "implementation_pct": 0,

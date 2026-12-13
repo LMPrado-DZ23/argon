@@ -1,0 +1,17 @@
+{
+  "name": "argon-f0-02-electron-spike",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "hmr:smoke": "electron hmr-smoke.mjs",
+    "m5:smoke": "node m5-smoke.mjs"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "vite": "^8.4.2"
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "item": "F0-07",
+  "titulo": "Spike do harness de benchmark",
+  "status": "PARTIAL",
+  "generated_at": "2026-12-13T00:57:53.708Z",
+  "command": "node argon/spikes/f0-07-benchmark/run.mjs",
+  "exit_code": 0,
+  "protocol": {
+    "workload": "deterministic in-process synthetic runtime; no network, provider, credential or paid service",
+    "repeats": 5,
+    "warmup": "none; each operation is a cold smoke sample",
+    "statistics": "max(sample) for n=5 smoke measurements; not a population estimate",
+    "host": {
+      "platform": "win32",
+      "arch": "x64",
+      "node": "v26.13.1"
+    }
+  },
+  "measurements": {
+    "rpc_1kib_round_trip": {
+      "n": 5,
+      "raw_ms": [
+        0.04,
+        0.002,
+        0.001,
+        0.001,
+        0.002
+      ],
+      "median_ms": 0.002,
+      "p95_ms": 0.04,
+      "p95_rule": "max(sample) for n=5 smoke measurements; not a population estimate",
+      "target": "p95 <= 10 ms",
+      "observed_pass": true
+    },
+    "deltas_200_per_second_synthetic": {
+      "n": 5,
+      "raw_ms": [
+        0.12,
+        0.024,
+        0.051,
+        0.023,
+        0.028
+      ],
+      "median_ms": 0.028,
+      "p95_ms": 0.12,
+      "p95_rule": "max(sample) for n=5 smoke measurements; not a population estimate",
+      "target": "p95 <= 50 ms for synthetic batch",
+      "observed_pass": true
+    },
+    "replay_2000_events": {
+      "n": 5,
+      "raw_ms": [
+        2.126,
+        1.459,
+        0.927,
+        0.942,
+        0.985
+      ],
+      "median_ms": 0.985,
+      "p95_ms": 2.126,
+      "p95_rule": "max(sample) for n=5 smoke measurements; not a population estimate",
+      "target": "p95 <= 300 ms",
+      "observed_pass": true
+    },
+    "supervisor_tool_call": {
+      "n": 5,
+      "raw_ms": [
+        0.071,
+        0.002,
+        0.001,
+        0.001,
+        0.001
+      ],
+      "median_ms": 0.001,
+      "p95_ms": 0.071,
+      "p95_rule": "max(sample) for n=5 smoke measurements; not a population estimate",
+      "target": "p95 <= 20 ms",
+      "observed_pass": true
+    },
+    "combined_stream_commit_cancel_two_projects": {
+      "n": 5,
+      "raw_ms": [
+        0.201,
+        0.076,
+        0.063,
+        0.037,
+        0.041
+      ],
+      "median_ms": 0.063,
+      "p95_ms": 0.201,
+      "p95_rule": "max(sample) for n=5 smoke measurements; not a population estimate",
+      "target": "invariants hold; timing informational",
+      "observed_pass": true
+    },
+    "harness_process_rss_sample": {
+      "n": 5,
+      "raw_ms": [
+        0.063,
+        0.005,
+        0.003,
+        0.003,
+        0.003
+      ],
+      "median_ms": 0.003,
+      "p95_ms": 0.063,
+      "p95_rule": "max(sample) for n=5 smoke measurements; not a population estimate",
+      "target": "informational only; not the ADR multi-process RAM target",
+      "observed_pass": true
+    }
+  },
+  "nao_provado": [
+    "Electron 45 renderer→main→core→renderer real IPC",
+    "200 deltas/s over the real event bus and renderer",
+    "main+shell+core+agent-host+runner RSS <= 450 MB",
+    "Ollama token count equal to canonical log in 5/5 turns",
+    "provider latency, HMR, preview paint, disk/SQLite, and concurrent external processes",
+    "competitive comparison or Nexus baseline"
+  ],
+  "autor": "self-verified"
+}

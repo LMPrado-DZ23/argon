@@ -1,0 +1,56 @@
+DATE: 2026-12-13
+BRANCH: argon/f0-02-electron
+SOURCE_COMMIT: 0540f49
+COMMAND_1: npm exec -- electron argon/spikes/f0-02-electron/main.mjs --no-sandbox
+RESULT_1: EXIT 1; renderer paint timeout after 10 seconds; no paint event was observed.
+COMMAND_2: npm exec -- electron argon/spikes/f0-02-electron/main.mjs
+RESULT_2: EXIT 1; renderer paint timeout after 10 seconds; no paint event was observed.
+COMMAND_3: npm exec -- electron argon/spikes/f0-02-electron/main.mjs --no-sandbox
+RESULT_3: EXIT 0; IPC pong, utilityExit.code=0, rendererErrors=[], paint.observed=false/timeout, capture.nonEmpty=true (784x535).
+INTERPRETATION: capturePage is auxiliary evidence that rendered content can be captured; it is not substituted for the required webContents paint event.
+STATUS: M2 first-paint event NOT_PROVEN; M3 save-to-repaint/HMR, M4 diagnostics, M5 complete crash/subprocess tree remain NOT_TESTED.
+LIMIT: Electron bundled Node permission API remains unavailable; permission checks report NOT_AVAILABLE.
+COMMAND_4: npm exec -- electron argon/spikes/f0-02-electron/main.mjs --no-sandbox --disable-gpu
+HEAD_AT_RUN_4: 89d70f6
+RESULT_4: EXIT 0; IPC pong, utilityExit.code=0, rendererErrors=[], paint.observed=false/timeout, capture.nonEmpty=true (784x535).
+INTERPRETATION_4: disabling GPU did not produce a paint event; this is a reproduced limitation, not promoted to PASS. Permission API remains NOT_AVAILABLE in Electron bundled Node.
+EXPERIMENT_5: temporarily called startPainting() and invalidate() again inside did-finish-load, then restored the fixture after the probe.
+COMMAND_5: npm exec -- electron argon/spikes/f0-02-electron/main.mjs --no-sandbox
+RESULT_5: EXIT 0; IPC pong, capture.nonEmpty=true (784x535), utilityExit.code=0, paint.observed=false/timeout. The lifecycle-call placement did not change the result; no source change retained.
+FIX_6: moved `offscreen: true` from the BrowserWindow top level into `webPreferences.offscreen`, matching Electron's offscreen-rendering contract.
+SOURCE_COMMIT_6: 241574872e056ee09a9a63aa2f03f501d643e29a
+COMMAND_6A: npm exec -- electron argon/spikes/f0-02-electron/main.mjs --no-sandbox
+RESULT_6A: EXIT 0; paint width=800 height=600 empty=false; capture 800x600 non-empty; IPC pong; utilityExit.code=0; rendererErrors=[]; permission API NOT_AVAILABLE.
+COMMAND_6B: npm exec -- electron argon/spikes/f0-02-electron/main.mjs --no-sandbox --disable-gpu
+RESULT_6B: EXIT 0; paint width=800 height=600 empty=false; capture 800x600 non-empty; IPC pong; utilityExit.code=0; rendererErrors=[]; permission API NOT_AVAILABLE.
+INTERPRETATION_6: M2 first paint is now PROVEN for this fixture in GPU and disabled-GPU runs. M3 HMR/repaint, M4 diagnostics, M5 full crash tree, WebContentsView/CDP and backend sandbox remain NOT_TESTED.
+COMMAND_7: .\node_modules\\.bin\\electron.cmd --no-sandbox hmr-smoke.mjs (from argon/spikes/f0-02-electron)
+RESULT_7: EXIT 0; Vite 8.4.2; atomicWrite=true; initialText=ARGON-HMR-V1; updatedText=ARGON-HMR-V2; initialCaptureNonEmpty=true; updatedCaptureNonEmpty=true; captureChanged=true; updatePaintCount=3.
+INTERPRETATION_7: Save-by-atomic-replace propagated through Vite HMR from V1 to V2 and produced a changed non-empty capture; initial paint event counter remained 0 in this fixture, so M2 evidence remains the canonical main.mjs result and this run proves M3 capture-based repaint only.
+COMMAND_8: .\node_modules\\.bin\\electron.cmd --no-sandbox hmr-smoke.mjs, executed twice consecutively after harness hardening
+RESULT_8: EXIT 0 on both runs; updatePaintCount=3 and captureChanged=true on both; fixture-restored marker emitted and source returned to V1 after each run.
+INTERPRETATION_8: HMR smoke is repeatable in the checkout and explicitly asserts updatePaintCount > 0; M3 remains PARTIAL because the synthetic proof uses capturePage plus update paint, not the full product preview/WebContentsView/CDP contract.
+COMMAND_9: npm run check (from spikes/f0-02-electron)
+RESULT_9: EXIT 0; admission PASS; lint PASS; typecheck PASS; 275 tests PASS; roadmap 131 tests PASS; MJS gate 8 tests PASS; Next.js production build PASS; worker build PASS.
+COMMAND_10: npm run check after diagnostic fail-closed fix (HEAD 9b6ae7f)
+RESULT_10: EXIT 0; admission PASS; lint PASS; typecheck PASS; 280 tests PASS; roadmap 131 tests PASS; MJS gate 8 tests PASS; Next.js production build PASS; worker build PASS.
+COMMAND_11: npm run m5:smoke (executed twice at HEAD 93be825)
+RESULT_11: EXIT 0 on both runs; utility-ready handshake observed; childAliveAfterClose=false; descendantsAfterClose=[]; cleanupPollMs=2000; cleanup=PASS.
+INTERPRETATION_11: M5 graceful-close contract is independently reviewed as PASS for the reproduced Electron→utilityProcess scenario. Crash/forced-exit cleanup remains NOT_PROVEN.
+COMMAND_12: npx tsx --import ./tests/setup.mjs --test tests/sandbox-diagnostics.test.ts (HEAD 5f233de)
+RESULT_12: EXIT 0; 8 tests PASS, including real probe healthy endpoint, unavailable endpoint, Vite error extraction from /tmp/vite.log, synthetic bounds and provider rejection; Test-Path C:\tmp\vite.log=false after cleanup.
+INTERPRETATION_12: M4 real probe paths are independently reviewed as PASS locally; provider/sandbox isolation, rendering and additional HTTP boundary cases remain NOT_PROVEN.
+COMMAND_13: npm run check (HEAD 5f233de plus final local test set)
+RESULT_13: EXIT 0; admission PASS; lint PASS; typecheck PASS; 283 tests PASS; roadmap 131 tests PASS; MJS gate 8 tests PASS; Next.js production build PASS; worker build PASS.
+COMMAND_14: npm run m5:smoke twice (HEAD c4e48a6)
+RESULT_14: Each run executed graceful and crash scenarios; all four graceful exits were code=0, crash exits were exactly code=4294930435/signal=null, childAliveAfterClose=false, descendantsAfterClose=[], cleanup=PASS.
+INTERPRETATION_14: M5 local graceful+crash matrix is independently reviewed as PASS on Windows; pre-handshake failure, portability and detached-process limits remain NOT_PROVEN.
+COMMAND_15: npm run m5:smoke twice (HEAD 6d6e483)
+RESULT_15: Each run executed graceful, pre-handshake-failure and crash scenarios; exit codes were respectively 0, 23 and 4294930435; all had valid childPid, childAliveAfterClose=false, descendantsAfterClose=[], cleanup=PASS.
+INTERPRETATION_15: M5 local matrix now covers graceful close, post-fork/pre-handshake failure and induced crash; Windows/Win32_Process, spontaneous fork failure, IPC work and detached-process limits remain NOT_PROVEN.
+
+COMMAND_16: npm run check (HEAD 67fcc35)
+RESULT_16: EXIT 0; admission PASS; lint PASS; typecheck PASS; test suite PASS; roadmap PASS; MJS gate PASS; Next.js production build PASS; worker build PASS. Full output saved in F0-02-CHECK-HEAD-67fcc35-2026-12-13.log.
+COMMAND_17: npm run m5:smoke twice (HEAD 67fcc35)
+RESULT_17: Both runs EXIT 0; graceful code=0, pre-handshake-failure code=23, crash code=4294930435; every scenario had childAliveAfterClose=false, descendantsAfterClose=[], cleanup=PASS. Outputs saved in F0-02-M5-CHECK-67fcc35-2026-12-13.log and F0-02-M5-CHECK-67fcc35-2026-12-13-run2.log.
+INTERPRETATION_17: Current local HEAD remains green and the M5 Windows matrix is repeatably clean; this does not promote F0.2 beyond PARTIAL because provider/sandbox real, product preview/WebContentsView/CDP, portability, spontaneous fork failure, functional IPC and detached-process limits remain NOT_PROVEN.

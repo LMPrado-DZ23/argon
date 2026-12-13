@@ -13,7 +13,7 @@ export interface SandboxDiagnostics {
 }
 
 // Run inside the sandbox. Fixed loopback address; never fetch a user-provided URL from the host.
-const probeScript = String.raw`
+export const probeScript = String.raw`
 import { open } from 'node:fs/promises';
 let log = '';
 try {
@@ -44,7 +44,12 @@ export function unavailableDiagnostics(message: string): SandboxDiagnostics {
 }
 
 export async function inspectSandbox(provider: Pick<SandboxProvider, 'runCommand'>): Promise<SandboxDiagnostics> {
-  const result = await provider.runCommand(`node --input-type=module -e ${quoteShellArgument(probeScript)}`);
+  let result: Awaited<ReturnType<SandboxProvider['runCommand']>>;
+  try {
+    result = await provider.runCommand(`node --input-type=module -e ${quoteShellArgument(probeScript)}`);
+  } catch {
+    return unavailableDiagnostics('Sandbox diagnostic connection failed');
+  }
   if (!result.success || result.exitCode !== 0) return unavailableDiagnostics('Unable to execute sandbox diagnostics');
   let payload: { httpStatus: number | null; errors: Array<{type:string;message:string}> };
   try {

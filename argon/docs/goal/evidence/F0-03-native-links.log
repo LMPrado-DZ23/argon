@@ -1,0 +1,19 @@
+{
+    "symlink":  {
+                    "created":  false,
+                    "error":  "A operação requer privilégio de administrador."
+                },
+    "junction":  {
+                     "created":  true,
+                     "resolvedOutside":  [
+                                             "C:\\Users\\lmpra\\Documents\\Codex\\Argon-Open-Lovable\\spikes\\f0-03-path-jail\\.f0-work\\f03-native\\outside"
+                                         ]
+                 },
+    "hardlink":  {
+                     "created":  true,
+                     "sameBytes":  true
+                 },
+    "outsideUnchanged":  true,
+    "root":  ".f0-work/f03-native"
+}
+EXIT_CODE=0

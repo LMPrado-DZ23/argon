@@ -1,0 +1,35 @@
+{
+  "fase": "F0",
+  "item": "F0-04",
+  "status": "PARTIAL",
+  "data": "2026-12-12T20:49:43-03:00",
+  "objetivo": "Provar a definição mínima de checkpoint + journal com interrupções determinísticas reduzidas, restauração byte-a-byte, reconciliação, outbox e resultado sintético.",
+  "feito": "Harness local com node:sqlite/DatabaseSync, WAL + synchronous=FULL, dois arquivos fixture, três pontos de interrupção e 15 execuções; todas terminaram com journal terminal, outbox SENT, integrity_check ok e árvore restaurada byte-a-byte.",
+  "evidencia": "argon/docs/goal/evidence/F0-04.json",
+  "isolamento": {
+    "processo": "filho local separado por spawnSync; interrupções determinísticas com exit controlado",
+    "filesystem": "diretório temporário local; fixtures criadas e removidas ao fim; nenhum arquivo de projeto do usuário",
+    "rede": "não usada",
+    "credencial": "nenhuma; somente bytes sintéticos locais",
+    "perfil": "node:sqlite local; Electron/better-sqlite3 NOT_TESTED"
+  },
+  "nao_provado": [
+    "better-sqlite3 dentro do main do Electron 45 empacotado",
+    "carga integral do ADR-005: 28 pontos x 50, kill aleatório, escritor adversarial e ENOSPC/EPERM",
+    "queda de energia, volumes não-NTFS e desempenho p50/p95/p99"
+  ],
+  "riscos": [
+    "A prova usa node:sqlite e não fecha o gate G-D1 do binding empacotado.",
+    "O corte reduz corpus, volume e pontos de falha; não autoriza declarar o protocolo completo.",
+    "O cenário não cobre concorrência externa ou conflito de conteúdo."
+  ],
+  "decisoes": [
+    "Corte F0.4: 3 interrupções determinísticas x 5 repetições, dois arquivos sintéticos, sem credenciais e sem execução aleatória.",
+    "Resultado sintético fica no outbox e só é considerado entregue após status SENT."
+  ],
+  "bloqueios": [
+    "G-D1 depende de Electron 45 empacotado e binding better-sqlite3; permanece NOT_TESTED.",
+    "F0.4 não fecha G1 isoladamente; F0.1 e demais fatias continuam governando o gate."
+  ],
+  "proximo": "F0.5 ou fechamento coordenado do G1 após revisão independente e resolução dos itens NOT_TESTED aplicáveis."
+}

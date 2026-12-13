@@ -1,6 +1,18 @@
 {
  "schema": 1,
- "updated_at": "2026-12-10T00:09:23-03:00",
+ "updated_at": "2026-12-13T22:05:00-03:00",
+ "phase_items": {
+  "F0.1": { "status": "PASS", "closure": "self-verified; independent follow-up PASS", "evidence": "argon/docs/goal/evidence/F0-01.json", "checkpoint": "argon/docs/goal/checkpoints/F0-01.json" },
+  "F0.2": { "status": "PARTIAL", "closure": "self-verified; latest normal and deterministic-retry HMR runs passed 20/20 and latest M5 graceful/pre-handshake/crash cleanup passed; bounded probe confirms no current product Electron path, so product WebContentsView/CDP/provider/sandbox remains NOT_TESTED", "evidence": "argon/docs/goal/evidence/F0-02.json", "checkpoint": "argon/docs/goal/checkpoints/F0-02-electron.json", "independent_review": "argon/docs/goal/evidence/F0-02-INDEPENDENT-REVIEW-LATEST-2026-12-13.md", "hmr_recheck": "argon/docs/goal/evidence/F0-02-HMR-CURRENT-2026-12-13.log", "m5_recheck": "argon/docs/goal/evidence/F0-02-M5-LATEST-2026-12-13.log", "cleanup_recheck": "argon/docs/goal/evidence/F0-02-HMR-CLEANUP-2026-12-13.log", "product_path_probe": "argon/docs/goal/evidence/F0-02-PRODUCT-PATH-PROBE-2026-12-13.log" },
+  "F0.3": { "status": "PARTIAL", "closure": "self-verified", "evidence": "argon/docs/goal/evidence/F0-03.json", "checkpoint": "argon/docs/goal/checkpoints/F0-03.json" },
+  "F0.4": { "status": "PARTIAL", "closure": "self-verified", "evidence": "argon/docs/goal/evidence/F0-04.json", "checkpoint": "argon/docs/goal/checkpoints/F0-04.json" },
+  "F0.5": { "status": "PARTIAL", "closure": "self-verified", "evidence": "argon/docs/goal/evidence/F0-05.json", "checkpoint": "argon/docs/goal/checkpoints/F0-05.json" },
+  "F0.6": { "status": "PARTIAL", "closure": "self-verified", "evidence": "argon/docs/goal/evidence/F0-06.json", "checkpoint": "argon/docs/goal/checkpoints/F0-06.json" },
+  "F0.7": { "status": "PARTIAL", "closure": "self-verified", "evidence": "argon/docs/goal/evidence/F0-07.json", "checkpoint": "argon/docs/goal/checkpoints/F0-07.json" },
+  "F0.8": { "status": "PARTIAL", "closure": "self-verified", "evidence": "argon/docs/goal/evidence/F0-08.json", "checkpoint": "argon/docs/goal/checkpoints/F0-08.json" },
+  "G1": { "status": "BLOCKED_INDEPENDENT_REVIEW_CURRENT", "evidence": "argon/docs/goal/evidence/F0-02-INDEPENDENT-REVIEW-LATEST-2026-12-13.md", "reviewed_head": "7ba2149", "historical_evidence": "argon/docs/goal/evidence/F0-G1-INDEPENDENT-REVIEW.md", "verdict": "G1 BLOCKED / NOT_READY; F0.2 fixture evidence remains PARTIAL and current product Electron integration is NOT_TESTED" },
+  "CONTINUATION": { "status": "AUTHORIZED", "evidence": "argon/docs/goal/evidence/AUTHORIZATION-CONTINUITY-2026-12-13.md" }
+ },
  "note": "PENDING nao conta como funcional. PASS exige evidence/ com comando e saida real.",
  "counts": {
   "parity": 64,

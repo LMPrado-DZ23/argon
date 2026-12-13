@@ -1,0 +1,246 @@
+COMMAND: npm run spike (fixture)
+
+> spike
+> node preview-spike.mjs
+
+{
+  "fixture": "react-ts",
+  "vite": "8.4.2",
+  "readiness": [
+    {
+      "kind": "cold",
+      "run": 1,
+      "milliseconds": 404,
+      "ready": {
+        "processAlive": true,
+        "tcpAndHttp": true,
+        "status": 200,
+        "bodyBytes": 319
+      }
+    },
+    {
+      "kind": "cold",
+      "run": 2,
+      "milliseconds": 393,
+      "ready": {
+        "processAlive": true,
+        "tcpAndHttp": true,
+        "status": 200,
+        "bodyBytes": 319
+      }
+    },
+    {
+      "kind": "cold",
+      "run": 3,
+      "milliseconds": 393,
+      "ready": {
+        "processAlive": true,
+        "tcpAndHttp": true,
+        "status": 200,
+        "bodyBytes": 319
+      }
+    },
+    {
+      "kind": "cold",
+      "run": 4,
+      "milliseconds": 351,
+      "ready": {
+        "processAlive": true,
+        "tcpAndHttp": true,
+        "status": 200,
+        "bodyBytes": 319
+      }
+    },
+    {
+      "kind": "cold",
+      "run": 5,
+      "milliseconds": 396,
+      "ready": {
+        "processAlive": true,
+        "tcpAndHttp": true,
+        "status": 200,
+        "bodyBytes": 319
+      }
+    }
+  ],
+  "saves": [
+    {
+      "kind": "save",
+      "run": 1,
+      "milliseconds": 2
+    },
+    {
+      "kind": "save",
+      "run": 2,
+      "milliseconds": 1
+    },
+    {
+      "kind": "save",
+      "run": 3,
+      "milliseconds": 1
+    },
+    {
+      "kind": "save",
+      "run": 4,
+      "milliseconds": 1
+    },
+    {
+      "kind": "save",
+      "run": 5,
+      "milliseconds": 1
+    },
+    {
+      "kind": "save",
+      "run": 6,
+      "milliseconds": 1
+    },
+    {
+      "kind": "save",
+      "run": 7,
+      "milliseconds": 3
+    },
+    {
+      "kind": "save",
+      "run": 8,
+      "milliseconds": 2
+    },
+    {
+      "kind": "save",
+      "run": 9,
+      "milliseconds": 2
+    },
+    {
+      "kind": "save",
+      "run": 10,
+      "milliseconds": 1
+    },
+    {
+      "kind": "save",
+      "run": 11,
+      "milliseconds": 1
+    },
+    {
+      "kind": "save",
+      "run": 12,
+      "milliseconds": 1
+    },
+    {
+      "kind": "save",
+      "run": 13,
+      "milliseconds": 1
+    },
+    {
+      "kind": "save",
+      "run": 14,
+      "milliseconds": 1
+    },
+    {
+      "kind": "save",
+      "run": 15,
+      "milliseconds": 1
+    },
+    {
+      "kind": "save",
+      "run": 16,
+      "milliseconds": 1
+    },
+    {
+      "kind": "save",
+      "run": 17,
+      "milliseconds": 2
+    },
+    {
+      "kind": "save",
+      "run": 18,
+      "milliseconds": 1
+    },
+    {
+      "kind": "save",
+      "run": 19,
+      "milliseconds": 1
+    },
+    {
+      "kind": "save",
+      "run": 20,
+      "milliseconds": 3
+    }
+  ]
+}
+EXIT_CODE=0
+COMMAND: vite build (fixture)
+vite v8.4.2 building client environment for production...
+transforming...
+✓ 15 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                  0.09 kB │ gzip:  0.10 kB
+dist/assets/index-BOWtat3u.js  189.81 kB │ gzip: 59.83 kB
+
+✓ built in 141ms
+EXIT_CODE=0
+COMMAND: Job Object 10-run harness
+{
+    "pid":  11464,
+    "aliveBeforeClose":  true,
+    "jobKillOnClose":  true,
+    "aliveAfterJobClose":  false
+}
+{
+    "pid":  36220,
+    "aliveBeforeClose":  true,
+    "jobKillOnClose":  true,
+    "aliveAfterJobClose":  false
+}
+{
+    "pid":  35068,
+    "aliveBeforeClose":  true,
+    "jobKillOnClose":  true,
+    "aliveAfterJobClose":  false
+}
+{
+    "pid":  40656,
+    "aliveBeforeClose":  true,
+    "jobKillOnClose":  true,
+    "aliveAfterJobClose":  false
+}
+{
+    "pid":  28276,
+    "aliveBeforeClose":  true,
+    "jobKillOnClose":  true,
+    "aliveAfterJobClose":  false
+}
+{
+    "pid":  40552,
+    "aliveBeforeClose":  true,
+    "jobKillOnClose":  true,
+    "aliveAfterJobClose":  false
+}
+{
+    "pid":  15640,
+    "aliveBeforeClose":  true,
+    "jobKillOnClose":  true,
+    "aliveAfterJobClose":  false
+}
+{
+    "pid":  30192,
+    "aliveBeforeClose":  true,
+    "jobKillOnClose":  true,
+    "aliveAfterJobClose":  false
+}
+{
+    "pid":  41876,
+    "aliveBeforeClose":  true,
+    "jobKillOnClose":  true,
+    "aliveAfterJobClose":  false
+}
+{
+    "pid":  39960,
+    "aliveBeforeClose":  true,
+    "jobKillOnClose":  true,
+    "aliveAfterJobClose":  false
+}
+PASS_COUNT=10/10
+COMMAND: git diff --check
+warning: in the working copy of 'spikes/f0-02-preview/job-object-smoke.ps1', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'spikes/f0-02-preview/src/App.tsx', LF will be replaced by CRLF the next time Git touches it
+EXIT_CODE=0

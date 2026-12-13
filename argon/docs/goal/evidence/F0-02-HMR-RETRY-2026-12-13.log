@@ -1,0 +1,9 @@
+COMMAND_1: npm --prefix argon/spikes/f0-02-electron run hmr:smoke
+EXIT_1: 0
+RESULT_1: Vite 8.4.2; initialText=ARGON-HMR-V1; updatedText=ARGON-HMR-V2; initialCaptureNonEmpty=true; updatedCaptureNonEmpty=true; captureChanged=true; updatePaintCount=2; atomicWrite=true; renameRetryCount=0; fixture-restored.
+
+COMMAND_2: $env:ARGON_F0_02_INJECT_RENAME_FAILURES='3'; npm --prefix argon/spikes/f0-02-electron run hmr:smoke
+EXIT_2: 0
+RESULT_2: Vite 8.4.2; initialText=ARGON-HMR-V1; updatedText=ARGON-HMR-V2; initialCaptureNonEmpty=true; updatedCaptureNonEmpty=true; captureChanged=true; updatePaintCount=2; atomicWrite=true; renameRetryCount=3; fixture-restored.
+
+INTERPRETATION: O caminho de retry EPERM foi exercitado deterministicamente somente no fixture do spike; a execução normal também passou. A saída completa dos dois comandos foi observada nesta sessão; os campos essenciais e exit codes estão registrados acima.

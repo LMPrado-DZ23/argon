@@ -1,0 +1,15 @@
+DATE: 2026-12-13
+BRANCH: argon/f0-02-electron
+SOURCE_COMMIT: d2be78e
+COMMAND: npm run lint; npm run typecheck
+RESULT: EXIT 0; lint and typecheck PASS.
+COMMAND: npm audit fix --package-lock-only --ignore-scripts; npm audit --audit-level=low
+RESULT: EXIT 0; 0 vulnerabilities.
+COMMAND: npm ci --ignore-scripts; npm ls next zod @vercel/sandbox --depth=0
+RESULT: EXIT 0; installed Next 15.5.29, Zod 4.6.7, @vercel/sandbox 5.3.1; audit 0 vulnerabilities.
+MIGRATION: Zod 4 schema compatibility fixed in d2be78e; clean typecheck PASS after npm ci.
+COMMAND: npm exec -- electron argon/spikes/f0-02-electron/main.mjs --no-sandbox
+RESULT: EXIT 0; Electron 45.7.0; IPC pong; capture 784x535 non-empty; utility exit 0; paint event not observed.
+LIMIT: This remediation fixes CI lint/audit only. F0.2 remains PARTIAL; first paint, permission API and M3/M4/M5 remain NOT_PROVEN/NOT_TESTED.
+COMMAND: npm run check
+RESULT: EXIT 0; admission PASS; 275 tests PASS; 131 roadmap tests PASS; 8 MJS tests PASS; Next.js 15.5.29 production build PASS; worker build PASS.
