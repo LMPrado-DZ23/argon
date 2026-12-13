@@ -18,7 +18,7 @@
 
 ## Estado remoto
 
-Os PRs continuam abertos/draft, sem merge: PR15 `d858951`, PR16 `b8626fe`, PR17 `b2ca592`. Os runs obrigatórios 49164282029, 49167922163 e 49170606212 estão verdes.
+Os PRs continuam abertos/draft, sem merge: PR15 `d858951`, PR16 `b8626fe`, PR17 `b2ca592`. Os runs obrigatórios 49172494333, 49167922163 e 49170606212 estão verdes.
 
 CI verde não substitui as provas técnicas ausentes. O closure deve manter G1 `BLOCKED/NOT_READY`; F1 não inicia.
 
