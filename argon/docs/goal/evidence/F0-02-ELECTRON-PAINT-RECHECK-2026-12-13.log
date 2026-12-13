@@ -45,3 +45,6 @@ RESULT_13: EXIT 0; admission PASS; lint PASS; typecheck PASS; 283 tests PASS; ro
 COMMAND_14: npm run m5:smoke twice (HEAD c4e48a6)
 RESULT_14: Each run executed graceful and crash scenarios; all four graceful exits were code=0, crash exits were exactly code=4294930435/signal=null, childAliveAfterClose=false, descendantsAfterClose=[], cleanup=PASS.
 INTERPRETATION_14: M5 local graceful+crash matrix is independently reviewed as PASS on Windows; pre-handshake failure, portability and detached-process limits remain NOT_PROVEN.
+COMMAND_15: npm run m5:smoke twice (HEAD 6d6e483)
+RESULT_15: Each run executed graceful, pre-handshake-failure and crash scenarios; exit codes were respectively 0, 23 and 4294930435; all had valid childPid, childAliveAfterClose=false, descendantsAfterClose=[], cleanup=PASS.
+INTERPRETATION_15: M5 local matrix now covers graceful close, post-fork/pre-handshake failure and induced crash; Windows/Win32_Process, spontaneous fork failure, IPC work and detached-process limits remain NOT_PROVEN.
