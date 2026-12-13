@@ -22,7 +22,8 @@
     "argon/docs/goal/evidence/F0-02-ELECTRON-2026-12-13.md",
     "argon/docs/goal/evidence/F0-02-ELECTRON-PACKAGED-2026-12-13.log"
     ,"argon/docs/goal/evidence/F0-02-ELECTRON-PAINT-RECHECK-2026-12-13.log",
-    "argon/docs/goal/evidence/F0-02-CI-REMEDIATION-2026-12-13.log"
+    "argon/docs/goal/evidence/F0-02-CI-REMEDIATION-2026-12-13.log",
+    "argon/docs/goal/evidence/F0-02-WEBCONTENTSVIEW-EXPERIMENT-2026-12-13.log"
   ],
   "next": "investigar por que o evento webContents paint não ocorre neste ambiente; não substituir M2 por capturePage; M3/M4/M5 continuam não testados",
   "recheck_evidence": "argon/docs/goal/evidence/F0-02-RECHECK-2026-12-13.log",
