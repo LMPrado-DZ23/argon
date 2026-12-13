@@ -1,0 +1,4 @@
+COMMAND: npm install --no-audit --no-fund
+RESULT: added 13 packages in 2s; Electron 45.7.0 available from the isolated spike lockfile.
+COMMAND: npx electron .\sqlite-main.mjs
+RESULT: electron=45.7.0; node=24.23.0; utility databaseApi=node:sqlite; journal=WAL; transaction=BEGIN IMMEDIATE/COMMIT; durable=true; exit={code:0}.
