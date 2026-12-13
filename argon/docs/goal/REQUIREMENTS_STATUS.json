@@ -10,7 +10,7 @@
   "F0.6": { "status": "PARTIAL", "closure": "self-verified", "evidence": "argon/docs/goal/evidence/F0-06.json", "checkpoint": "argon/docs/goal/checkpoints/F0-06.json" },
   "F0.7": { "status": "PARTIAL", "closure": "self-verified", "evidence": "argon/docs/goal/evidence/F0-07.json", "checkpoint": "argon/docs/goal/checkpoints/F0-07.json" },
   "F0.8": { "status": "PARTIAL", "closure": "self-verified", "evidence": "argon/docs/goal/evidence/F0-08.json", "checkpoint": "argon/docs/goal/checkpoints/F0-08.json" },
-  "G1": { "status": "BLOCKED_INDEPENDENT_REVIEW", "evidence": "argon/docs/goal/evidence/F0-G1-INDEPENDENT-REVIEW.md", "reviewed_head": "90b40d4", "verdict": "G1 BLOCKED / NOT_READY" }
+  "G1": { "status": "BLOCKED_INDEPENDENT_REVIEW", "evidence": "argon/docs/goal/evidence/F0-G1-INDEPENDENT-REVIEW.md", "reviewed_head": "facd882", "verdict": "G1 BLOCKED / NOT_READY" }
  },
  "note": "PENDING nao conta como funcional. PASS exige evidence/ com comando e saida real.",
  "counts": {
