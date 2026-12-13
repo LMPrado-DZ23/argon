@@ -14,3 +14,6 @@ COMMAND_4: npm exec -- electron argon/spikes/f0-02-electron/main.mjs --no-sandbo
 HEAD_AT_RUN_4: 89d70f6
 RESULT_4: EXIT 0; IPC pong, utilityExit.code=0, rendererErrors=[], paint.observed=false/timeout, capture.nonEmpty=true (784x535).
 INTERPRETATION_4: disabling GPU did not produce a paint event; this is a reproduced limitation, not promoted to PASS. Permission API remains NOT_AVAILABLE in Electron bundled Node.
+EXPERIMENT_5: temporarily called startPainting() and invalidate() again inside did-finish-load, then restored the fixture after the probe.
+COMMAND_5: npm exec -- electron argon/spikes/f0-02-electron/main.mjs --no-sandbox
+RESULT_5: EXIT 0; IPC pong, capture.nonEmpty=true (784x535), utilityExit.code=0, paint.observed=false/timeout. The lifecycle-call placement did not change the result; no source change retained.
