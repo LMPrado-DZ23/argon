@@ -14,5 +14,7 @@ database.close();
 const reopened = new Database(databasePath, { readonly: true });
 const persisted = reopened.prepare("SELECT kind, payload FROM events ORDER BY id DESC LIMIT 1").get();
 reopened.close();
-console.log(JSON.stringify({ databaseApi: "better-sqlite3", journal: "WAL", transaction: "better-sqlite3.transaction", row, persisted, durable: JSON.stringify(row) === JSON.stringify(persisted) }));
-process.exit(0);
+const result = JSON.stringify({ databaseApi: "better-sqlite3", journal: "WAL", transaction: "better-sqlite3.transaction", row, persisted, durable: JSON.stringify(row) === JSON.stringify(persisted) });
+// Flush the protocol payload before closing the utility IPC channel. Immediate
+// process.exit(0) can report a successful child with an empty stdout payload.
+process.stdout.write(`${result}\n`, () => process.exit(0));

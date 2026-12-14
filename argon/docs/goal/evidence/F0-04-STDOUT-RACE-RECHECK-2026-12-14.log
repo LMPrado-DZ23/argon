@@ -1,0 +1,13 @@
+F0.4 better-sqlite3 Electron stream-lifecycle recheck — 2026-12-14
+
+ROOT CAUSE PROBE: the child used `console.log(...); process.exit(0)` and the parent accepted the `exit` event before stdout delivery. This produced `exit=0; stdout=""` without an addon error.
+
+CODE CHANGE: utility writes the JSON protocol with `process.stdout.write(..., () => process.exit(0))`; parent waits for stdout/stderr stream end with a 1s bound after child exit.
+
+COMMAND: `electron better-sqlite3-main.mjs` — 20 repetitions
+RESULT: default mode PASS=20/20; FAIL=0; TIMEOUTS=0; Electron=45.7.0; Node=24.23.0; durable=true.
+
+COMMAND: `electron --no-sandbox better-sqlite3-main.mjs` — 20 repetitions
+RESULT: no-sandbox PASS=20/20; FAIL=0; TIMEOUTS=0; Electron=45.7.0; Node=24.23.0; durable=true.
+
+INTERPRETATION: the previous empty-output failure is fixed at the spike protocol/lifecycle boundary. This does not prove rebuild-from-source, the full ADR-005 corpus, random/adversarial/power-loss/filesystem matrix or product writer integration; F0.4 remains PARTIAL.
