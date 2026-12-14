@@ -19,12 +19,12 @@
       "f0_8": {"branch":"argon/f0-08-revalidation", "head":"7a25eb7", "status":"PARTIAL", "publication":"local only"}
     },
     "remote_prs": {
-      "15": {"head":"2bbfe1dde65ef755d872552de5ce4fd8730b5543", "state":"OPEN", "draft":true, "ci_run":49197908473, "ci":"PASS", "ci_evidence":"argon/docs/goal/evidence/F0-PR15-CURRENT-CHECK-2026-12-14.log"},
+      "15": {"head":"2bbfe1dde65ef755d872552de5ce4fd8730b5543", "state":"OPEN", "draft":true, "ci_run":49199302559, "ci":"PASS", "ci_evidence":"argon/docs/goal/evidence/F0-PR15-CURRENT-CHECK-2026-12-14.log"},
       "16": {"head":"b8626feb5304e682f3971591e53a05a6562f52b6", "state":"OPEN", "draft":true, "ci_run":49167922163, "ci":"PASS", "ci_evidence":"argon/docs/goal/evidence/F0-PR16-CURRENT-CHECK-2026-12-13.log"},
       "17": {"head":"11a4da92ce97bcacb8389fc95496552e4ab55f93", "state":"OPEN", "draft":true, "ci_run":49195912569, "ci":"PASS", "ci_evidence":"argon/docs/goal/evidence/F0-PR17-CURRENT-CHECK-2026-12-13.log"}
     }
   },
-  "independent_review": {"status":"REVISE", "reviewer":"Aristotle", "evidence":"pending new review after G1-001..003 reconciliation", "findings":["G1-001 publication state contradiction","G1-002 missing per-PR evidence artifacts","G1-003 source-head drift"], "prior_verdict":"G1_NOT_READY"},
+  "independent_review": {"status":"REVISE", "reviewer":"Aristotle", "evidence":"argon/docs/goal/evidence/F0-G1-INDEPENDENT-REVIEW-FOLLOWUP-2026-12-14.md", "findings":["G1-004 PR15 CI run stale in current evidence","G1-005 conflicting 2026-12-14 audit","G1-006 global status not finalized after review","G1-007 F0.4 publication wording stale"], "prior_verdict":"G1_NOT_READY"},
   "verdict": "Do not close G1 or start F1: F0.1-F0.8 retain PARTIAL/NOT_TESTED/NOT_VERIFIED criteria and local-only heads require authorized publication plus green CI.",
   "publication_boundary": "Owner authorization currently covers normal pushes only to branches linked to PRs 15, 16 and 17; no push was made for local-only F0.3/F0.5/F0.6/F0.7/F0.8 heads.",
   "next": "Reconcile this audit and state files with the verified PR15/16/17 heads and per-PR CI artifacts, then request a fresh independent G1 review. Local-only F0.3/F0.5/F0.6/F0.7/F0.8 remain unpublished; no merge and no F1."

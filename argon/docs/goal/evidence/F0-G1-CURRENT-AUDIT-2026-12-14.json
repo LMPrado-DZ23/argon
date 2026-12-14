@@ -2,7 +2,9 @@
   "schema": 1,
   "item": "F0-G1-CURRENT-AUDIT",
   "date": "2026-12-14",
-  "status": "BLOCKED_PARTIAL",
+  "status": "HISTORICAL_CONFLICTING_SNAPSHOT",
+  "historical": true,
+  "superseded_by": "argon/docs/goal/evidence/F0-G1-CURRENT-AUDIT-2026-12-13.json",
   "command": "gh pr view/checks 15,16,17; parse current spike evidence/checkpoints; independent cross-review",
   "result": {
     "branches_clean": true,
@@ -26,7 +28,7 @@
     "result":"all required checks SUCCESS; PRs remain open drafts; no merge performed"
   },
   "independent_review": {"status":"FINAL_BLOCKED_NOT_READY","reviewer":"Aristotle","verdict":"No F0.2-F0.8 item supports final PASS; CI green is necessary but insufficient; current closure must remain BLOCKED/NOT_READY"},
-  "verdict":"BLOCKED / NOT_READY",
+  "verdict":"HISTORICAL ONLY; do not use as current state",
   "blockers":["F0.1 runtime proofs pending","F0.2-F0.8 retain explicit NOT_TESTED/NOT_VERIFIED criteria","current spike heads are not merged into argon/dev","G1 cannot close on CI alone"],
   "next":"Do not start F1 or merge. Preserve the current branch-specific evidence, resolve remaining technical proofs and re-review a future consolidated snapshot."
 }
