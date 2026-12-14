@@ -1,6 +1,18 @@
 {
  "schema": 1,
- "updated_at": "2026-12-10T00:09:23-03:00",
+ "updated_at": "2026-12-13T23:35:00-03:00",
+ "phase_items": {
+  "F0.1": { "status": "PASS", "closure": "self-verified; independent follow-up PASS", "evidence": "argon/docs/goal/evidence/F0-01.json", "checkpoint": "argon/docs/goal/checkpoints/F0-01.json" },
+  "F0.2": { "status": "PARTIAL", "closure": "self-verified; independent review PARTIAL; Electron IPC and utility lifecycle PASS; permission boundary NOT_PROVEN", "evidence": "argon/docs/goal/evidence/F0-02-electron-run.log", "checkpoint": "argon/docs/goal/checkpoints/F0-02-electron.json", "independent_review": "argon/docs/goal/evidence/F0-02-INDEPENDENT-REVIEW-2026-12-13.md" },
+  "F0.3": { "status": "PARTIAL", "closure": "self-verified", "evidence": "argon/docs/goal/evidence/F0-03.json", "checkpoint": "argon/docs/goal/checkpoints/F0-03.json" },
+  "F0.4": { "status": "PARTIAL", "closure": "self-verified; latest independent review PARTIAL; journal 15-case proof and default node:sqlite smoke pass; default better-sqlite3 and current no-sandbox utility smokes fail with empty output; historical PASS is not reproduced; full ADR-005 matrix/rebuild/concurrency NOT_TESTED", "evidence": "argon/docs/goal/evidence/F0-04.json", "diagnostic_evidence": "argon/docs/goal/evidence/F0-04-UTILITY-DIAGNOSTIC-2026-12-13.log", "checkpoint": "argon/docs/goal/checkpoints/F0-04.json", "independent_review": "argon/docs/goal/evidence/F0-04-INDEPENDENT-REVIEW-LATEST-2026-12-13.md", "recheck": "argon/docs/goal/evidence/F0-04-RECHECK-LATEST-2026-12-13.log", "source_commit": "be6f7fb; current recheck supersedes un-reproduced historical smoke claim" },
+  "F0.5": { "status": "PARTIAL", "closure": "self-verified", "evidence": "argon/docs/goal/evidence/F0-05.json", "checkpoint": "argon/docs/goal/checkpoints/F0-05.json" },
+  "F0.6": { "status": "PARTIAL", "closure": "self-verified", "evidence": "argon/docs/goal/evidence/F0-06.json", "checkpoint": "argon/docs/goal/checkpoints/F0-06.json" },
+  "F0.7": { "status": "PARTIAL", "closure": "self-verified", "evidence": "argon/docs/goal/evidence/F0-07.json", "checkpoint": "argon/docs/goal/checkpoints/F0-07.json" },
+  "F0.8": { "status": "PARTIAL", "closure": "self-verified", "evidence": "argon/docs/goal/evidence/F0-08.json", "checkpoint": "argon/docs/goal/checkpoints/F0-08.json" },
+  "G1": { "status": "BLOCKED_INDEPENDENT_REVIEW_HISTORICAL", "evidence": "argon/docs/goal/evidence/F0-G1-INDEPENDENT-REVIEW.md", "reviewed_head": "facd882", "verdict": "G1 BLOCKED / NOT_READY; reopened for authorized technical execution" },
+  "CONTINUATION": { "status": "AUTHORIZED", "evidence": "argon/docs/goal/evidence/AUTHORIZATION-CONTINUITY-2026-12-13.md" }
+ },
  "note": "PENDING nao conta como funcional. PASS exige evidence/ com comando e saida real.",
  "counts": {
   "parity": 64,

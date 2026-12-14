@@ -7,7 +7,7 @@ import { connectorSecretStatus, saveConnectorSecret } from '@/lib/connectors/pro
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 const noStore = {'Cache-Control': 'no-store'};
-const schema = z.object({connector: z.string().regex(/^[a-z0-9-]{2,40}$/), values: z.record(z.string().max(2000)).nullable()}).strict();
+const schema = z.object({connector: z.string().regex(/^[a-z0-9-]{2,40}$/), values: z.record(z.string(), z.string().max(2000)).nullable()}).strict();
 
 /**
  * Secret connector keys. Like provider and integration credentials, this is the one

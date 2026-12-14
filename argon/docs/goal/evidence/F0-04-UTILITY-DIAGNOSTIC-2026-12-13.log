@@ -1,0 +1,15 @@
+CODE_CHANGE: sqlite-main.mjs now reports utility exit, stdout and stderr when the child exits without a JSON result.
+
+COMMAND_1: .\\node_modules\\.bin\\electron.cmd sqlite-main.mjs
+RESULT_1: EXIT=0; node:sqlite; Electron=45.7.0; Node=24.23.0; durable=true; utility exit code=0.
+
+COMMAND_2: .\\node_modules\\.bin\\electron.cmd --no-sandbox sqlite-main.mjs
+RESULT_2: EXIT=1; diagnostic reports utility exit={code:0}; stderr=<empty>; stdout=<empty>.
+
+COMMAND_3: .\\node_modules\\.bin\\electron.cmd --no-sandbox better-sqlite3-main.mjs
+RESULT_3: EXIT=0; better-sqlite3; Electron=45.7.0; Node=24.23.0; durable=true; utility exit code=0.
+
+COMMAND_4: .\\node_modules\\.bin\\electron.cmd --no-sandbox sqlite-main.mjs (5 repetitions)
+RESULT_4: runs 1,2,3,5 produced node:sqlite durable=true with exit 0; run 4 exited 1 because utility exit={code:0}, stderr=<empty>, stdout=<empty>. Observed failure rate 1/5 in this sample.
+
+INTERPRETATION: the historical no-sandbox symptom is intermittent and is now distinguishable from a utility process crash: the parent observes child exit code 0 with no protocol output. Sandbox mode and better-sqlite3 passed. This remains a compatibility risk, not a PASS.

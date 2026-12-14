@@ -1,0 +1,18 @@
+F0.4 SQLite recheck — commands executed 2026-12-13
+
+COMMAND: npm exec -- electron argon/spikes/f0-04-sqlite/sqlite-main.mjs
+RESULT: exit=0; Electron=45.7.0; Node=24.23.0; node:sqlite utility durable=true; WAL; transaction BEGIN IMMEDIATE/COMMIT.
+
+COMMAND: npm exec -- electron argon/spikes/f0-04-sqlite/better-sqlite3-main.mjs
+RESULT: exit=1; Error: better-sqlite3 utility failed at better-sqlite3-main.mjs:20:48; utility produced no stdout/stderr.
+
+COMMAND: node argon/spikes/f0-04-checkpoint-journal/run.mjs
+RESULT: exit=0; 3 faults x 5 repetitions; 15 cases; allPass=true; restoredByteForByte=true; allTreesExact=true; allJournalTerminal=true; allOutboxReconciled=true; allPragmasVerified=true; allIntegrityChecksOk=true.
+
+COMMAND: npm exec -- electron --no-sandbox argon/spikes/f0-04-sqlite/sqlite-main.mjs
+RESULT: exit=1; Error: sqlite utility failed; child exit code 0 but stdout/stderr empty.
+
+COMMAND: npm exec -- electron --no-sandbox argon/spikes/f0-04-sqlite/better-sqlite3-main.mjs
+RESULT: exit=1; Error: better-sqlite3 utility failed; utility produced no stdout/stderr.
+
+INTERPRETATION: Current authority is PARTIAL. node:sqlite default smoke and checkpoint journal pass; better-sqlite3 utility and both no-sandbox invocations fail in this run. Historical no-sandbox PASS claims are not reused without reproducing their exact invocation. Rebuild-from-source/ABI, full ADR-005 corpus, random/adversarial/power-loss/filesystem matrix and product writer integration remain NOT_TESTED.

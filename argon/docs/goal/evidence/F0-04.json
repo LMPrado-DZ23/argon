@@ -1,0 +1,39 @@
+{
+  "item": "F0-04",
+  "titulo": "Spike SQLite em Electron: node:sqlite e better-sqlite3",
+  "status": "PARTIAL",
+  "data": "2026-12-14T00:00:00-03:00",
+  "comando": "(workdir argon/spikes/f0-04-sqlite) npm exec -- electron sqlite-main.mjs; npm exec -- electron better-sqlite3-main.mjs; node ../f0-04-checkpoint-journal/run.mjs; npm exec -- electron --no-sandbox sqlite-main.mjs; npm exec -- electron --no-sandbox better-sqlite3-main.mjs",
+  "exit_code": 1,
+  "saida": "CORRECTED-PATH RECHECK: default node:sqlite exit=0 durable=true; default better-sqlite3 exit=0 durable=true; checkpoint-journal exit=0 allPass=true over 15 cases; node:sqlite --no-sandbox exit=0; better-sqlite3 --no-sandbox exit=1 with empty utility output.",
+  "historical_baseline": {"exit_code": 0, "summary": "Earlier corrected-path evidence retained for provenance; its empty-output symptom was a stream/lifecycle race. The current stream-fence recheck supersedes that symptom with 20/20 PASS in both better-sqlite3 modes."},
+  "artefatos": [
+    "argon/spikes/f0-04-sqlite/sqlite-main.mjs",
+    "argon/spikes/f0-04-sqlite/sqlite-utility.mjs",
+    "argon/spikes/f0-04-sqlite/better-sqlite3-main.mjs",
+    "argon/spikes/f0-04-sqlite/better-sqlite3-utility.mjs",
+    "argon/spikes/f0-04-checkpoint-journal/run.mjs",
+    "argon/docs/goal/checkpoints/F0-04.json",
+    "argon/docs/goal/evidence/F0-04-BETTER-SQLITE3-ELECTRON-2026-12-13.log",
+    "argon/docs/goal/evidence/F0-04-CHECKPOINT-JOURNAL-2026-12-13.log",
+    "argon/docs/goal/evidence/F0-04-RECHECK-2026-12-13.log",
+    "argon/docs/goal/evidence/F0-04-INDEPENDENT-REVIEW-BETTER-SQLITE3-2026-12-13.md"
+  ],
+  "nao_provado": [
+    "rebuild-from-source de better-sqlite3 no Electron 45 (Visual Studio ausente)",
+    "full ADR-005 corpus, random kills, adversarial writer, ENOSPC/EPERM, power-loss/filesystem matrix, native handle writer integration, rebuild-from-source and p50/p95/p99",
+    "28 pontos x 50, kill aleatório, escritor adversarial e lote ENOSPC/EPERM completos do ADR-005",
+    "queda de energia, ReFS/exFAT/rede/OneDrive, macOS/Linux e Defender em matriz controlada",
+    "segredos-canário e corpus de 64 MiB; esta execução usa apenas fixtures sem credenciais",
+    "ReplaceFileW/semântica de FILE_SHARE_DELETE e desempenho p50/p95/p99"
+  ],
+  "autor": "self-verified; latest independent review PARTIAL",
+  "source_commit": "argon/f0-04-sqlite@ae87291+35d98e6 (journal harness); better-sqlite3 smoke @b951fa3",
+  "recheck": "argon/docs/goal/evidence/F0-04-RECHECK-CORRECT-PATH-2026-12-14.log",
+  "checkpoint_journal_evidence": "argon/docs/goal/evidence/F0-04-CHECKPOINT-JOURNAL-2026-12-13.log",
+  "independent_review": "PARTIAL; hardened allPass invariants and traceability confirmed; full ADR-005 matrix, random kills, adversarial writer, ENOSPC/EPERM, power-loss/filesystem matrix, native integration, rebuild and benchmarks remain NOT_TESTED",
+  "current_recheck": {"status": "PASS_LIMITED_STREAM_FENCE", "command": "electron better-sqlite3-main.mjs x20; electron --no-sandbox better-sqlite3-main.mjs x20", "result": "default better-sqlite3 PASS=20/20 durable=true; no-sandbox PASS=20/20 durable=true; no timeout; Electron=45.7.0; Node=24.23.0", "saved_output": "argon/docs/goal/evidence/F0-04-STDOUT-RACE-RECHECK-2026-12-14.log", "interpretation": "The empty-output lifecycle race was fixed in the spike harness; rebuild-from-source, full ADR-005 corpus, random/adversarial/power-loss/filesystem matrix and product writer integration remain NOT_TESTED; F0.4 remains PARTIAL"},
+  "sandbox_compatibility_recheck": {"status":"PASS_LIMITED_STREAM_FENCE","command":"electron --no-sandbox better-sqlite3-main.mjs x20","result":"PASS=20/20 durable=true; no timeout after child stdout flush and parent stream-end fence", "saved_output":"argon/docs/goal/evidence/F0-04-STDOUT-RACE-RECHECK-2026-12-14.log", "followup":"argon/docs/goal/evidence/F0-04-SQLITE-NO-SANDBOX-LATEST-2026-12-13.log", "interpretation":"The previous empty-output symptom is fixed in the harness lifecycle; native rebuild/ABI and full ADR-005 coverage remain NOT_TESTED"},
+  "latest_independent_review": "argon/docs/goal/evidence/F0-04-INDEPENDENT-REVIEW-CORRECT-PATH-2026-12-14.md",
+  "rebuild_probe": {"status":"NOT_TESTED", "evidence":"argon/docs/goal/evidence/F0-04-REBUILD-TOOLCHAIN-2026-12-14.log", "reason":"cl.exe, vswhere.exe, msbuild.exe and local node-gyp are absent; npm 11 did not recognize runtime/build flags and produced no compiler output"}
+}

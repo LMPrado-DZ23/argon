@@ -1,0 +1,20 @@
+F0.4 corrected-path recheck — 2026-12-14
+
+WORKDIR: argon/spikes/f0-04-sqlite (the spike package root)
+
+COMMAND: npm exec -- electron sqlite-main.mjs
+RESULT: exit=0; Electron=45.7.0; Node=24.23.0; node:sqlite utility durable=true; WAL; transaction BEGIN IMMEDIATE/COMMIT.
+
+COMMAND: npm exec -- electron better-sqlite3-main.mjs
+RESULT: exit=0; Electron=45.7.0; Node=24.23.0; better-sqlite3 utility durable=true; WAL; transaction better-sqlite3.transaction.
+
+COMMAND: node ../f0-04-checkpoint-journal/run.mjs
+RESULT: exit=0; 3 faults x 5 repetitions; 15 cases; allPass=true; restoredByteForByte=true; allTreesExact=true; allJournalTerminal=true; allOutboxReconciled=true; allPragmasVerified=true; allIntegrityChecksOk=true.
+
+COMMAND: npm exec -- electron --no-sandbox sqlite-main.mjs
+RESULT: exit=0; node:sqlite utility durable=true.
+
+COMMAND: npm exec -- electron --no-sandbox better-sqlite3-main.mjs
+RESULT: exit=1; utility produced no stdout/stderr.
+
+INTERPRETATION: corrected relative paths reproduce both default Electron SQLite bindings and node:sqlite no-sandbox. better-sqlite3 with --no-sandbox remains a real failure and is not promoted. Rebuild-from-source/ABI, full ADR-005 corpus, random/adversarial/power-loss/filesystem matrix and product writer integration remain NOT_TESTED.

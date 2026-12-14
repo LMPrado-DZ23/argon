@@ -1,0 +1,7 @@
+DATE: 2026-12-13
+BRANCH: argon/f0-04-sqlite
+HEAD_AT_RUN: 6042ea9
+COMMAND: npm exec -- electron argon/spikes/f0-04-sqlite/better-sqlite3-main.mjs
+RESULT: PASS; Electron 45.7.0, bundled Node 24.23.0, better-sqlite3 loaded in utilityProcess, WAL enabled, transaction committed, reopen returned durable=true, exit.code=0.
+LIMIT: rebuild-from-source remains NOT_TESTED/BLOCKED because @electron/rebuild could not find Visual Studio; full ADR-005 corpus, power-loss/filesystem matrix, concurrency adversarial run and p50/p95/p99 remain NOT_TESTED.
+STATUS: PARTIAL; generated SQLite files removed after the run; no remote state changed.

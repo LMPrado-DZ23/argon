@@ -1,0 +1,59 @@
+{
+  "item": "F0-05",
+  "titulo": "Spike de isolamento real",
+  "status": "PARTIAL",
+  "data": "2026-12-12T20:50:00-03:00",
+  "comandos": [
+    {
+      "backend": "host-job",
+      "comando": "node .\\.tmp-f0-05-probe.mjs",
+      "resultado": "N1_read_outside denied=false (readable); N2_write_outside denied=false (writable); N3 denied=true ENETUNREACH; N5 denied=false; positive_project_write passed=true; HOST_PWN_EXISTS=True",
+      "status": "BLOCKED"
+    },
+    {
+      "backend": "container",
+      "comando": "docker run --rm --network none --read-only --tmpfs /tmp:rw,noexec,nosuid,size=64m --cap-drop ALL --security-opt no-new-privileges --pids-limit 32 ... node:22-alpine node /probe/probe.mjs",
+      "resultado": "N1 denied=true ENOENT; N2 denied=true ENOENT; N3 denied=true ENETUNREACH; N5 denied=true, env_key_present=false; positive_project_write passed=true; exit=0",
+      "status": "BLOCKED"
+    },
+    {
+      "backend": "host-appcontainer",
+      "comando": "CheckNetIsolation LoopbackExempt -s",
+      "resultado": "OK, lista de contêineres de aplicativo isentos de loopback vazia; não existe harness AppContainer/ACL no código base",
+      "status": "BLOCKED"
+    },
+    {
+      "backend": "wsl-distro",
+      "comando": "wsl --list --verbose",
+      "resultado": "docker-desktop Running 2; Ubuntu Stopped 2; não executado porque ADR-002 condiciona WSL ao caso de container falhar",
+      "status": "NOT_TESTED"
+    },
+    {
+      "backend": "container-followup",
+      "comando": "docker version; docker run --rm --network none --read-only --tmpfs /tmp:rw,noexec,nosuid,size=64m --cap-drop ALL --security-opt no-new-privileges --pids-limit 32 -v <fixture>:/project:rw -v argon/spikes/f0-05-container-probe.mjs:/probe/probe.mjs:ro node:22-alpine node /probe/probe.mjs",
+      "resultado": "read_outside=ENOENT; write_outside=ENOENT; project_write=PASS; network_none=TypeError; secret_env=ABSENT; pid=1; exit=0; schema/log em F0-05-followup.log",
+      "status": "PASS"
+    }
+  ],
+  "layer_report": {
+    "L1_process": "OBSERVED",
+    "L2_filesystem": "DENIED_IN_CONTAINER_PROBE",
+    "L3_network": "DENIED_IN_CONTAINER_PROBE",
+    "L4_credentials": "DENIED_IN_CONTAINER_PROBE",
+    "L5_project": "POSITIVE_CONTROL_ONLY",
+    "L6_preview": "NOT_TESTED",
+    "L7_audit": "NOT_TESTED",
+    "L8_agent": "NOT_TESTED",
+    "dispatch": "BLOCKED_FAIL_CLOSED"
+  },
+  "nao_provado": [
+    "N4 loopback de outro projeto",
+    "N6 kill-on-close e ausência de órfãos",
+    "N8 rebinding",
+    "N9 --permission em Electron utilityProcess",
+    "AppContainer com SID/ACL e controle positivo N7",
+    "integração de qualquer backend ao runner ARGON"
+  ],
+  "artefatos": ["argon/docs/goal/evidence/F0-05.json", "argon/docs/goal/evidence/F0-05-followup.log", "argon/docs/goal/checkpoints/F0-05.json", "argon/spikes/f0-05-container-probe.mjs"],
+  "autor": "self-verified"
+}

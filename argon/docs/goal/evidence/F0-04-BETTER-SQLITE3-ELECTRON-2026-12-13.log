@@ -1,0 +1,17 @@
+COMMAND: npm install --no-audit --no-fund
+RESULT: PASS; better-sqlite3 13.2.0 installed in the isolated F0.4 spike. npm warned that its native install script was not approved by the local install-scripts policy.
+
+COMMAND: npm exec --yes --package=@electron/rebuild@4.0.1 -- electron-rebuild --force --only better-sqlite3 --version 45.7.0
+RESULT: BLOCKED/NOT_TESTED; node-gyp could not find a Visual Studio installation. No paid installation or infrastructure was attempted.
+
+COMMAND: npm exec -- electron better-sqlite3-main.mjs
+RESULT: PASS; Electron 45.7.0 / bundled Node 24.23.0 loaded better-sqlite3 in utilityProcess; WAL and durable reopen returned true; exit=0.
+
+COMMAND: npm exec --yes --package=electron-builder@26.18.0 -- electron-builder --dir --config.asar=false --config.npmRebuild=false --config.directories.output=<worktree>/.f0-work/electron-dist3 --config.extraMetadata.main=better-sqlite3-main.mjs
+RESULT: PASS; win32/x64 unpacked package generated and included node_modules/better-sqlite3.
+
+COMMAND: packaged electron executable --no-sandbox
+RESULT: PASS; exit=0; Electron 45.7.0; Node 24.23.0; databaseApi=better-sqlite3; journal=WAL; durable=true; utilityExit=0.
+
+LIMITATION: the smoke test proves the current prebuilt/native module loads in the packaged Electron runtime; rebuild-from-source remains NOT_TESTED because the required Visual Studio toolchain is absent.
+CLEANUP: generated SQLite files and .f0-work packaging artifacts removed; native dependency files remain only in ignored node_modules.
