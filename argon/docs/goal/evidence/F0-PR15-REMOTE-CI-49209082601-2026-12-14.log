@@ -1,0 +1,13 @@
+COMMAND: gh run view 49209082601 --repo LMPrado-DZ23/argon --json status,conclusion,headSha,jobs
+HEAD: 4c399a5fda6f9c569d29c36f5608ffe351ce4961
+RUN: 49209082601
+STATUS: completed
+CONCLUSION: success
+JOBS:
+- verify: completed / success (npm ci, admission, lint, typecheck, npm test, security:audit, build, Chromium install, test:e2e)
+- auth-server-contracts: completed / success
+- portability (windows-latest): completed / success
+- postgres-contracts: completed / success
+- portability (macos-latest): completed / success
+MERGE: not performed
+DEPLOY: not performed
