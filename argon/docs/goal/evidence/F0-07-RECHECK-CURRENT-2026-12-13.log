@@ -1,0 +1,5 @@
+COMMAND: node argon/spikes/f0-07-benchmark/run.mjs
+BRANCH: argon/f0-07-benchmark
+SOURCE_HEAD: 47e5340
+RESULT: EXIT 0; repeats=5; rpc_p95_ms=0.034; replay_p95_ms=2.213; supervisor_p95_ms=0.059.
+LIMIT: deterministic in-process synthetic harness; real Electron IPC/event bus/RSS/provider/HMR/preview/disk and competitive baseline remain NOT_TESTED.

@@ -1,0 +1,21 @@
+{
+  "item": "F0-02",
+  "titulo": "Spike preview Vite — prontidão tripla e controle de processo",
+  "status": "PARTIAL",
+  "data": "2026-12-12T20:51:55-03:00",
+  "comando": "npm run spike; node_modules\\.bin\\vite.cmd build; powershell.exe -NoProfile -ExecutionPolicy Bypass -File job-object-smoke.ps1 -NodePath node.exe -ViteScript node_modules/vite/bin/vite.js -FixturePath . -Port 4173; git diff --check",
+  "exit_code": 1,
+  "saida": "npm run spike: exit 0; 5/5 prontidões triplas, 20/20 escritas atômicas. vite build: exit 0, 15 módulos transformados. Job Object final: { pid: 37208, aliveBeforeClose: true, jobKillOnClose: true, aliveAfterJobClose: true }; o harness saiu 1. git diff --check: exit 0, saída vazia.",
+  "artefatos": ["spikes/f0-02-preview/package.json", "spikes/f0-02-preview/package-lock.json", "spikes/f0-02-preview/preview-spike.mjs", "spikes/f0-02-preview/job-object-smoke.ps1", "spikes/f0-02-preview/src/App.tsx"],
+  "resultados": {
+    "M1_vite_readiness": {"runs": 5, "passed": 5, "samples_ms": [583, 507, 445, 409, 445], "median_ms": 445, "p95_ms": 583, "conditions": "processAlive=true, tcpAndHttp=true, HTTP 200, body não vazio", "announcement": "--logLevel silent"},
+    "M3_atomic_writes": {"runs": 20, "passed": 20, "samples_ms": [2, 4, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "median_ms": 1, "p95_ms": 2, "scope": "escrita temporária + rename de src/App.tsx; não é medição save→repaint"},
+    "job_object": {"status": "PARTIAL; follow-up PASS", "initial_attempt": {"alive_before_close": true, "alive_after_job_close": true, "exit_code": 1}, "followup": {"runs": 10, "passed": 10, "alive_before_close": true, "alive_after_job_close": false}, "kill_on_job_close": true, "note": "a tentativa inicial falhou; o follow-up corrigiu o marshalling e provou o processo isolado em 10/10; o item geral permanece PARTIAL por M2/M3/M4/M5 e integração ausentes"},
+    "fixture_build": "PASS — vite v8.4.2; 15 módulos transformados; exit 0"
+  },
+  "nao_provado": ["M2 primeira pintura/CDP — NOT_TESTED: Playwright/CDP/Electron WebContentsView não estão disponíveis na fixture", "M3 save→repaint/HMR observado — NOT_TESTED: foram medidas escritas atômicas, não o evento hotUpdatePattern nem repaint", "M4 diagnóstico de compilação — NOT_TESTED", "M5 árvore completa de subprocessos após fechamento/crash do app — NOT_TESTED: o follow-up prova o processo Vite isolado, mas não o crash do main Electron nem a árvore completa", "integração Electron WebContentsView", "backend sandbox declarado pela F0.5"],
+  "autor": "self-verified",
+  "followup": {"status": "PASS", "change": "Corrigido o marshalling do JOBOBJECT_EXTENDED_LIMIT_INFORMATION com os quatro campos de memória e chamada por ref struct.", "command": "job-object-smoke.ps1 em 10 execuções", "result": "10/10 PASS; aliveBeforeClose=true e aliveAfterJobClose=false em todas", "saved_output": "argon/docs/goal/evidence/F0-02-followup.log"},
+  "source_commit": "argon/f0-02-electron@b595dff",
+  "current_recheck": "argon/docs/goal/evidence/F0-02-CHECK-HEAD-67fcc35-2026-12-13.log"
+}

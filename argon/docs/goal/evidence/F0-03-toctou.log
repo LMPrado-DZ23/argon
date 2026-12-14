@@ -1,0 +1,2 @@
+{"iterations":10000,"lexicalPasses":10000,"writeAttempts":10000,"errors":0,"outsideChanged":true,"insideChanged":false,"escapeObserved":true,"note":"Deliberately unsafe lexical check; this is a risk proof, not a product implementation."}
+EXIT_CODE=0

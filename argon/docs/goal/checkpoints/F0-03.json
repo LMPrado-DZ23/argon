@@ -1,0 +1,24 @@
+{
+  "fase": "F0",
+  "item": "F0-03",
+  "status": "PARTIAL",
+  "data": "2026-12-12T20:49:05-03:00",
+  "objetivo": "Provar o comportamento mínimo de path jail com payloads determinísticos e zero escape observável.",
+  "feito": "Probe lexical/fixture executado três vezes em C:, com 24/30 payloads lexicais rejeitados, 10/10 controles positivos por execução e árvores outside/jail-mal inalteradas; D: não disponível.",
+  "evidencia": "argon/docs/goal/evidence/F0-03.json",
+  "isolamento": {
+    "processo": "mesmo processo Node do probe; isolamento de processo não provado",
+    "filesystem": "fixture temporário em C:; contenção lexical e verificação de caminho, sem handle nativo",
+    "rede": "não usada",
+    "credencial": "não usada",
+    "perfil": "não aplicável; backend nativo M23 ainda não implementado"
+  },
+  "nao_provado": ["execução em volume D:", "matriz macOS/Linux/WSL/placeholder de nuvem", "integração do probe ao writer do produto"],
+  "riscos": ["O probe lexical não é uma fronteira de segurança; a prova nativa cobre apenas o fixture Windows C: e ainda não foi integrada ao writer do produto."],
+  "decisoes": ["Não declarar PASS sem D: e matriz multiplataforma; manter PARTIAL mesmo com M23 provado no fixture C:."],
+  "bloqueios": ["D: indisponível no ambiente; matriz macOS/Linux/WSL e integração no writer do produto não fazem parte desta execução."],
+  "proximo": "Registrar a ausência de D: e matriz multiplataforma como NOT_TESTED; integrar o adaptador ao writer somente em fatia de produto autorizada.",
+  "followup_evidence": ["argon/docs/goal/evidence/F0-03-native-links.log", "argon/docs/goal/evidence/F0-03-native-handle.log", "argon/docs/goal/evidence/F0-03-ntcreatefile.log", "argon/docs/goal/evidence/F0-03-toctou.log"],
+  "source_commit": "argon/f0-03-path-jail@e3561b5",
+  "current_recheck": "argon/docs/goal/evidence/F0-03-RECHECK-CURRENT-2026-12-13.log"
+}

@@ -1,10 +1,9 @@
 # PROXIMA ACAO
 
-item: F0.1 (conciliacao)
-titulo: Conciliar e aceitar os 5 ADRs
-comando: devolver aos autores os bloqueadores de docs/adr/REVISAO-CODEX-ADRS.md e REVISAO-DEEPSEEK-ADRS.md,
-         alinhando cada decisao a base real (fork e50c9b3: Next.js + worker duravel + node:sqlite)
-criterio: 0 bloqueador aberto nas duas revisoes; ADRs com Status ACEITO; evidencia em evidence/F0-01.json
-pre-condicao: authorization.granted = true (D-17) — OK
-depois: F0.2..F0.7 em paralelo, um worktree por agente a partir de argon/dev, branches argon/f0-<item>
-leitura obrigatoria: AGENTS.md (raiz) e argon/docs/handoff/HANDOFF.md
+item: F0.2–F0.8 / retomada técnica autorizada (produto removido)
+titulo: Preparar ambiente gratuito e resolver provas técnicas pendentes pela causa raiz
+estado_anterior: G1 NOT_READY; revisão independente final encontrou inconsistência documental G1-001..003; F0 continua em implementação técnica controlada
+evidencias: argon/docs/goal/evidence/AUTHORIZATION-CONTINUITY-2026-12-13.md, argon/docs/goal/evidence/F0-G1-INDEPENDENT-REVIEW-FINAL-2026-12-13.md, argon/docs/goal/evidence/F0-REMOTE-CI-GREEN-CURRENT-2026-12-13.jsonl, argon/docs/goal/evidence/F0-01.json, argon/docs/goal/evidence/F0-02.json, argon/docs/goal/evidence/F0-03.json, argon/docs/goal/evidence/F0-04.json, argon/docs/goal/evidence/F0-05.json, argon/docs/goal/evidence/F0-06.json, argon/docs/goal/evidence/F0-07.json, argon/docs/goal/evidence/F0-08.json
+criterio: cada fatia técnica tem Definition of Ready, implementação mínima, comando real, saída salva, checkpoint atualizado e revisão independente antes de promoção de estado; rotas legadas de execução/install já removidas no commit 7f70576
+limite: R$ 0; dependências gratuitas locais permitidas; F0 até G1; F1 exige autorização adicional; sem produção, credencial de terceiros ou operação destrutiva; push/merge somente com autorização adicional e CI remoto verde
+proximo: revisão consolidada independente em evidence/F0-CONSOLIDATED-INDEPENDENT-REVIEW-2026-12-14.md confirmou F0.2–F0.8 PARTIAL e G1 NOT_READY/BLOCKED; PR15 HEAD 7ab560d tem CI remoto verde no run 49210846545; PR15, PR16 b8626fe e PR17 11a4da9 permanecem abertos/draft, sem merge. Próxima ação: corrigir a proveniência das evidências antigas e resolver lacunas técnicas executáveis, começando por F0.5/F0.6; F0.3, F0.5, F0.6, F0.7 e F0.8 continuam locais e não publicados. Não iniciar F1 nem fazer merge.

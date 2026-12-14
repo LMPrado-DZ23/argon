@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "item": "F0.8",
+  "title": "Revalidação de versões, licenças, APIs e autenticações",
+  "status": "PARTIAL",
+  "closure": "self-verified",
+  "date": "2026-12-12",
+  "base": "origin/argon/dev@9080261",
+  "checks": [
+    { "command": "node --version; npm --version; git --version", "result": "v26.13.1; 11.20.0; 2.56.0.windows.4" },
+    { "command": "package.json engines/dependencies; package-lock metadata", "result": "Node >=22.18, npm >=10; Next 15.5.26; React 19.1.9; zod ^3.25.76; Playwright 1.63.0" },
+    { "command": "Get-Command claude,codex,gemini,copilot -ErrorAction SilentlyContinue", "result": "not used for authentication; CLI presence/version remains subject to explicit provider checks" },
+    { "command": "Get-ChildItem LICENSE,THIRD_PARTY_NOTICES.md", "result": "license and notices files present; module-by-module license matrix remains authoritative" },
+    { "command": "Get-Content argon/docs/goal/REVALIDACAO.md; rg -n 'baseline|observa|NOT_VERIFIED|BLOCKED' argon/docs/adr/ADR-003-contrato-de-runtime.md argon/docs/adr/ADR-005-estado-e-journal.md", "result": "baseline and observed Node/Codex versions reconciled in ADR-003, ADR-005 and REVALIDACAO.md; external blockers retained" }
+  ],
+  "changed": ["local Node is v26.13.1 versus recorded v26.13.0", "F0.6 Codex CLI probe measured 0.172.0 versus recorded 0.169.0"],
+  "not_verified": ["Electron 45 embedded runtime and better-sqlite3 ABI", "primary sources for several providers", "CLI redistribution/commercial terms", "Supabase public-client auth", "30 individual targets", "production authentication and paid APIs"],
+  "blocked": ["Nexus license/VM", "signing certificate", "commercial terms for delegated CLIs"],
+  "next": "Keep provider and production-auth claims NOT_VERIFIED/BLOCKED until F7/F12 or explicit owner decision; G1 review may proceed with these blockers visible.",
+  "source_commit": "argon/f0-08-dependency-security@af4b9bd",
+  "current_recheck": ["argon/docs/goal/evidence/F0-08-RECHECK-CURRENT-2026-12-13.log", "argon/docs/goal/evidence/F0-08-CHECK-CURRENT-2026-12-13.log"]
+}

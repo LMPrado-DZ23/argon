@@ -4,7 +4,6 @@ import AIModelSelect from '@/components/AIModelSelect';
 import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { appConfig } from '@/config/app.config';
 import { toast } from "sonner";
 
@@ -48,10 +47,8 @@ export default function HomePage() {
   const [hasSearched, setHasSearched] = useState<boolean>(false);
   const [isFadingOut, setIsFadingOut] = useState<boolean>(false);
   const [showSelectMessage, setShowSelectMessage] = useState<boolean>(false);
-  const [showInstructionsForIndex, setShowInstructionsForIndex] = useState<number | null>(null);
   const [additionalInstructions, setAdditionalInstructions] = useState<string>('');
   const [extendBrandStyles, setExtendBrandStyles] = useState<boolean>(false);
-  const router = useRouter();
   
   // Simple URL validation
   const validateUrl = (urlString: string) => {
@@ -79,7 +76,7 @@ export default function HomePage() {
   ];
 
 
-  const handleSubmit = async (selectedResult?: SearchResult) => {
+  const handleSubmit = async () => {
     const inputValue = url.trim();
 
     if (!inputValue) {
@@ -93,42 +90,11 @@ export default function HomePage() {
       return;
     }
     
-    // If it's a search result being selected, fade out and redirect
-    if (selectedResult) {
-      setIsFadingOut(true);
-      
-      // Wait for fade animation
-      setTimeout(() => {
-        sessionStorage.setItem('targetUrl', selectedResult.url);
-        sessionStorage.setItem('selectedStyle', selectedStyle);
-        sessionStorage.setItem('selectedModel', selectedModel);
-        sessionStorage.setItem('autoStart', 'true');
-        if (selectedResult.markdown) {
-          sessionStorage.setItem('siteMarkdown', selectedResult.markdown);
-        }
-        router.push('/generation');
-      }, 500);
-      return;
-    }
-    
-    // If it's a URL, check if we're extending brand styles or cloning
+    // The legacy generation route was removed from the product. Keep the landing
+    // page read-only until project import is implemented behind the broker.
     if (isURL(inputValue)) {
-      if (extendBrandStyles) {
-        // Brand extension mode - extract brand styles and use them with the prompt
-        sessionStorage.setItem('targetUrl', inputValue);
-        sessionStorage.setItem('selectedModel', selectedModel);
-        sessionStorage.setItem('autoStart', 'true');
-        sessionStorage.setItem('brandExtensionMode', 'true');
-        sessionStorage.setItem('brandExtensionPrompt', additionalInstructions || '');
-        router.push('/generation');
-      } else {
-        // Normal clone mode
-        sessionStorage.setItem('targetUrl', inputValue);
-        sessionStorage.setItem('selectedStyle', selectedStyle);
-        sessionStorage.setItem('selectedModel', selectedModel);
-        sessionStorage.setItem('autoStart', 'true');
-        router.push('/generation');
-      }
+      toast.info('A clonagem automática está desativada. Use Projetos para trabalhar atrás do broker.');
+      return;
     } else {
       // It's a search term, fade out if results exist, then search
       if (hasSearched && searchResults.length > 0) {
@@ -612,168 +578,12 @@ export default function HomePage() {
                     <div
                       key={`${result.url}-${index}`}
                       className="group flex-shrink-0 w-[400px] h-[240px] rounded-lg overflow-hidden border-2 border-gray-200/50 transition-all duration-300 hover:shadow-2xl bg-white relative"
-                      onMouseLeave={() => {
-                        if (showInstructionsForIndex === index) {
-                          setShowInstructionsForIndex(null);
-                          setAdditionalInstructions('');
-                        }
-                      }}
                     >
-                      {/* Hover overlay with clone buttons or instructions input */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10 flex flex-col items-center justify-center p-6">
-                        {showInstructionsForIndex === index ? (
-                          /* Instructions input view - matching main input style exactly */
-                          <div className="w-full max-w-[380px]">
-                            <div className="bg-white rounded-20" style={{
-                              boxShadow: "0px 0px 44px 0px rgba(0, 0, 0, 0.02), 0px 88px 56px -20px rgba(0, 0, 0, 0.03), 0px 56px 56px -20px rgba(0, 0, 0, 0.02), 0px 32px 32px -20px rgba(0, 0, 0, 0.03), 0px 16px 24px -12px rgba(0, 0, 0, 0.03), 0px 0px 0px 1px rgba(0, 0, 0, 0.05)"
-                            }}>
-                              {/* Input area matching main search */}
-                              <div className="p-16 flex gap-12 items-start w-full relative">
-                                {/* Instructions icon */}
-                                <div className="mt-2 flex-shrink-0">
-                                  <svg 
-                                    width="20" 
-                                    height="20" 
-                                    viewBox="0 0 20 20" 
-                                    fill="none" 
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    className="opacity-40"
-                                  >
-                                    <path d="M5 5H15M5 10H15M5 15H10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-                                  </svg>
-                                </div>
-                                
-                                <textarea
-                                  value={additionalInstructions}
-                                  onChange={(e) => setAdditionalInstructions(e.target.value)}
-                                  placeholder="Describe your customizations..."
-                                  className="flex-1 bg-transparent text-body-input text-accent-black placeholder:text-black-alpha-48 focus:outline-none focus:ring-0 focus:border-transparent resize-none min-h-[60px]"
-                                  autoFocus
-                                  onClick={(e) => e.stopPropagation()}
-                                  onKeyDown={(e) => {
-                                    if (e.key === 'Escape') {
-                                      e.stopPropagation();
-                                      setShowInstructionsForIndex(null);
-                                      setAdditionalInstructions('');
-                                    }
-                                  }}
-                                />
-                              </div>
-                              
-                              {/* Divider */}
-                              <div className="border-t border-black-alpha-5" />
-                              
-                              {/* Buttons area matching main style */}
-                              <div className="p-10 flex justify-between items-center">
-                                <button
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    setShowInstructionsForIndex(null);
-                                    setAdditionalInstructions('');
-                                  }}
-                                  className="button relative rounded-10 px-8 py-8 text-label-medium font-medium flex items-center justify-center bg-black-alpha-4 hover:bg-black-alpha-6 text-black-alpha-48 active:scale-[0.995] transition-all"
-                                >
-                                  <svg 
-                                    width="20" 
-                                    height="20" 
-                                    viewBox="0 0 20 20" 
-                                    fill="none" 
-                                    xmlns="http://www.w3.org/2000/svg"
-                                  >
-                                    <path d="M12 5L7 10L12 15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                                  </svg>
-                                </button>
-                                
-                                <button
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    if (additionalInstructions.trim()) {
-                                      sessionStorage.setItem('additionalInstructions', additionalInstructions);
-                                      handleSubmit(result);
-                                    }
-                                  }}
-                                  disabled={!additionalInstructions.trim()}
-                                  className={`
-                                    button relative rounded-10 px-8 py-8 text-label-medium font-medium
-                                    flex items-center justify-center gap-6
-                                    ${additionalInstructions.trim() 
-                                      ? 'button-primary text-accent-white active:scale-[0.995]' 
-                                      : 'bg-black-alpha-4 text-black-alpha-24 cursor-not-allowed'
-                                    }
-                                  `}
-                                >
-                                  {additionalInstructions.trim() && <div className="button-background absolute inset-0 rounded-10 pointer-events-none" />}
-                                  <span className="px-6 relative">Apply & Clone</span>
-                                  <svg 
-                                    width="20" 
-                                    height="20" 
-                                    viewBox="0 0 20 20" 
-                                    fill="none" 
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    className="relative"
-                                  >
-                                    <path d="M11.6667 4.79163L16.875 9.99994M16.875 9.99994L11.6667 15.2083M16.875 9.99994H3.125" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5"/>
-                                  </svg>
-                                </button>
-                              </div>
-                            </div>
-                          </div>
-                        ) : (
-                          /* Default buttons view */
-                          <>
-                            <div className="text-white text-center mb-3">
-                              <p className="text-base font-semibold mb-0.5">{result.title}</p>
-                              <p className="text-[11px] opacity-80">Choose how to clone this site</p>
-                            </div>
-                            
-                            <div className="flex gap-3 justify-center">
-                              {/* Instant Clone Button - Orange/Heat style */}
-                              <button
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  handleSubmit(result);
-                                }}
-                                className="bg-orange-500 hover:bg-orange-600 flex items-center justify-center button relative text-label-medium button-primary group/button rounded-10 p-8 gap-2 text-white active:scale-[0.995]"
-                              >
-                                <div className="button-background absolute inset-0 rounded-10 pointer-events-none" />
-                                <svg 
-                                  width="20" 
-                                  height="20" 
-                                  viewBox="0 0 20 20" 
-                                  fill="none" 
-                                  xmlns="http://www.w3.org/2000/svg"
-                                  className="relative"
-                                >
-                                  <path d="M11.6667 4.79163L16.875 9.99994M16.875 9.99994L11.6667 15.2083M16.875 9.99994H3.125" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5"/>
-                                </svg>
-                                <span className="px-6 relative">Instant Clone</span>
-                              </button>
-                              
-                              {/* Instructions Button - Gray style */}
-                              <button
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  setShowInstructionsForIndex(index);
-                                  setAdditionalInstructions('');
-                                }}
-                                className="bg-gray-100 hover:bg-gray-200 flex items-center justify-center button relative text-label-medium rounded-10 p-8 gap-2 text-gray-700 active:scale-[0.995]"
-                              >
-                                <svg 
-                                  width="20" 
-                                  height="20" 
-                                  viewBox="0 0 20 20" 
-                                  fill="none" 
-                                  xmlns="http://www.w3.org/2000/svg"
-                                  className="opacity-60"
-                                >
-                                  <path d="M5 5H15M5 10H15M5 15H10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-                                  <path d="M14 14L16 16L14 18" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                                </svg>
-                                <span className="px-6">Add Instructions</span>
-                              </button>
-                            </div>
-                          </>
-                        )}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10 flex items-center justify-center p-6">
+                        <div className="text-white text-center">
+                          <p className="text-base font-semibold mb-1">{result.title}</p>
+                          <p className="text-xs opacity-80">Importação por URL indisponível nesta etapa</p>
+                        </div>
                       </div>
                       
                       {result.screenshot ? (

@@ -1,0 +1,4 @@
+COMMAND: npm run check
+RESULT: PASS. check:admission passed; eslint passed; tsc --noEmit passed; npm test passed (271 tests); test:roadmap passed (131 tests plus 8 MJS); next build passed with 46 routes and no removed execution/install routes; build:worker passed.
+BASE: argon/f0-continuation after commit 7f70576.
+NOTE: prior .next generated types were stale after route deletion; npm run build regenerated them before this check.

@@ -43,7 +43,7 @@ Os números acima são os relatados pelos agentes; o orquestrador não reexecuto
 
 ## Não verificado (não pode ser usado como base)
 
-- Node LTS atual (local: v26.13.0, não confirmado como LTS).
+- Baseline registrado: Node v26.13.0 (não confirmado como LTS); observação desta execução: v26.13.1. A versão local não substitui a versão embutida no Electron.
 - Binário pré-compilado do better-sqlite3 para o ABI do Electron 45.
 - Redistribuição do executável do Claude Agent SDK no instalador (licença remete aos Commercial Terms, não lidos).
 - Uso dos 4 CLIs por app de terceiros / redistribuição — sem fonte primária.
@@ -54,9 +54,9 @@ Os números acima são os relatados pelos agentes; o orquestrador não reexecuto
 
 ## Ambiente-alvo observado
 
-Windows 11 Pro 10.0.26300 x64 · node v26.13.0 · pnpm 12.16.1 · npm 11.20.0 · git 2.56.0 ·
+Windows 11 Pro 10.0.26300 x64 · baseline node v26.13.0 (observado v26.13.1) · pnpm 12.16.1 · npm 11.20.0 · git 2.56.0 ·
 python 3.13.17 · Docker 29.10.1 · WSL2 (Ubuntu, docker-desktop) · GPU RTX 4060 Laptop 8 GB ·
-CLIs no PATH: claude 2.1.325, codex 0.169.0, gemini 0.71.1, copilot 1.0.117 · Ollama instalado, servidor parado.
+CLIs no PATH no baseline: claude 2.1.325, codex 0.169.0, gemini 0.71.1, copilot 1.0.117 · observação F0.6: Codex CLI 0.172.0 · Ollama instalado, servidor parado.
 
 ## Para o spike F0.6
 

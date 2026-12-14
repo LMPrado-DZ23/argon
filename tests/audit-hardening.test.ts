@@ -8,7 +8,6 @@ import { ClientInputError, publicErrorMessage, requireHttpUrl } from '../lib/sec
 import { MAX_MAJOR_CHANGES, recordMajorChange } from '../lib/conversation/history';
 import { POST as createSandbox } from '../app/api/create-ai-sandbox-v2/route';
 import { POST as killSandbox } from '../app/api/kill-sandbox/route';
-import { POST as detectAndInstall } from '../app/api/detect-and-install-packages/route';
 import { POST as reportViteError } from '../app/api/report-vite-error/route';
 import { POST as conversationState } from '../app/api/conversation-state/route';
 import { POST as scrapeWebsite } from '../app/api/scrape-website/route';
@@ -96,32 +95,6 @@ test('kill-sandbox terminates a provider shared by the legacy global and the man
   assert.equal(response.status, 200);
   assert.equal(shared.state.terminated, 1);
   assert.equal(global.activeSandboxProvider, null);
-});
-
-test('detected imports can never become npm flags or aliases', async () => {
-  const calls: Array<{ cmd: string; args: string[] }> = [];
-  global.activeSandbox = {
-    runCommand: async (command: { cmd: string; args: string[] }) => {
-      calls.push(command);
-      return { exitCode: command.cmd === 'test' ? 1 : 0, stdout: async () => '', stderr: async () => '' };
-    },
-  };
-  const files = {
-    'src/App.jsx': [
-      "import React from 'react';",
-      "import evil from '-g';",
-      "import prefix from '--prefix=..';",
-      "import alias from 'x@npm:other';",
-      "import local from './local';",
-    ].join('\n'),
-  };
-  await detectAndInstall(localRequest('detect-and-install-packages', { files }));
-  const install = calls.find(call => call.cmd === 'npm');
-  assert.ok(install, 'the valid package is still installed');
-  const separator = install.args.indexOf('--');
-  assert.ok(separator > 0, 'package names follow an end-of-options marker');
-  assert.deepEqual(install.args.slice(separator + 1), ['react']);
-  assert.ok(calls.every(call => call.args.every(arg => !arg.includes('prefix') && arg !== '-g' && !arg.includes('npm:'))));
 });
 
 test('report-vite-error rejects non-string errors with 400 instead of crashing', async () => {

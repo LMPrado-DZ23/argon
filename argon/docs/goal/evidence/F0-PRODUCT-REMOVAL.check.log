@@ -1,0 +1,764 @@
+
+> open-lovable@0.1.0 check
+> npm run check:admission && npm run lint && npm run typecheck && npm test && npm run build
+
+
+> open-lovable@0.1.0 check:admission
+> tsx scripts/admission-check.ts
+
+{
+  "passed": true,
+  "submittedCandidates": 14,
+  "reports": [
+    {
+      "id": "npm-types-pg",
+      "status": "allowed",
+      "issues": []
+    },
+    {
+      "id": "npm-pg",
+      "status": "allowed",
+      "issues": []
+    },
+    {
+      "id": "npm-pg-cloudflare",
+      "status": "allowed",
+      "issues": []
+    },
+    {
+      "id": "npm-pg-connection-string",
+      "status": "allowed",
+      "issues": []
+    },
+    {
+      "id": "npm-pg-int8",
+      "status": "allowed",
+      "issues": []
+    },
+    {
+      "id": "npm-pg-pool",
+      "status": "allowed",
+      "issues": []
+    },
+    {
+      "id": "npm-pg-protocol",
+      "status": "allowed",
+      "issues": []
+    },
+    {
+      "id": "npm-pg-types",
+      "status": "allowed",
+      "issues": []
+    },
+    {
+      "id": "npm-pgpass",
+      "status": "allowed",
+      "issues": []
+    },
+    {
+      "id": "npm-postgres-array",
+      "status": "allowed",
+      "issues": []
+    },
+    {
+      "id": "npm-postgres-bytea",
+      "status": "allowed",
+      "issues": []
+    },
+    {
+      "id": "npm-postgres-date",
+      "status": "allowed",
+      "issues": []
+    },
+    {
+      "id": "npm-postgres-interval",
+      "status": "allowed",
+      "issues": []
+    },
+    {
+      "id": "npm-split2",
+      "status": "allowed",
+      "issues": []
+    }
+  ],
+  "note": "Only submitted artifacts and their referenced review records are verified; this is not independent security certification."
+}
+
+> open-lovable@0.1.0 lint
+> eslint . --max-warnings 0
+
+
+> open-lovable@0.1.0 typecheck
+> tsc --noEmit
+
+
+> open-lovable@0.1.0 test
+> npm run build:worker && tsx --import ./tests/setup.mjs --test-concurrency=1 --test tests/*.test.ts && npm run test:roadmap
+
+
+> open-lovable@0.1.0 build:worker
+> node scripts/build-worker.mjs
+
+
+  .open-lovable-build\agent-worker.cjs  235.1kb
+
+Done in 90ms
+✔ valid operator credentials allow a same-origin request (58.5362ms)
+✔ missing and invalid credentials fail without revealing the password (13.2032ms)
+✔ credentials do not permit cross-origin, fetch-site or host spoofing (12.1651ms)
+✔ production with missing or weak credentials fails closed (9.8328ms)
+✔ internal origins reject paths, credentials and public plain HTTP (6.9648ms)
+✔ development with a configured public origin still requires credentials (6.2606ms)
+✔ P05 account routing protects API entry and permits only public account pages (9.7871ms)
+✔ P05 protected uploads authenticate before reading or parsing untrusted bodies (2339.6957ms)
+✔ admission checks real review evidence without depending on platform line endings (232.8454ms)
+✔ npm admission pins package version and archive integrity without fabricating a Git SHA (11.4037ms)
+✔ npm lock drift rejects an otherwise approved installed artifact (2.287ms)
+✔ P50 only an exact reviewed manifest can be admitted; matching a product name is insufficient (105.5687ms)
+✔ P50 unknown versions, absent licenses, traversal, expired decisions and restricted paths fail closed (7.9999ms)
+✔ P50 actual candidate bytes and license must match; links and modified files cannot inherit approval (41.8011ms)
+✔ gateway SDK preserves namespaces, credential isolation and actual streamed text (102.6865ms)
+✔ catalog discovery never reports a successful generation or exposes the configured key (1579.3649ms)
+✔ malformed catalogs fail closed without manufacturing available models (17.4197ms)
+✔ provider transport blocks credential content before issuing an HTTP request (8.3751ms)
+[generate-ai-code-stream] Received request:
+[generate-ai-code-stream] - prompt characters: 25
+[generate-ai-code-stream] - isEdit: false
+[generate-ai-code-stream] - context.sandboxId: undefined
+[generate-ai-code-stream] - context supplied: false
+[generate-ai-code-stream] - currentFiles count: 0
+
+[generate-ai-code-stream] Starting streaming response...
+
+[generate-ai-code-stream] Resolved model { provider: 'gateway', model: 'org/coder:latest' }
+✔ redirects and oversized provider responses are rejected (31.6858ms)
+✔ private addresses, IPv4-mapped IPv6 and non-HTTPS public URLs are refused (6.5584ms)
+✔ redaction removes nested credentials without hiding token usage metrics (6.4586ms)
+
+
+[generate-ai-code-stream] Streaming complete.
+[generate-ai-code-stream] Received request:
+[generate-ai-code-stream] - prompt characters: 25
+[generate-ai-code-stream] - isEdit: false
+[generate-ai-code-stream] - context.sandboxId: undefined
+[generate-ai-code-stream] - context supplied: false
+[generate-ai-code-stream] - currentFiles count: 0
+[generate-ai-code-stream] Building conversation context
+[generate-ai-code-stream] Total messages: 2
+[generate-ai-code-stream] Total edits: 0
+
+[generate-ai-code-stream] Starting streaming response...
+
+[generate-ai-code-stream] Resolved model { provider: 'gateway', model: 'org/coder:latest' }
+AI stream failed { name: 'AI_APICallError', message: 'fixture unauthorized' }
+[generate-ai-code-stream] Stream processing error: { name: 'AI_APICallError', message: 'fixture unauthorized' }
+[analyze-edit-intent] Request received
+[analyze-edit-intent] Prompt characters: 12
+[analyze-edit-intent] Model: gateway/org/coder:latest
+[analyze-edit-intent] Manifest files count: 1
+[analyze-edit-intent] Valid files found: 1
+[analyze-edit-intent] Analyzing bounded prompt
+[analyze-edit-intent] File summary characters: 34
+[analyze-edit-intent] Using AI model: gateway/org/coder:latest
+✔ actual generation route uses the selected gateway and exposes provider failures, not success (87.2093ms)
+[analyze-edit-intent] Search plan created: {
+  editType: 'UPDATE_STYLE',
+  searchTerms: [ 'Ready' ],
+  patterns: 0,
+  reasoning: 'Find label'
+}
+✔ edit analysis uses the same explicit provider with structured JSON output (26.4653ms)
+✔ explicit localhost transport remains usable and cancellation is enforced (121.8224ms)
+✔ disabled or missing model configuration never causes a network fallback (14.8578ms)
+[generate-ai-code-stream] Received request:
+[generate-ai-code-stream] - prompt characters: 50024
+[generate-ai-code-stream] - isEdit: false
+[generate-ai-code-stream] - context.sandboxId: undefined
+[generate-ai-code-stream] - context supplied: false
+[generate-ai-code-stream] - currentFiles count: 0
+[generate-ai-code-stream] Building conversation context
+[generate-ai-code-stream] Total messages: 3
+[generate-ai-code-stream] Total edits: 0
+
+[generate-ai-code-stream] Starting streaming response...
+
+[generate-ai-code-stream] Resolved model { provider: 'gateway', model: 'org/coder:latest' }
+✔ active provider streaming is not cut off by a total-duration idle budget (1659.954ms)
+
+
+[generate-ai-code-stream] Streaming complete.
+[generate-ai-code-stream] Resolved model { provider: 'gateway', model: 'org/coder:latest' }
+✔ bounded scraped context larger than 32 KiB reaches the selected model without truncation (23.2222ms)
+✔ P02 generation logs metadata rather than the submitted source prompt (21.2811ms)
+✔ P02 an idle provider and an overlong active response still fail within explicit budgets (529.6706ms)
+✔ health must not claim success when there is no sandbox (11.2894ms)
+✔ production APIs fail closed until operator credentials are configured (4.5011ms)
+✔ ZIP export works with the active provider without requiring the legacy SDK global (33.6798ms)
+✔ security scan flags the risky patterns a generated app should not ship (15.2403ms)
+✔ a clean app and safe links produce no findings (0.7732ms)
+✔ typed connection pause frees the worker and resumes the same frozen request only after approval (37.0997ms)
+✔ an approval is bound to exact connection, actor, membership and expiration (23.9429ms)
+✔ denial and cancellation never create a grant or start an external request (18.2967ms)
+✔ a wait cannot approve a changed revision or silently replay a started model request (16.1428ms)
+✔ pending decisions expire durably and do not retain a project execution lock forever (16.6054ms)
+[create-ai-sandbox-v2] Creating sandbox...
+[create-ai-sandbox-v2] Setting up Vite React app...
+[create-ai-sandbox-v2] Error: Error: setup exploded at /internal/path
+    at Object.setupViteApp (C:\Users\lmpra\Documents\Codex\Argon-Open-Lovable\spikes\f0-product-removal\tests\audit-hardening.test.ts:41:57)
+    at POST (C:\Users\lmpra\Documents\Codex\Argon-Open-Lovable\spikes\f0-product-removal\app\api\create-ai-sandbox-v2\route.ts:33:20)
+    at async TestContext.<anonymous> (C:\Users\lmpra\Documents\Codex\Argon-Open-Lovable\spikes\f0-product-removal\tests\audit-hardening.test.ts:69:20)
+    at async Test.run (node:internal/test_runner/test:1409:7)
+    at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+[kill-sandbox] Stopping active sandbox...
+[kill-sandbox] Stopping active sandbox...
+[report-vite-error] Error reported: {
+  type: 'import-error',
+  message: "Failed to resolve import 'x' from 'src/App.jsx'",
+  file: 'src/App.jsx',
+  timestamp: '2026-12-13T00:26:08.201Z',
+  import: 'x'
+}
+[conversation-state] Reset conversation state
+[conversation-state] Error: ClientInputError: User preferences exceed the allowed size
+    at POST (C:\Users\lmpra\Documents\Codex\Argon-Open-Lovable\spikes\f0-product-removal\app\api\conversation-state\route.ts:125:21)
+    at async TestContext.<anonymous> (C:\Users\lmpra\Documents\Codex\Argon-Open-Lovable\spikes\f0-product-removal\tests\audit-hardening.test.ts:117:20)
+    at async Test.run (node:internal/test_runner/test:1409:7)
+    at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+Error scraping website: ClientInputError: URL must be an http(s) address
+    at requireHttpUrl (C:\Users\lmpra\Documents\Codex\Argon-Open-Lovable\spikes\f0-product-removal\lib\security\input-validation.ts:125:74)
+    at POST (C:\Users\lmpra\Documents\Codex\Argon-Open-Lovable\spikes\f0-product-removal\app\api\scrape-website\route.ts:19:17)
+    at async TestContext.<anonymous> (C:\Users\lmpra\Documents\Codex\Argon-Open-Lovable\spikes\f0-product-removal\tests\audit-hardening.test.ts:125:22)
+    at async Test.run (node:internal/test_runner/test:1409:7)
+    at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+Error scraping website: ClientInputError: URL must be an http(s) address
+    at requireHttpUrl (C:\Users\lmpra\Documents\Codex\Argon-Open-Lovable\spikes\f0-product-removal\lib\security\input-validation.ts:125:74)
+    at POST (C:\Users\lmpra\Documents\Codex\Argon-Open-Lovable\spikes\f0-product-removal\app\api\scrape-website\route.ts:19:17)
+    at async TestContext.<anonymous> (C:\Users\lmpra\Documents\Codex\Argon-Open-Lovable\spikes\f0-product-removal\tests\audit-hardening.test.ts:125:22)
+    at async Test.run (node:internal/test_runner/test:1409:7)
+    at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+Error scraping website: ClientInputError: URL must be an http(s) address
+    at requireHttpUrl (C:\Users\lmpra\Documents\Codex\Argon-Open-Lovable\spikes\f0-product-removal\lib\security\input-validation.ts:122:64)
+    at POST (C:\Users\lmpra\Documents\Codex\Argon-Open-Lovable\spikes\f0-product-removal\app\api\scrape-website\route.ts:19:17)
+    at async TestContext.<anonymous> (C:\Users\lmpra\Documents\Codex\Argon-Open-Lovable\spikes\f0-product-removal\tests\audit-hardening.test.ts:125:22)
+    at async Test.run (node:internal/test_runner/test:1409:7)
+    at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+✔ sandbox manager stays bounded and evicts the least recently used sandbox, never the active one (7.6237ms)
+✔ a failed sandbox create terminates only the new sandbox and keeps the previous one alive (11.0084ms)
+✔ kill-sandbox also drops manager providers so later routes cannot reuse a dead one (4.9444ms)
+✔ kill-sandbox terminates a provider shared by the legacy global and the manager exactly once (4.6843ms)
+✔ report-vite-error rejects non-string errors with 400 instead of crashing (7.5656ms)
+✔ conversation preferences cannot grow process memory without bound (6.819ms)
+✔ scrape-website refuses non-http URLs before contacting any provider (6.8852ms)
+✔ public error messages keep validation text and redact secrets from internal errors (8.8158ms)
+✔ major change history keeps only the most recent entries (7.7282ms)
+✔ P03 backup and isolated restore preserve code/history/references/images and encrypted connections (244.9383ms)
+✔ P03 wrong/missing key and tampered ciphertext fail without creating or overwriting a restore (111.8132ms)
+✔ P03 rejecting a future database schema must not change its bytes or journal mode (59.6093ms)
+✔ P03 creation rejects a key that cannot recover the stored provider credentials (98.0268ms)
+✔ P03 every stored connection must authenticate, not only the first owner (76.7938ms)
+✔ P03 a valid SQLite file with an unexpected application schema cannot be certified (83.9043ms)
+✔ P03 a corrupted revision fails semantic integrity before backup success (83.0797ms)
+✔ P03 cancellation and explicit byte budgets fail without exposing incomplete results (92.371ms)
+✔ P03 manifest tampering and linked source/destination paths do not overwrite files (97.6017ms)
+✔ P03 successful bundles retain no plaintext or master key and preserve caller key bytes (192.5934ms)
+✔ the connector catalog is large, unique and complete (2.5657ms)
+✔ project connectors keep public values only and generate a safe module (7.7631ms)
+✔ secret connector keys are stored encrypted, reported only as present and pushed to Supabase (104.3056ms)
+✔ usage summary groups runs per day and per model for one workspace (0.9875ms)
+✔ workspace knowledge is saved per workspace and added to the prompt (7.8966ms)
+✔ reading an existing personal workspace does not acquire a database write lock (63.2082ms)
+✔ P01-A same audience retains its key, including normalized host/default port/trailing slash (17.405ms)
+✔ P01-B changed audience cannot reuse a hidden key: https://provider-b.example/v1 (10.1589ms)
+✔ P01-B changed audience cannot reuse a hidden key: https://provider-a.example:8443/v1 (9.987ms)
+✔ P01-B changed audience cannot reuse a hidden key: https://provider-a.example/v2 (9.9337ms)
+✔ P01-B changed audience cannot reuse a hidden key: https://provider-a.example/V1 (10.4392ms)
+✔ P01 changing scheme even on loopback needs an explicit new key or clearing (11.3923ms)
+✔ P01 an explicitly re-entered key can be bound to a new audience; stale edits stay blocked (10.468ms)
+✔ P01 failed writes retain the old audience and encrypted configuration atomically (10.04ms)
+✔ provider keys are encrypted, metadata is redacted and owner-scoped (322.1345ms)
+✔ editing within the same audience keeps its key unless explicitly cleared; stale writes fail (11.841ms)
+✔ untrusted URLs and unsupported providers cannot enter the credential store (10.9962ms)
+✔ corrupt ciphertext and wrong encryption keys fail closed without wiping configuration (10.1278ms)
+✔ P02 native temporary paths work and arbitrary linked ancestors are refused before mkdir (7.9039ms)
+✔ P02 only exact root-owned Darwin aliases may be trusted; user links are not canonicalized away (0.842ms)
+✔ P02 a future database schema is refused without changing the database bytes (69.679ms)
+
+warn - No utility classes were detected in your source files. If this is unexpected, double-check the `content` option in your Tailwind CSS configuration.
+warn - https://tailwindcss.com/docs/content-configuration
+✔ worker executes one real HTTP model exchange, validates a candidate and preserves the accepted revision (980.3595ms)
+✔ worker performs one authorized bounded repair after deterministic validation failure (252.8128ms)
+✔ explicit cancellation during streaming prevents a late candidate even if the provider finishes (99.0593ms)
+✔ a changed connection cannot consume a previously approved queued request (108.621ms)
+✔ revoking the loopback provider policy invalidates a queued account request before inference (135.8343ms)
+✔ membership revocation during a model request prevents candidate consolidation (105.5007ms)
+✔ ExportBundle includes a versioned manifest and verifies source provenance (20.7929ms)
+✔ ExportBundle records a candidate without accepting it and detects source drift (1.9717ms)
+✔ ExportBundle rejects unsafe paths and secret-bearing generated content (0.4399ms)
+✔ ExportBundle preserves a user manifest.json without metadata collision (1.724ms)
+✔ actual export collector preserves binary files and excludes credential files (94.0618ms)
+✔ export validation rejects traversal, secrets, duplicates and oversized files (13.7128ms)
+✔ Supabase account allowlist admits only the versioned run approval route (0.8342ms)
+✔ P05 HTTP uses opaque HttpOnly cookies, rejects CSRF and keeps operator credentials out of account access (547.0841ms)
+✔ P05 recovery authenticates every encrypted identity row even without saved LLM credentials (131.0332ms)
+✔ P05 isolated restore preserves team data but never resurrects an old browser session (242.9864ms)
+✔ P05 restore cannot revive an invitation that was consumed or revoked after the snapshot (162.4918ms)
+✔ P05 PostgreSQL import includes every versioned control-plane table rather than silently losing accounts (11.8039ms)
+✔ P05 legacy schema 4 stays inspectable without pretending to contain identity tables (1.8156ms)
+✔ P05 PostgreSQL schema history has an additive identity migration with a distinct digest (0.7766ms)
+✔ P05 sessions survive service recreation, refresh once under contention, and logout fails closed (95.1059ms)
+✔ P05 forged identity in a refresh cannot switch the actor behind a session (12.4499ms)
+✔ P05 recovery sessions cannot access normal projects and password changes revoke local sessions (13.8551ms)
+✔ P05 changing a publishable key or studio origin invalidates sessions, not actor ownership (14.2785ms)
+✔ P05 documented email confirmation creates a usable first workspace without a second login (12.738ms)
+✔ a queued worker session is revalidated without a cookie and cannot cross a changed service binding (13.6607ms)
+✔ P05 opaque sessions are encrypted, bounded, revocable and never accept a forged identifier (68.2665ms)
+✔ P05 an invitation is bound to verified email, expires and can be consumed only once (13.2625ms)
+✔ P05 membership roles are server-side, admins cannot promote themselves, last owner is protected (15.3082ms)
+✔ P05 team project access honors editor/viewer/revocation without changing legacy storage ownership (13.1014ms)
+✔ P05 persistent rate limits bound login attempts without storing plaintext identifiers (11.8075ms)
+✔ P05 refresh lease covers both bounded identity HTTP calls before it can be reclaimed (11.7087ms)
+✔ P05 password authentication and getUser use bounded real HTTP without trusting a client claim (399.0094ms)
+✔ P05 unverified email and provider redirects never create a trusted identity (13.4913ms)
+✔ P05 unsafe auth endpoints and privileged keys are rejected at configuration (3.4572ms)
+✔ every column in the versioned application schema is accepted, including sha256 (14.0799ms)
+✔ import identifiers still reject unknown tables and SQL metacharacters (0.7951ms)
+✔ unavailable PostgreSQL connection preserves the source and returns the original failure (112.1223ms)
+✔ every exported API handler rejects unauthenticated production requests before side effects (2102.3323ms)
+✔ live text is stored per run, bounded and cleared when the run ends (12.4638ms)
+✔ the chat sees prose and file progress instead of raw code (0.5268ms)
+✔ P02 generated source never reaches process stdout or stderr (2050.5856ms)
+✔ P02 valid raster with token-shaped encoded bytes is accepted while textual names remain scanned (178.8343ms)
+✔ P02 provider transport validates image bytes in each supported protocol without dropping text-secret checks (46.0372ms)
+✔ P02 unsupported remote image sources and secret text beside valid media are rejected (1.0375ms)
+✔ conversation order is stable when messages share the same millisecond, including the last-100 window (29.2255ms)
+✔ migration 4 backfills legacy owners once without rewriting existing history (175.7089ms)
+✔ npm tarball identity must match the declared package, scope and exact version (4.0913ms)
+✔ operator database errors explain known failures without exposing driver credentials (3.8916ms)
+✔ P06 local artifacts preserve digest and refuse another tenant (10.4849ms)
+✔ P06 quotas include archived classes and reject overage before storage (0.3328ms)
+✔ P06 rejects symlinked storage paths and pre-existing corruption (7.0556ms)
+✔ PostgreSQL configuration requires explicit credentials and verifies remote TLS (4.9521ms)
+
+warn - No utility classes were detected in your source files. If this is unexpected, double-check the `content` option in your Tailwind CSS configuration.
+warn - https://tailwindcss.com/docs/content-configuration
+✔ cached preview compiles once per revision and binds every request to its own channel (235.4944ms)
+✔ a revision that fails to compile is not cached as a failure forever (127.0455ms)
+✔ private templates live in the data directory, get unique ids and can be removed (37.2375ms)
+✔ a system ZIP becomes a private template without build folders or secret files (12.0384ms)
+✔ comments persist per project, can target a file and be resolved (25.5111ms)
+✔ a home-screen request reaches its project exactly once (1.356ms)
+✔ malformed drafts are ignored instead of breaking the workspace (0.2083ms)
+✔ project instructions are one living document that replaces itself (79.782ms)
+✔ instructions matching an existing reference text do not collide and still reject secrets (71.9058ms)
+✔ real JSX and CSS compile without running application code on the host (800.0166ms)
+✔ syntax failures, host imports and dependency traversal fail compilation (258.3288ms)
+
+warn - No utility classes were detected in your source files. If this is unexpected, double-check the `content` option in your Tailwind CSS configuration.
+warn - https://tailwindcss.com/docs/content-configuration
+✔ local image assets are embedded; external module URLs are rejected (195.1032ms)
+✔ projects persist after reopen; ownership is checked on every resource (69.0677ms)
+✔ revision compare-and-swap prevents lost updates; restore creates a new revision (82.3175ms)
+✔ different projects never share files, revisions, runs or conversation (70.6045ms)
+✔ idempotent runs and cancellation preserve the last committed revision (67.0997ms)
+✔ a generated proposal becomes a revision only after explicit acceptance (71.5618ms)
+✔ unsafe paths, source secrets and oversized files are rejected without a partial write (86.8279ms)
+✔ an expired execution is marked interrupted and never restarted automatically (76.379ms)
+✔ concurrent connections cannot overwrite an accepted revision or a changed candidate base (95.5187ms)
+✔ the state directory cannot hide inside the checkout with a double-dot name (1.591ms)
+✔ a junction ancestor cannot redirect persistent data into another directory (7.5377ms)
+✔ only a real project URL and the public anon key are accepted (1.995ms)
+✔ the generated client is dependency-free, public-only and passes the secret scanner (0.9366ms)
+✔ backend config persists per project and migrations run once through the management API (24.7982ms)
+✔ project APIs preserve separate revisions and restoration does not affect another project (193.7159ms)
+
+warn - No utility classes were detected in your source files. If this is unexpected, double-check the `content` option in your Tailwind CSS configuration.
+warn - https://tailwindcss.com/docs/content-configuration
+✔ generation compiles a proposal, requires approval, and a repeated request does not call the model twice (1459.6498ms)
+✔ invalid generated code fails without overwriting a saved revision (252.0841ms)
+✔ ZIP import/export preserves source and blocks unsafe names without writing a partial revision (79.1275ms)
+✔ unauthenticated project requests and foreign-owned IDs reveal no project data (70.7964ms)
+✔ a preview is a read-only GET with channel validation and project ownership (251.961ms)
+✔ cancelling the response cancels the durable run and retains all saved source (131.4913ms)
+✔ candidate export returns a provenance manifest without accepting the revision (339.7442ms)
+✔ visual source edit applies an authorized PatchSet and creates a new revision (78.6166ms)
+✔ release verification endpoint requires signed independent evidence for the exact revision (81.6829ms)
+✔ visualEdit applies only a revision-bound static text edit and rejects dynamic content (97.0596ms)
+✔ visualCompare endpoint rejects reference-only evidence and returns a signed comparable record (67.2368ms)
+✔ Gemini listing keeps only text generation models and their token limits (2.1312ms)
+✔ OpenAI-compatible listings drop non-chat models and inactive entries (12.1071ms)
+✔ rate limits are read from OpenAI/Groq and Anthropic headers and never invented (11.7459ms)
+✔ model test failures explain retired models, quota and bad keys without echoing upstream text (0.4773ms)
+✔ catalog replaces retired static models with the ones the provider reports for the key (1005.1333ms)
+✔ OpenAI-compatible providers: bare arrays, chat capability flags and context lengths (0.3636ms)
+✔ runs accept models discovered live from a provider, not only the static list (83.4594ms)
+✔ a model the provider refuses as retired is remembered for that key and hidden from the catalog (950.1473ms)
+✔ P05 workspace inference never inherits another workspace or operator environment credentials (103.5883ms)
+✔ P05 account gateways cannot target loopback without an explicit installation policy (10.3498ms)
+✔ E2B propagates actual subprocess failure, not wrapper success (1.1908ms)
+✔ Vercel preserves quoted command arguments inside the sandbox shell (0.7827ms)
+✔ Vercel must propagate output-read failures instead of fabricating empty output (0.5792ms)
+✔ package injection is rejected before an SDK operation (0.4449ms)
+✔ restarting Vite replaces the current diagnostic log instead of preserving old errors (4.0929ms)
+
+warn - No utility classes were detected in your source files. If this is unexpected, double-check the `content` option in your Tailwind CSS configuration.
+warn - https://tailwindcss.com/docs/content-configuration
+✔ a published site is standalone, allows public HTTPS assets and never talks to the Studio (253.6194ms)
+✔ local publications are stored per project and validated identifiers only (9.3278ms)
+✔ Vercel deploy sends one static file with the token only in the header (15.9498ms)
+✔ GitHub export creates the repository and commits every file in one commit (2.6974ms)
+✔ custom domains get the right DNS records and invalid names are refused (1.7604ms)
+✔ search rejects malformed JSON as a client error before an external call (12.4432ms)
+✔ screenshot rejects malformed JSON as a client error before an external call (7.3675ms)
+✔ files, revisions and conversation survive full process termination and a new Node process (400.465ms)
+✔ settings metadata refuses environment URLs containing secret material (420.4142ms)
+✔ large valid base64 assets are validated without overflowing the regular-expression stack (21.2367ms)
+✔ large ZIP base64 decoding stays within bounded memory and does not recurse per quartet (137.6552ms)
+✔ recovery deadline is enforced even while timers cannot execute (429.4644ms)
+✔ recovery still observes an explicitly cancelled caller and rejects invalid budgets (0.8271ms)
+✔ P03 operator CLI creates an encrypted backup and restores a separate working database (1834.992ms)
+✔ P03 CLI backup does not migrate or change the source database (686.1333ms)
+✔ P03 CLI verifies a bundle without requiring a restore destination (1791.399ms)
+✔ project API derives workspace identity on the server and rejects injected owner/roles (89.2212ms)
+✔ workspace membership gates every project mutation, including generation and documents (22.1463ms)
+✔ image API applies the same workspace role and revocation boundaries (37.9081ms)
+✔ SQLite: revisions, CAS and rollback preserve immutable history (27.8768ms)
+✔ SQLite: foreign project and missing project have indistinguishable failures (11.9902ms)
+✔ SQLite: database membership wins over client roles; revocation is immediate (11.2366ms)
+✔ SQLite: two competing edits cannot both overwrite the same revision (13.2202ms)
+✔ SQLite: invalid source and foreign revisions never cause a partial write (12.5361ms)
+✔ P04 deterministic legacy workspaces survive reopen without regranting membership (11.1418ms)
+✔ P04 historical SQLite migrations remain byte-identical (0.192ms)
+✔ unknown model identifiers never fall back to a different provider (2.099ms)
+✔ export blocks credentials embedded in ordinary source files without changing the source (1.3695ms)
+✔ v1 enqueue is a 202 command; stream disconnect cannot cancel the queued execution (1402.8261ms)
+✔ v1 APIs authenticate before reading bodies and reject unapproved cost and caller-supplied authority (63.7311ms)
+✔ foreign and nonexistent executions are indistinguishable and malformed event cursors fail (90.1791ms)
+✔ legacy cancellation of a managed run uses the same durable journal exactly once (157.0022ms)
+✔ a mismatched project and run ID cannot cancel another project before returning an error (84.2511ms)
+✔ journal export is authorized, audited and contains no frozen source or browser capabilities (93.115ms)
+✔ repeated exports are bounded and never exhaust the final cancellation journal (176.5398ms)
+✔ v1 approval endpoint exposes the pending digest and resumes only the matching decision (86.941ms)
+✔ run limits enforce server ceilings, bounded input/output and explicit privacy without guessing locality (2.701ms)
+✔ lower deployment ceilings are applied and invalid operator limits fail closed (0.6653ms)
+✔ run observer preserves sequence across chunk boundaries and never issues an execution command (73.9082ms)
+✔ observer rejects cross-run, sequence gaps and incomplete events instead of certifying success (3.4244ms)
+✔ stopping a browser observer cancels only its response reader (1.0672ms)
+✔ run migration preserves old children and turns foreign-key enforcement back on (267.2964ms)
+✔ run migration refuses corrupt legacy relationships without committing the new schema (218.7298ms)
+✔ restoring a control-plane snapshot never restarts a previously queued run (186.3374ms)
+✔ the complete control-plane table inventory includes queue records and cannot drop them on import (9.8039ms)
+✔ recovery retains uncertain historical outcomes and invalidates only pending work (181.6831ms)
+✔ queued model connections are fingerprinted without exposing credentials and rotation invalidates the binding (705.8931ms)
+✔ P08 enqueue freezes context and idempotency; observing or reopening does not execute the model (340.1926ms)
+✔ P08 explicit cancellation preserves the saved revision and rejects late candidate writes (92.3376ms)
+✔ P09 only one worker holds the execution lease and stale results are fenced (84.1571ms)
+✔ P09 completed model output survives a worker crash without authorizing another model request (87.1086ms)
+✔ P07 journal reads enforce workspace membership, stable cursors and no exposed global ordering (70.1508ms)
+✔ run creation participates in outer rollback and async transaction callbacks are rejected (16.1641ms)
+✔ managed source, authority and journal records are immutable even to accidental direct SQL updates (74.8845ms)
+✔ corrupted stored job is quarantined and cannot permanently block unrelated queued work (86.0749ms)
+✔ an expired run lease cannot publish a failure from an old executor (73.5801ms)
+✔ graceful shutdown requeues only safe work and never retries an uncertain model request (237.9469ms)
+✔ external preview sandboxes install every dependency allowed by the bounded preview compiler (6.099ms)
+✔ external preview sandboxes do not rely on the host node_modules for generated UI icons (2.0905ms)
+✔ snapshot budgets and content validation cannot be bypassed through unrecognized root fields (1.2591ms)
+✔ canonical file and asset snapshot remains byte-for-byte equivalent (1.3714ms)
+✔ Studio supervisor refuses to advertise a server if its worker fails and cleans up only its children (205.131ms)
+✔ a startup worker error is surfaced, not replaced by a working web-only process (63.5148ms)
+✔ explicit shutdown waits for owned process exit and is idempotent (127.6471ms)
+✔ worker and web share controlled env-file precedence without leaking secrets into diagnostics (24.8443ms)
+✔ every starter template compiles in the isolated preview and passes the security scan (5669.0543ms)
+✔ complete files preserve spread syntax and empty file contents (1.1956ms)
+✔ truncated and nested file blocks are rejected (0.3334ms)
+✔ unsafe paths and secret files are rejected (0.6703ms)
+✔ registry package names and versions are validated without shell or URL input (1.6301ms)
+✔ malformed, nonobject and oversized JSON are rejected (25.832ms)
+✔ image API requires authentication, strips data from metadata and isolates project IDs (98.1865ms)
+✔ visual generation transmits the selected raster as multimodal data and keeps approval mandatory (1143.1985ms)
+✔ images require explicit vision acknowledgment and cannot be borrowed from another project (87.2887ms)
+✔ plan mode is queued without compiling or mutating application revisions (94.1446ms)
+✔ selected file content prefers generated output and falls back to authorized sandbox cache (0.8431ms)
+✔ image input is decoded, metadata is stripped, and dimensions/hash describe normalized bytes (22.5442ms)
+✔ unsupported, corrupt and oversized images are rejected rather than stored or read by URL (7.568ms)
+✔ reference records are immutable, scoped, and bound to run idempotency (34.936ms)
+✔ plan mode cannot stage or accept application changes, even if a model emits file tags (14.0365ms)
+✔ archived references count toward quota and corrupted bound image bytes fail integrity checks (199.2806ms)
+✔ a plan cannot finish against a stale base revision (11.8462ms)
+✔ compiled worker uses a distinct OS process and explicit cancellation fences its late response (1177.5789ms)
+✔ forced worker death after model dispatch never silently repeats uncertain inference (22540.9203ms)
+✔ after process loss a persisted model response resumes compilation without a second HTTP model request (22683.4297ms)
+✔ starting immediately after an abandoned lease waits without stealing live work (20281.8751ms)
+✔ P05 teams can create, invite, switch, collaborate and revoke without trusting client roles (1917.7715ms)
+ℹ tests 271
+ℹ suites 0
+ℹ pass 271
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 144956.131
+
+> open-lovable@0.1.0 test:roadmap
+> tsx --import ./tests/setup.mjs --test-concurrency=1 --test tests/roadmap/*.test.ts && node scripts/test-roadmap-mjs.mjs
+
+✔ P07-A creates a correlated domain event without exposing secrets (4.325ms)
+✔ P07-B correlation is stable when valid and replaced when forged (20.7989ms)
+✔ P08-A allows queued execution to run, wait and resume without terminal replay (0.8388ms)
+✔ P08-B rejects late commits and invalid terminal transitions (0.5088ms)
+✔ P11 reserves the model call before external dispatch and denies exhausted budget (25.2543ms)
+✔ P11 records explicit unknown usage instead of inventing tokens (15.0222ms)
+✔ P11 restart requeues only pre-effect work and fences the old worker epoch (78.9755ms)
+✔ P11 restart marks a started request interrupted instead of replaying it (16.9752ms)
+✔ P11-A identifies a model without tools and offers alternatives without switching selection (1.6635ms)
+✔ P11-A keeps unknown capabilities visible instead of claiming support (0.2457ms)
+✔ P11-B rejects exhausted quota before a new call and does not invent cost (1.314ms)
+✔ P12-A: project B cannot reuse project A runtime or lease (6.4636ms)
+✔ P12-B: forged runtime identity and expired lease are denied before adapter call (0.38ms)
+✔ P12 capabilities are explicit and unavailable terminal is not guessed (0.3657ms)
+✔ P12 factory adapts an existing provider without introducing a second sandbox selector (355.8153ms)
+✔ P12 forged sandbox identity is denied before adapter call (0.5017ms)
+✔ P13 rejects host paths, unsafe env and unauthorized registry egress (2.1814ms)
+✔ P13 limits are bounded and install is the only registry phase (0.2431ms)
+✔ P14 validates a complete portable export and produces a deterministic digest (0.6663ms)
+✔ P14 blocks missing lockfiles, hidden files and lifecycle scripts (0.3083ms)
+✔ P14 real React/Vite template is portable and contains its declared files (11.835ms)
+✔ P13-A builds a rootless isolated command with logical workspace only (1.1582ms)
+✔ P13-B rejects host paths, unsafe argv and unapproved network selection (0.6937ms)
+✔ P15-A distinguishes successful render from failed functional flow (1.3601ms)
+✔ P15-B app-provided success signals are not consumed by the verifier (0.3111ms)
+✔ P15 rejects unsigned or tampered evidence (0.5992ms)
+✔ P16 reads/searches only authorized revision and returns provenance (2.5535ms)
+✔ P16 content cannot change authority or read another project (0.3261ms)
+✔ P17 applies a valid patch atomically and preserves unrelated files (3.7664ms)
+✔ P17 rejects stale, duplicate and mismatched patches without partial changes (0.8696ms)
+✔ P17 diff digest includes content and is deterministic (0.9803ms)
+✔ P18 repairs a reproduced failure then validates success within budget (1.1884ms)
+✔ P18 stops repeated no-progress and never removes a test (0.3222ms)
+✔ P18 zero tool budget performs no observe, act or validate calls (0.1697ms)
+✔ P19 only the approved plan digest can authorize execution (3.6411ms)
+✔ P19 plans are isolated by project and versioned (0.3647ms)
+✔ P20 maps preview elements to source positions and instruments only the interactive preview (2.279ms)
+✔ P20 rejects stale selection by revision and does not authorize another runtime (0.5082ms)
+✔ P22 compares evidence at the same viewport and preserves human review (1.0326ms)
+✔ P22 rejects reference-only evidence and functional errors (0.5374ms)
+✔ P23 merges independent draft edits without losing either side (5.2871ms)
+✔ P23 reports same-line conflict and never mutates main or erases draft (0.6482ms)
+✔ P24 accepts signed fast-forward webhook as a candidate without mutating local binding (1.311ms)
+✔ P24 rejects invalid/replayed/forced webhooks and never accepts a candidate (0.785ms)
+✔ P25 creates a persistent legacy import manifest without replacing history (1.9825ms)
+✔ P25 rejects changed snapshots and route creation is additive (4.6474ms)
+✔ P26 connected backend exposes schema, health and explicit capabilities without a secret (0.9131ms)
+✔ P26 provisioning is opt-in and idempotent after timeout/retry (1.0443ms)
+✔ P26 refuses to adopt a managed resource belonging to another project (0.2953ms)
+✔ P27 additive migration preserves compatibility and executes with bounded timeouts (1.4521ms)
+✔ P27 destructive SQL, drift and unsafe production execution are blocked (0.8035ms)
+✔ P27 schema removal is not treated as additive (0.2001ms)
+✔ P28 generated manifest declares auth flows and separates Studio session (1.2347ms)
+✔ P28 users read/write only records permitted by tenant and ownership (0.601ms)
+✔ P28 direct tenant mutation and stale concurrent writes are rejected (0.1975ms)
+✔ P29 private storage survives runtime restart through tenant-bound object metadata and jobs are idempotent (1.0757ms)
+✔ P29 blocks malicious files, service keys and cross-tenant realtime channels (0.6181ms)
+✔ P30 authorized gateway call uses server secret but returns only operation output (4.1859ms)
+✔ P30 rejects project/operation mismatch and revoked or expired capability (0.7768ms)
+✔ P31 binds a negotiated read-only MCP tool and records schema identity (1.6786ms)
+✔ P31 requires reapproval for schema changes and mutating effects (0.6281ms)
+✔ P31 rejects prompt injection metadata, filesystem tools and token passthrough (0.2477ms)
+✔ P32 authorized Figma and docs references return traceable context (2.1068ms)
+✔ P32 Sentry error context is tied to the release and secrets are redacted (0.5701ms)
+✔ P32 wrong scope, unavailable adapter, or cross-project resource is not silently adopted (0.2615ms)
+✔ P32 async adapters preserve project provenance and redact Sentry credentials (8.4483ms)
+✔ P32 async adapters reject wrong project and non-operational context (0.6677ms)
+✔ P33 release manifest binds the exact artifact, commit, checks and component licenses (2.0611ms)
+✔ P33 blocks failed builds and artifact/schema substitution after validation (0.5771ms)
+✔ P34 publishes the exact approved release after healthy status (0.9849ms)
+✔ P34 preserves prior release by rolling back bad health and rejects digest mismatch (0.7588ms)
+✔ P35 verifies ownership before TLS activation (0.9861ms)
+✔ P35 blocks wrong challenge, hostname takeover and credential-like certificate refs (0.6368ms)
+✔ P36 accepts a compatible release with independently verified restore evidence (0.8846ms)
+✔ P36 blocks incompatible or unverified data rollback and mismatched evidence (0.5695ms)
+✔ P37 capability statuses are explicit and progressive disclosure keeps advanced work secondary (4.8019ms)
+✔ P37 invalid integration remains actionable rather than claiming success (1.2071ms)
+✔ P38 health reports measured errors, latency, tool failures and unknown evidence (2.4791ms)
+✔ P38 readiness is not falsely healthy when dependency state or queue is unknown/stuck (0.2928ms)
+✔ P39 usage ledger is immutable and webhook delivery is idempotent in test mode (1.9094ms)
+✔ P39 separates BYOK from platform usage and blocks forged plan or real billing activation (0.7884ms)
+✔ P40 membership-scoped collaboration revokes comments and shares for removed actors (5.0792ms)
+✔ P40 rejects cross-workspace links and requires a redacted audit export grant (1.1169ms)
+✔ P41 ingests versioned text and retrieves it with source citations (1.2469ms)
+✔ P41 excludes revoked, stale and foreign-tenant knowledge and never treats missing evidence as verified (0.5486ms)
+✔ P42 registers a consented user asset and creates a provenance-bound crop without changing the original (4.5411ms)
+✔ P42 rejects invalid media, missing consent/license and unauthorized crop bounds (0.7436ms)
+✔ P43 builds a traceable short-video reference with ordered frames and hypotheses (2.4891ms)
+✔ P43 rejects oversized or unordered references and does not infer backend access from video (0.6492ms)
+✔ P44 catalog creates real institutional, CRUD and calendar templates with setup checklist (1.73ms)
+✔ P44 rejects incompatible dependencies or unconfirmed destination before reuse and supports explicit rollback (1.4348ms)
+✔ P44 isolates workspace design tokens and requires server-side design permission (0.4856ms)
+✔ P45 test-mode app checkout reconciles idempotently and records consented app analytics (1.4817ms)
+✔ P45 rejects forged or repeated webhook, foreign app events, unauthorized email and unconsented analytics (0.8782ms)
+✔ P45 provides app SEO metadata and rejects unsafe origins or paths (0.4164ms)
+✔ P46 records core journey parity with revision and artifact traceability (1.0018ms)
+✔ P47 blocks release on unresolved critical/high findings and preserves measured recovery data (0.3243ms)
+✔ P48 creates a release candidate with rollback, SBOM and optional extras disclosed (0.6485ms)
+✔ P49 records every assessed capability with evidence or explicit blocker and keeps release honest (1.0973ms)
+✔ P49 rejects missing evidence, hidden gaps and blocked records without blocker code (0.563ms)
+✔ P50 allows an exact reviewed immutable permissive artifact (3.9449ms)
+✔ P50 denies changed revision, restricted path or missing license evidence (1.4751ms)
+✔ P51 invalidates stale requirement evidence and traces only approved workspace revisions (1.2843ms)
+✔ P52 selects only current tenant revision files within budget and reports omissions (0.4856ms)
+✔ P53 approves only reviewed skills, scopes memory by project and denies shell hooks (0.5083ms)
+✔ P55 external session disconnects and resumes under same run without mutating approved version (0.9379ms)
+✔ P55 rejects foreign, late, out-of-order and over-privileged harness events (0.6167ms)
+✔ P56 schedules dependent read-only tasks under one shared reservation and validates handoffs (1.0785ms)
+✔ P56 rejects cycles, child budget overflow, stale lease and concurrent draft writers (0.77ms)
+✔ P57 ties a decision claim to a versioned source and preserves a digest (1.3553ms)
+✔ P57 marks stale/revoked/unsupported sources unknown and rejects prompt injection (0.6214ms)
+✔ P58 registers a licensed component and creates a localized token-compatible visual patch (1.1272ms)
+✔ P58 rejects unbound tokens, props outside schema and arbitrary visual code (0.7351ms)
+✔ P59 compiles an approved business scenario and replays only as diagnosis on test data (1.3823ms)
+✔ P59 rejects changed assertions, production effects, foreign workspace and stale approval (0.6275ms)
+✔ P60 binds direct/gateway routing to the same requested model and tenant-scoped cache key (0.9988ms)
+✔ P60 blocks local-only cloud egress, cross-tenant cache/usage and insufficient preflight resources (0.6338ms)
+✔ P61 replays an ordered mission ledger with pending approval and cost state (1.1567ms)
+✔ P61 rejects duplicate/out-of-order/foreign room events and does not fabricate progress (0.6536ms)
+✔ P62 activates an approved operation pack as a deduplicated draft without external effect (1.1555ms)
+✔ P62 rejects expired, foreign, over-budget, unapproved and kill-switched operations (0.3171ms)
+✔ P63 starts a bounded consented session and performs scoped human handoff (0.8761ms)
+✔ P63 blocks no-consent/provider-mismatch cases and deduplicates callbacks (0.6411ms)
+✔ P64 creates an identifiable native/web plan with API auth contract and no bundled secrets (1.0678ms)
+✔ P64 rejects insecure origin, privileged device permissions and unsafe native offline plan (0.5859ms)
+✔ P65 creates a release-bound draft deliverable with licensed asset provenance (1.3719ms)
+✔ P65 blocks unverified public claims, unlicensed assets, secrets and invalid release binding (0.799ms)
+✔ P66 installs an admitted extension into quarantine then activates and disables it (1.1503ms)
+✔ P66 rejects tampered source, hidden privileged permission and unreviewed admission (0.6479ms)
+✔ P67 admits a fully authorized isolated experiment with reproducible manifest digest (1.0338ms)
+✔ P67 remains blocked without authorized hardware, dataset or budget and never claims optimization (0.5574ms)
+ℹ tests 131
+ℹ suites 0
+ℹ pass 131
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11129.5437
+✔ P00-A: complete gates and actual log hashes pass (29.8639ms)
+✔ P00-B: outer process success cannot mask a real failed child (155.9174ms)
+✔ P00: missing and duplicate gates fail closed (34.644ms)
+✔ P00: timeout and lost exit code are failures (36.571ms)
+✔ P00: changed or missing logs invalidate evidence (36.4512ms)
+✔ P00: evidence from another commit cannot certify the head (34.5147ms)
+✔ P00: malformed manifests and escaping paths are rejected (51.7287ms)
+✔ P00: CLI returns failure despite a declared allPassed flag (97.1048ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 484.1506
+
+> open-lovable@0.1.0 build
+> next build && npm run build:worker
+
+   ▲ Next.js 15.5.26
+   - Experiments (use with caution):
+     · middlewareClientMaxBodySize: "20mb"
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 8.1s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/46) ...
+   Generating static pages (11/46) 
+   Generating static pages (22/46) 
+   Generating static pages (34/46) 
+ ✓ Generating static pages (46/46)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                 Size  First Load JS
+┌ ○ /                                    13.6 kB         124 kB
+├ ○ /_not-found                             1 kB         103 kB
+├ ƒ /api/ai-model-test                     238 B         103 kB
+├ ƒ /api/ai-models                         238 B         103 kB
+├ ƒ /api/analyze-edit-intent               238 B         103 kB
+├ ƒ /api/auth                              238 B         103 kB
+├ ƒ /api/check-vite-errors                 238 B         103 kB
+├ ƒ /api/clear-vite-errors-cache           238 B         103 kB
+├ ƒ /api/connectors                        238 B         103 kB
+├ ƒ /api/conversation-state                238 B         103 kB
+├ ƒ /api/create-ai-sandbox                 238 B         103 kB
+├ ƒ /api/create-ai-sandbox-v2              238 B         103 kB
+├ ƒ /api/create-zip                        238 B         103 kB
+├ ƒ /api/extract-brand-styles              238 B         103 kB
+├ ƒ /api/generate-ai-code-stream           238 B         103 kB
+├ ƒ /api/get-sandbox-files                 238 B         103 kB
+├ ƒ /api/health                            238 B         103 kB
+├ ƒ /api/integrations                      238 B         103 kB
+├ ƒ /api/kill-sandbox                      238 B         103 kB
+├ ƒ /api/monitor-vite-logs                 238 B         103 kB
+├ ƒ /api/project-images                    238 B         103 kB
+├ ƒ /api/projects                          238 B         103 kB
+├ ƒ /api/provider-settings                 238 B         103 kB
+├ ƒ /api/ready                             238 B         103 kB
+├ ƒ /api/report-vite-error                 238 B         103 kB
+├ ƒ /api/restart-vite                      238 B         103 kB
+├ ƒ /api/sandbox-logs                      238 B         103 kB
+├ ƒ /api/sandbox-status                    238 B         103 kB
+├ ƒ /api/scrape-screenshot                 238 B         103 kB
+├ ƒ /api/scrape-url-enhanced               238 B         103 kB
+├ ƒ /api/scrape-website                    238 B         103 kB
+├ ƒ /api/search                            238 B         103 kB
+├ ƒ /api/v1/backends                       238 B         103 kB
+├ ƒ /api/v1/projects                       238 B         103 kB
+├ ƒ /api/v1/runs                           238 B         103 kB
+├ ƒ /api/v1/runs/[runId]                   238 B         103 kB
+├ ƒ /api/v1/runs/[runId]/accept            238 B         103 kB
+├ ƒ /api/v1/runs/[runId]/approval          238 B         103 kB
+├ ƒ /api/v1/runs/[runId]/cancel            238 B         103 kB
+├ ƒ /api/v1/runs/[runId]/events            238 B         103 kB
+├ ƒ /api/v1/runs/[runId]/export            238 B         103 kB
+├ ƒ /api/webhooks/github                   238 B         103 kB
+├ ƒ /api/workspaces                        238 B         103 kB
+├ ○ /auth/confirm                        2.32 kB         108 kB
+├ ○ /clone                                163 kB         275 kB
+├ ○ /icon.svg                                0 B            0 B
+├ ○ /integrations                        4.81 kB         115 kB
+├ ○ /invite                              2.97 kB         109 kB
+├ ○ /login                               2.14 kB         108 kB
+├ ƒ /p/[projectId]                         238 B         103 kB
+├ ○ /projects                            5.55 kB         116 kB
+├ ƒ /projects/[id]                       41.5 kB         153 kB
+├ ○ /settings                              238 B         103 kB
+├ ○ /settings/ai                         9.36 kB         120 kB
+├ ○ /settings/connectors                 3.28 kB         114 kB
+├ ○ /settings/data                       2.14 kB         113 kB
+├ ○ /settings/general                    1.79 kB         112 kB
+├ ○ /settings/integrations               2.94 kB         113 kB
+├ ○ /settings/knowledge                  2.52 kB         113 kB
+├ ○ /settings/preferences                2.33 kB         113 kB
+├ ○ /settings/security                   2.13 kB         113 kB
+├ ○ /settings/templates                   2.4 kB         113 kB
+├ ○ /settings/usage                      2.57 kB         113 kB
+├ ○ /templates                           3.77 kB         114 kB
+└ ○ /workspaces                           4.6 kB         110 kB
++ First Load JS shared by all             102 kB
+  ├ chunks/1255-0046eeb68b7d2d4d.js      46.1 kB
+  ├ chunks/4bd1b696-100b9d70ed4e49c1.js  54.2 kB
+  └ other shared chunks (total)          2.17 kB
+
+
+ƒ Middleware                             34.7 kB
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+
+> open-lovable@0.1.0 build:worker
+> node scripts/build-worker.mjs
+
+
+  .open-lovable-build\agent-worker.cjs  235.1kb
+
+Done in 35ms
+EXIT_CODE=0

@@ -1,0 +1,5 @@
+COMMAND: node scripts/spikes/f0-06-control-probe.mjs
+BRANCH: argon/f0-06-cli-protocol
+SOURCE_HEAD: 14e944d
+RESULT: EXIT_CODE=0; initialize=true; threadStart=true; invalidInterruptErrorCode=-32600; processExitObserved=true; processExit.signal=SIGTERM; no inference started.
+LIMIT: streaming, active-turn cancellation, resumption, MCP authentication and native-action policy remain NOT_TESTED.

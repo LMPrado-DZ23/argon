@@ -1,0 +1,58 @@
+{
+  "item": "F0-06",
+  "titulo": "Spike do protocolo CLI Codex app-server",
+  "status": "PARTIAL",
+  "data": "2026-12-12T20:56:00-03:00",
+  "comandos": [
+    {
+      "comando": "codex --version",
+      "exit_code": 0,
+      "saida": "codex-cli 0.172.0"
+    },
+    {
+      "comando": "codex app-server generate-json-schema --experimental --out argon/docs/goal/evidence/F0-06-codex-schema",
+      "exit_code": 0,
+      "saida": "schema bundle gerado; 483 arquivos JSON, 5073213 bytes"
+    },
+    {
+      "comando": "node -e (spawn codex app-server --listen stdio://; enviar initialize JSON-RPC; timeout 6s)",
+      "exit_code": 0,
+      "saida": "resposta JSON-RPC recebida; id=1; resultKeys=codexHome,platformFamily,platformOs,userAgent; stderr apenas warning de conexao encerrada"
+    }
+  ],
+  "artefatos": [
+    "argon/docs/goal/evidence/F0-06-codex-schema/",
+    "argon/docs/goal/evidence/F0-06.json",
+    "argon/docs/goal/checkpoints/F0-06.json"
+  ],
+  "resultado": {
+    "schema_gerado": "PASS",
+    "handshake_initialize": "PASS",
+    "versao_documentada_no_plano": "DIVERGENTE: plano historico cita 0.169.0; codex --version retornou 0.172.0; app-server anunciou Codex Desktop/0.177.0-alpha.2.1",
+    "streaming": "NOT_TESTED",
+    "cancelamento_turn_interrupt": "NOT_TESTED",
+    "retomada_thread": "NOT_TESTED",
+    "MCP_ARGON_autenticado": "NOT_TESTED",
+    "acoes_nativas_0_em_30": "NOT_TESTED",
+    "nativeToolsDisableable": "UNPROVEN",
+    "auth": "nao iniciada"
+  },
+  "nao_provado": [
+    "primeiro delta <= 2 s p95 em 5 medicoes",
+    "turn/interrupt sem novos itens em 500 ms e killTree <= 2 s",
+    "retomada por thread apos reinicio",
+    "endpoint MCP do ARGON com 401, recusa de Origin e fechamento pos-execucao",
+    "30 pedidos de acao nativa sem execucao",
+    "logout simulado vira AUTH_REQUIRED",
+    "integracao com runner/sandbox do ARGON",
+    "licenca/termos de distribuicao do CLI"
+  ],
+  "bloqueios": [
+    "streaming/turn-start exigiriam iniciar uma tarefa do provedor; nao executado para nao iniciar auth nem usar credencial",
+    "versao instalada difere da versao historica fixada no ADR-003"
+  ],
+  "autor": "self-verified",
+  "followup": {"status": "PASS", "command": "node scripts/spikes/f0-06-control-probe.mjs", "result": "initialize=true; thread/start efêmero=true; threadId retornado; turn/interrupt inválido respondeu erro JSON-RPC -32600; nenhuma inferência foi iniciada", "saved_output": "argon/docs/goal/evidence/F0-06-control-probe.log", "userAgent": "Codex Desktop/0.177.0-alpha.2.1"},
+  "source_commit": "argon/f0-06-cli-protocol@14e944d",
+  "current_recheck": "argon/docs/goal/evidence/F0-06-control-probe-recheck.log"
+}

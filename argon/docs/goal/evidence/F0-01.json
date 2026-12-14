@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "item": "F0.1",
+  "title": "Conciliação dos ADRs",
+  "status": "PASS",
+  "closure": "self-verified",
+  "date": "2026-12-12",
+  "repository": "C:\\Users\\lmpra\\Documents\\Codex\\Argon-Open-Lovable\\argon",
+  "branch": "argon/f0",
+  "head_before_item": "4c51a85105f3348cfe641c377fbbb368093e6424",
+  "base_reference": "e50c9b3",
+  "review": {
+    "independent_initial": "P2 documental; sem P0/P1",
+    "independent_followup": "PASS; sem P0/P1/P2",
+    "reviewer": "outro agente; somente leitura",
+    "accepted_after_review": true
+  },
+  "checks": [
+    { "command": "git diff --check", "result": "exit 0; avisos apenas de normalização LF/CRLF" },
+    { "command": "Select-String nos seis ADRs por Status ACEITO", "result": "6 ocorrências; ADR-000 e ADR-001..005 em ACEITO v2" },
+    { "command": "rg -n '^\\| (C-|D-|C-Ob|C-§)' docs/adr/CONCILIACAO.md", "result": "59 linhas de rastreio" },
+    { "command": "rg -n '^## §2|^## §5|^### D10|^### D8' docs/adr", "result": "rótulos REUSA/ADAPTA/SUBSTITUI/NOVO presentes nos quatro pontos corrigidos" },
+    { "command": "rg -n -i segredo/chave/senha em docs/adr e docs/goal", "result": "nenhum valor de segredo; apenas vocabulário documental" },
+    { "command": "rg --files docs/adr docs/goal por extensões de lixo", "result": "nenhum log, temporário, backup ou binário" }
+  ],
+  "not_tested": ["F0.2–F0.7 ainda não executados", "F0.8 ainda não executado", "npm run check do fork não é critério de F0.1 documental"],
+  "next": "Abrir F0.2–F0.7 em branches/worktrees argon/f0-<item>; manter G1 PENDING até evidências e F0.8."
+}

@@ -1,0 +1,5 @@
+COMMAND: npm run check
+BRANCH: argon/f0-02-electron
+SOURCE_HEAD: 558180d
+RESULT: EXIT 0; admission PASS; lint PASS; typecheck PASS; test suite PASS; roadmap PASS; MJS gate PASS; Next.js production build PASS; worker build PASS.
+LIMIT: M5 smoke is recorded separately; provider/sandbox real, WebContentsView/CDP, portability and product integration remain NOT_PROVEN.

@@ -1,0 +1,5 @@
+COMMAND: npm run check
+BRANCH: argon/f0-08-dependency-security
+SOURCE_HEAD: af4b9bd
+RESULT: EXIT 0; admission/lint/typecheck/tests/roadmap/MJS/Next.js production build/worker build PASS.
+LIMIT: remote CI, Electron/native ABI, provider/license matrices and production authentication remain NOT_VERIFIED.

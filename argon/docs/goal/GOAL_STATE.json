@@ -6,17 +6,24 @@
  "authorization": {
   "granted": true,
   "required": "mensagem propria, explicita e posterior do proprietario",
-  "granted_at": "2026-12-10T11:48:16-03:00",
+  "granted_at": "2026-12-13T00:00:00-03:00",
   "granted_by": "proprietario (Leandro Prado)",
-  "origin": "chat Claude Code, 2026-12-10: resposta 'Sim, autorizo a F0' a pergunta 'Voce autoriza iniciar o desenvolvimento do ARGON a partir da F0, com gasto novo limitado a R$ 0?' — posterior ao Goal Mestre de Transferencia",
-  "scope": "F0 (decisoes e provas de risco). Fases seguintes: conforme D-08/D-18.",
-  "status": "CONCEDIDA"
+  "origin": "mensagem do proprietário recebida em 2026-12-13: autorização de continuidade integral do Goal Master",
+  "scope": "F0 até fechar o gate G1; F1 e fases posteriores exigem autorização adicional explícita do proprietário",
+  "status": "CONCEDIDA_F0_ATÉ_G1"
  },
  "spend_limits": {
   "MAX_NEW_SPEND_BRL": 0,
   "ALLOW_NEW_SUBSCRIPTIONS": false,
   "ALLOW_PAID_API_FALLBACK": false,
-  "ALLOW_UNAPPROVED_INFRA_COST": false
+  "ALLOW_UNAPPROVED_INFRA_COST": false,
+  "ALLOW_FREE_DEPENDENCY_INSTALLATION": true,
+  "ALLOW_LOCAL_DEVELOPMENT": true,
+  "ALLOW_ALL_PLANNED_PHASES": false,
+  "ALLOW_REQUIRED_TECHNICAL_SPIKES": true,
+  "ALLOW_PRODUCTION_DEPLOY": false,
+  "ALLOW_UNAPPROVED_REMOTE_PUSH": false,
+  "ALLOW_DESTRUCTIVE_OPERATIONS": false
  },
  "repository": {
   "url": "https://github.com/LMPrado-DZ23/argon",
@@ -30,8 +37,19 @@
  "phase_started": true,
  "gate": null,
  "gate_state": "PENDING",
- "revision": 6,
- "updated_at": "2026-12-10T11:48:16-03:00",
+ "revision": 7,
+ "updated_at": "2026-12-14T00:20:23-03:00",
+ "f0_1": { "status": "ACCEPTED_DOCUMENTARY_RUNTIME_PROOFS_PENDING", "closure": "documentary acceptance after independent review; runtime proofs remain pending", "evidence": "argon/docs/goal/evidence/F0-01.json", "checkpoint": "argon/docs/goal/checkpoints/F0-01.json", "source_commit": "argon/f0-01-adr-reconciliation@a9d134b" },
+ "f0_product_removal": { "status": "PARTIAL", "closure": "legacy execution/install routes removed; local product gate npm run check PASS at PR15 HEAD; remote CI remains green; E2E not run", "evidence": "argon/docs/goal/evidence/F0-PRODUCT-REMOVAL.json", "check_evidence": "argon/docs/goal/evidence/F0-PR15-LOCAL-CHECK-2026-12-14.log", "checkpoint": "argon/docs/goal/checkpoints/F0-PRODUCT-REMOVAL.json", "source_commit": "argon/f0-continuation@908d012 (functional product changes remain on earlier published history)" },
+ "f0_2": { "status": "PARTIAL", "closure": "20-cycle Electron/Vite fixture and deterministic retry PASS; provider/sandbox, product preview integration and full process-tree gaps remain", "evidence": "argon/docs/goal/evidence/F0-02.json", "checkpoint": "argon/docs/goal/checkpoints/F0-02.json", "source_commit": "argon/f0-02-electron@b8626fe" },
+ "f0_3": { "status": "PARTIAL", "closure": "Windows C: native recheck PASS; D:, cross-platform matrix and product-writer integration remain NOT_TESTED", "evidence": "argon/docs/goal/evidence/F0-03.json", "checkpoint": "argon/docs/goal/checkpoints/F0-03.json", "source_commit": "argon/f0-03-path-jail@281b47c" },
+ "f0_4": { "status": "PARTIAL", "closure": "journal 15/15; better-sqlite3 Electron smoke PASS 20/20 in default and --no-sandbox after stdout/stream lifecycle fence; PR17 remote head 11a4da9 confirmed with CI PASS; rebuild/ABI, full corpus/environment matrix and product integration remain NOT_TESTED", "evidence": "argon/docs/goal/evidence/F0-04.json", "checkpoint": "argon/docs/goal/checkpoints/F0-04.json", "source_commit": "argon/f0-04-sqlite@11a4da9 (PR17 remote head confirmed; OPEN/DRAFT)" },
+ "f0_5": { "status": "PARTIAL", "closure": "pinned Docker boundary limited PASS; host Job Object kill-on-close PASS_LIMITED; AppContainer, N4/N8/N9 and product runner integration remain NOT_TESTED", "evidence": "argon/docs/goal/evidence/F0-05.json", "checkpoint": "argon/docs/goal/checkpoints/F0-05.json", "source_commit": "argon/f0-05-isolation@c8ec42b (local only)" },
+ "f0_6": { "status": "PARTIAL", "closure": "control plane PASS_LIMITED_WITH_RESOLUTION; unauthenticated turn gate PASS_LIMITED_HEURISTIC; child-process credential/provider absence, streaming, active-turn cancellation, resumption, MCP authentication and native-action policy remain NOT_VERIFIED/NOT_TESTED", "evidence": "argon/docs/goal/evidence/F0-06.json", "checkpoint": "argon/docs/goal/checkpoints/F0-06.json", "source_commit": "argon/f0-06-cli-protocol@66e6843 (local only)", "auth_gate_review": "argon/docs/goal/evidence/F0-06-AUTH-GATE-INDEPENDENT-REVIEW-2026-12-14.md" },
+ "f0_7": { "status": "PARTIAL", "closure": "1000-repeat deterministic synthetic campaign PASS_LIMITED_SYNTHETIC; real Electron IPC/event bus/RSS/provider/HMR/preview/disk and competitive baseline remain NOT_TESTED", "evidence": "argon/docs/goal/evidence/F0-07.json", "checkpoint": "argon/docs/goal/checkpoints/F0-07.json", "source_commit": "argon/f0-07-benchmark@1f9483d (local only)" },
+ "f0_8": { "status": "PARTIAL", "closure": "npm ci PASS; production audit remains 5 vulnerabilities (0 critical, 2 high, 3 moderate); Electron/ABI, provider/license matrices and production authentication remain NOT_VERIFIED/BLOCKED", "evidence": "argon/docs/goal/evidence/F0-08.json", "checkpoint": "argon/docs/goal/checkpoints/F0-08.json", "source_commit": "argon/f0-08-revalidation@204b490 (local only)" },
+ "g1_review": { "status": "G1_NOT_READY_BLOCKED", "evidence": "argon/docs/goal/evidence/F0-CONSOLIDATED-INDEPENDENT-REVIEW-2026-12-14.md", "current_audit": "argon/docs/goal/evidence/F0-G1-CURRENT-AUDIT-2026-12-13.json", "remote_ci": "argon/docs/goal/evidence/F0-PR15-REMOTE-CI-49210846545-2026-12-14.log", "reviewed_head": "PR15 7ab560d; PR16 b8626fe; PR17 11a4da9; local-only F0.3 281b47c/F0.5 c8ec42b/F0.6 87d6a6f/F0.7 1f9483d/F0.8 204b490", "verdict": "CI remoto verde no PR15; consolidação independente encontrou F0.2-F0.8 PARTIAL com proveniência divergente e lacunas técnicas; G1 permanece NOT_READY/BLOCKED" },
+ "continuation": { "status": "AUTHORIZED_F0_ONLY", "evidence": "argon/docs/goal/evidence/AUTHORIZATION-CONTINUITY-2026-12-13.md", "branch": "argon/f0-continuation", "next_phase_requires_owner_authorization": true, "publish_requires_green_remote_ci": true },
  "counters": {
   "planning_pct": 100,
   "implementation_pct": 0,

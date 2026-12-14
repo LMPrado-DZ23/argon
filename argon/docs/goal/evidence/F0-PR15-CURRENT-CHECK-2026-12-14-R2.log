@@ -1,0 +1,17 @@
+F0 PR15 current publication check — 2026-12-14T02:38:00Z
+
+COMMAND: gh pr view 15 --repo LMPrado-DZ23/argon --json number,headRefOid,headRefName,baseRefName,state,isDraft
+OUTPUT: {"baseRefName":"argon/dev","headRefName":"argon/f0-continuation","headRefOid":"2fee584c7b959d142f7b487d1adc53635b705e94","isDraft":true,"number":15,"state":"OPEN"}
+EXIT: 0
+
+COMMAND: gh pr checks 15 --repo LMPrado-DZ23/argon
+OUTPUT:
+auth-server-contracts pass (run 49201019085)
+portability (macos-latest) pass (run 49201019085)
+portability (windows-latest) pass (run 49201019085)
+postgres-contracts pass (run 49201019085)
+verify pass (run 49201019085)
+EXIT: 0
+
+RESULT: current published PR head confirmed; all required checks PASS; PR remains OPEN/DRAFT; no merge performed.
+CLASSIFICATION: PASS_REMOTE_CI; G1 remains NOT_READY because technical proof scope exceeds CI.

@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-13",
+  "purpose": "reproducible local publication inventory; not a push or merge authorization",
+  "remote": {
+    "repository": "LMPrado-DZ23/argon",
+    "base": "argon/dev",
+    "push_performed": false,
+    "merge_performed": false,
+    "existing_prs_are_stale": true,
+    "existing_prs": {
+      "15": { "head": "b138491c4669a1dbd00d5d102e0952d031a7ad2b", "ci": "FAILURE" },
+      "16": { "head": "b440dba78fba6a9c4db203aa47f7caab5bce709c", "ci": "FAILURE" },
+      "17": { "head": "a0696332962fdca427accbb6990ca0941102b3eb", "ci": "FAILURE" }
+    }
+  },
+  "local_candidates": [
+    {
+      "branch": "argon/f0-02-electron",
+      "head": "1e29c0dea35ff660da04974d9c4971f48e5ff268",
+      "worktree_clean": true,
+      "check": "npm run check",
+      "check_result": "EXIT 0; current HEAD admission/lint/typecheck/tests/roadmap/MJS/Next.js/worker checks PASS; 283 main tests, 131 roadmap, 8 MJS; npm audit found 0 vulnerabilities; Electron first paint and M5 graceful+pre-handshake+crash smoke PASS",
+      "source_code_commit": "b595dff",
+      "promotion": "PARTIAL; local remediation verified at 1e29c0d but independent review and remote CI for this exact candidate remain pending; first paint, synthetic HMR, real diagnostic probe, and Windows graceful+pre-handshake+crash cleanup independently reviewed; provider sandbox, spontaneous fork failure, portability, functional IPC and WebContentsView integration remain"
+    },
+    {
+      "branch": "argon/f0-03-path-jail",
+      "head": "e3561b5c53bb896fafb1c38cf1a1c099a5754be5",
+      "worktree_clean": true,
+      "check": "native path-jail recheck",
+      "check_result": "C: safe_open=10000/10000; hardlink_rejected=10000/10000; escape_rejected=10000/10000; lexical TOCTOU risk reproduced; D: unavailable",
+      "source_code_commit": "e3561b5",
+      "promotion": "PARTIAL; D:, cross-platform matrix and product-writer integration remain NOT_TESTED"
+    },
+    {
+      "branch": "argon/f0-04-sqlite",
+      "head": "14552398ee95604c894849f8ec34479cd433865d",
+      "worktree_clean": true,
+      "check": "npm run check",
+      "check_result": "checkpoint journal 15/15 PASS; node:sqlite and better-sqlite3 Electron 45.7.0 durable=true exit=0",
+      "source_code_commit": "1455239",
+      "promotion": "PARTIAL; rebuild/ABI, corpus and failure-matrix gaps remain"
+    },
+    {
+      "branch": "argon/f0-05-isolation",
+      "head": "454c2813a58888cfa431c21914f7d6ada20e75a0",
+      "worktree_clean": true,
+      "check": "pinned Docker isolation recheck",
+      "check_result": "EXIT 0; outside read/write ENOENT; project write PASS; network none blocked; secret absent",
+      "source_code_commit": "454c281",
+      "promotion": "PARTIAL; AppContainer, N4/N6/N8/N9 and product runner integration remain NOT_TESTED"
+    },
+    {
+      "branch": "argon/f0-06-cli-protocol",
+      "head": "14e944d55951f12b896c869da219e55021e2b783",
+      "worktree_clean": true,
+      "check": "local Codex app-server control probe",
+      "check_result": "EXIT 0; initialize/thread-start PASS; invalid interrupt -32600; process exit observed",
+      "source_code_commit": "14e944d",
+      "promotion": "PARTIAL; streaming, active-turn cancellation, resumption, MCP auth and native-action policy remain NOT_TESTED"
+    },
+    {
+      "branch": "argon/f0-07-benchmark",
+      "head": "47e5340166055934573f3527e88631f69cb55018",
+      "worktree_clean": true,
+      "check": "node argon/spikes/f0-07-benchmark/run.mjs",
+      "check_result": "EXIT 0; repeats=5; synthetic rpc/replay/supervisor p95 within recorded targets",
+      "source_code_commit": "47e5340",
+      "promotion": "PARTIAL; real Electron IPC/event bus/RSS/provider/HMR/preview/disk and competitive baseline remain NOT_TESTED"
+    },
+    {
+      "branch": "argon/f0-08-dependency-security",
+      "head": "af4b9bdd5d237f45da20caf69287e8e5b92210e9",
+      "worktree_clean": true,
+      "check": "npm audit --audit-level=low; npm run check",
+      "check_result": "both EXIT 0; audit found 0 vulnerabilities; local checks and builds PASS",
+      "source_code_commit": "af4b9bd",
+      "promotion": "PARTIAL; Electron/ABI, remote CI, provider/license matrices and production authentication remain NOT_VERIFIED"
+    },
+    {
+      "branch": "argon/f0-product-removal",
+      "head": "a2dcd37658429df08df6161a1e6439773e9bced7",
+      "worktree_clean": true,
+      "check": "npm run check",
+      "check_result": "EXIT 0; product-removal evidence records 271 tests, 131 roadmap, 8 MJS, Next.js build and worker build PASS",
+      "promotion": "PASS locally; remote publication still pending"
+    }
+  ],
+  "gate": "G1 remains BLOCKED/PARTIAL; independent review and remote CI on exact published heads are still required"
+}

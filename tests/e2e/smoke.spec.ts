@@ -44,22 +44,3 @@ for(const [name,width,height] of [['desktop',1440,900],['tablet',820,1180],['mob
     expect(crashes).toEqual([]);
   });
 }
-
-test('unauthenticated API calls are rejected by the running server',async()=>{
-  // Native fetch has no Playwright project httpCredentials to inherit.
-  const result=await fetch('http://127.0.0.1:3100/api/run-command-v2',{
-    method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({command:'pwd'}),
-  });
-  expect(result.status).toBe(401);
-  expect(result.headers.get('www-authenticate')).toContain('Basic');
-});
-
-test('authenticated invalid commands, missing runtime and cross-origin calls do not fake success',async({request})=>{
-  const invalid=await request.post('/api/run-command-v2',{data:{command:42}});
-  expect(invalid.status()).toBe(400);
-  const health=await request.get('/api/check-vite-errors');
-  expect(health.status()).toBe(409);
-  expect((await health.json()).hasErrors).toBeNull();
-  const blocked=await request.post('/api/run-command-v2',{headers:{origin:'https://attacker.example'},data:{command:'pwd'}});
-  expect(blocked.status()).toBe(403);
-});

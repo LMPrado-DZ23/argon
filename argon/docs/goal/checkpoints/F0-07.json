@@ -1,0 +1,37 @@
+{
+  "fase": "F0",
+  "item": "F0-07",
+  "status": "PARTIAL",
+  "data": "2026-12-13T00:57:53.708Z",
+  "objetivo": "Medir workloads mínimos do contrato de benchmark com 5 amostras, mediana e p95.",
+  "feito": "Harness determinístico executado com RPC, deltas, replay, supervisor, cenário combinado e amostra RSS do próprio processo.",
+  "evidencia": "argon/docs/goal/evidence/F0-07.json",
+  "isolamento": {
+    "processo": "in-process synthetic only",
+    "filesystem": "repo-local artifacts only",
+    "rede": "not used",
+    "credencial": "not used",
+    "perfil": "not applicable"
+  },
+  "nao_provado": [
+    "Electron 45 renderer→main→core→renderer real IPC",
+    "200 deltas/s over the real event bus and renderer",
+    "main+shell+core+agent-host+runner RSS <= 450 MB",
+    "Ollama token count equal to canonical log in 5/5 turns",
+    "provider latency, HMR, preview paint, disk/SQLite, and concurrent external processes",
+    "competitive comparison or Nexus baseline"
+  ],
+  "riscos": [
+    "p95 com n=5 é smoke/provisório e usa o máximo da amostra.",
+    "O cenário combinado não representa o core real nem prova ausência de bloqueio do event loop."
+  ],
+  "decisoes": [
+    "Não instalar dependências nem usar provider pago; manter medições sintéticas explicitamente separadas de metas de produto."
+  ],
+  "bloqueios": [
+    "Integração real depende de runtime/processos ainda não implementados."
+  ],
+  "proximo": "F0.8 após revisão dos spikes F0.2–F0.7; G1 permanece PENDING.",
+  "source_commit": "argon/f0-07-benchmark@47e5340",
+  "current_recheck": "argon/docs/goal/evidence/F0-07-RECHECK-CURRENT-2026-12-13.log"
+}
