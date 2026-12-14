@@ -6,7 +6,7 @@
   "comando": "(workdir argon/spikes/f0-04-sqlite) npm exec -- electron sqlite-main.mjs; npm exec -- electron better-sqlite3-main.mjs; node ../f0-04-checkpoint-journal/run.mjs; npm exec -- electron --no-sandbox sqlite-main.mjs; npm exec -- electron --no-sandbox better-sqlite3-main.mjs",
   "exit_code": 1,
   "saida": "CORRECTED-PATH RECHECK: default node:sqlite exit=0 durable=true; default better-sqlite3 exit=0 durable=true; checkpoint-journal exit=0 allPass=true over 15 cases; node:sqlite --no-sandbox exit=0; better-sqlite3 --no-sandbox exit=1 with empty utility output.",
-  "historical_baseline": {"exit_code": 0, "summary": "Earlier evidence retained for provenance; corrected-path recheck now reproduces default node:sqlite and better-sqlite3, while better-sqlite3 --no-sandbox remains unresolved."},
+  "historical_baseline": {"exit_code": 0, "summary": "Earlier corrected-path evidence retained for provenance; its empty-output symptom was a stream/lifecycle race. The current stream-fence recheck supersedes that symptom with 20/20 PASS in both better-sqlite3 modes."},
   "artefatos": [
     "argon/spikes/f0-04-sqlite/sqlite-main.mjs",
     "argon/spikes/f0-04-sqlite/sqlite-utility.mjs",

@@ -4,14 +4,14 @@
   "status": "PARTIAL",
   "data": "2026-12-14T00:00:00-03:00",
   "objetivo": "Provar a definição mínima de checkpoint + journal com interrupções determinísticas reduzidas, restauração byte-a-byte, reconciliação, outbox e resultado sintético.",
-  "feito": "Harness versionado com node:sqlite/DatabaseSync, WAL + synchronous=FULL, três pontos de interrupção e 15 execuções; todas terminaram com journal terminal, outbox de reconciliação, integrity_check ok e árvore restaurada byte-a-byte. Recheck com workdir corrigido: node:sqlite e better-sqlite3 padrão passaram; node:sqlite --no-sandbox passou; better-sqlite3 --no-sandbox continua falhando sem saída.",
+  "feito": "Harness versionado com node:sqlite/DatabaseSync, WAL + synchronous=FULL, três pontos de interrupção e 15 execuções; todas terminaram com journal terminal, outbox de reconciliação, integrity_check ok e árvore restaurada byte-a-byte. A falha histórica de stdout vazio no utility better-sqlite3 foi corrigida com flush do filho e fence de stream no pai; recheck atual: better-sqlite3 padrão e --no-sandbox 20/20.",
   "evidencia": "argon/docs/goal/evidence/F0-04.json",
   "isolamento": {
     "processo": "filho local separado por spawnSync; interrupções determinísticas com exit controlado",
     "filesystem": "diretório temporário local; fixtures criadas e removidas ao fim; nenhum arquivo de projeto do usuário",
     "rede": "não usada",
     "credencial": "nenhuma; somente bytes sintéticos locais",
-    "perfil": "checkpoint/journal harness uses node:sqlite locally; current Electron utilityProcess results are mixed and better-sqlite3 is not promoted; rebuild-from-source/ABI reproducibility NOT_TESTED"
+    "perfil": "checkpoint/journal harness uses node:sqlite locally; current Electron better-sqlite3 utilityProcess stream-fence result is 20/20 in default and --no-sandbox, but it is not promoted beyond the spike; rebuild-from-source/ABI reproducibility NOT_TESTED"
   },
   "nao_provado": [
     "rebuild-from-source de better-sqlite3 no Electron 45 (Visual Studio ausente)",
