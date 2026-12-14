@@ -1,0 +1,6 @@
+SOURCE_BRANCH: argon/f0-06-cli-protocol
+SOURCE_COMMIT: 9e71f1b0638279d286345bb0023dfe98b15d3742
+COMMAND: node --check scripts/spikes/f0-06-auth-gate-probe.mjs; node scripts/spikes/f0-06-auth-gate-probe.mjs
+EXIT_CODE: 0
+RESULT: initialize=true; threadStart=true; turnResponseObserved=true; authGateHeuristic=true; authSignalPaths redacted; successCompletionObserved=false; probeDidNotReadCredential=true; providerInvocationNotObserved=true
+LIMITATION: These flags describe probe scope only; child-process credential reads/provider invocation remain NOT_VERIFIED. Streaming, active cancellation, resume, MCP, native actions and runner remain NOT_TESTED.
