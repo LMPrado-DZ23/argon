@@ -19,7 +19,7 @@
       "f0_8": {"branch":"argon/f0-08-revalidation", "head":"7a25eb7", "status":"PARTIAL", "publication":"local only"}
     },
     "remote_prs": {
-      "15": {"head":"2bbfe1dde65ef755d872552de5ce4fd8730b5543", "state":"OPEN", "draft":true, "ci_run":49199302559, "ci":"PASS", "ci_evidence":"argon/docs/goal/evidence/F0-PR15-CURRENT-CHECK-2026-12-14.log"},
+      "15": {"head":"2a4023b028334679ffe820bf848baebc804ee951", "state":"OPEN", "draft":true, "ci_run":49200235659, "ci":"PASS", "ci_evidence":"argon/docs/goal/evidence/F0-PR15-CURRENT-CHECK-2026-12-14-R2.log"},
       "16": {"head":"b8626feb5304e682f3971591e53a05a6562f52b6", "state":"OPEN", "draft":true, "ci_run":49167922163, "ci":"PASS", "ci_evidence":"argon/docs/goal/evidence/F0-PR16-CURRENT-CHECK-2026-12-13.log"},
       "17": {"head":"11a4da92ce97bcacb8389fc95496552e4ab55f93", "state":"OPEN", "draft":true, "ci_run":49195912569, "ci":"PASS", "ci_evidence":"argon/docs/goal/evidence/F0-PR17-CURRENT-CHECK-2026-12-13.log"}
     }

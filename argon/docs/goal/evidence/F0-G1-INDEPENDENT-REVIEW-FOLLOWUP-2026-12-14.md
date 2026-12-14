@@ -1,4 +1,6 @@
-# Revisão independente de reconciliação F0/G1 — follow-up
+# Revisão independente de reconciliação F0/G1 — follow-up histórico
+
+> HISTÓRICO: esta revisão avaliou o estado anterior ao commit `2a4023b`. Não é a revisão final do estado atual.
 
 Revisor: Aristotle (agente independente; sem edição de código)
 Escopo: commit local `a6012bfe8145baa539bf2bddf93ceae34215b4fb`, estado dos PRs publicados e artefatos G1.
