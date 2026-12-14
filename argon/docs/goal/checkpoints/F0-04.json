@@ -41,5 +41,6 @@
   "recheck_evidence": "argon/docs/goal/evidence/F0-04-RECHECK-CORRECT-PATH-2026-12-14.log",
   "diagnostic_evidence": "argon/docs/goal/evidence/F0-04-UTILITY-DIAGNOSTIC-2026-12-13.log",
   "recheck_result": "PASS_LIMITED; stream lifecycle fence reproduced better-sqlite3 durable PASS 20/20 in default and --no-sandbox modes; journal 15/15 remains PASS. Rebuild-from-source and full ADR-005 matrix remain NOT_TESTED; F0.4 remains PARTIAL",
-  "sandbox_compatibility_evidence": "argon/docs/goal/evidence/F0-04-STDOUT-RACE-RECHECK-2026-12-14.log"
+  "sandbox_compatibility_evidence": "argon/docs/goal/evidence/F0-04-STDOUT-RACE-RECHECK-2026-12-14.log",
+  "rebuild_probe": {"status":"NOT_TESTED", "evidence":"argon/docs/goal/evidence/F0-04-REBUILD-TOOLCHAIN-2026-12-14.log", "next":"repeat only with an authorized Electron-compatible C++ toolchain and a command that emits compiler/build output"}
 }

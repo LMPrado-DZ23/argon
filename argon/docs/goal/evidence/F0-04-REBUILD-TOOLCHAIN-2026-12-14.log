@@ -1,0 +1,19 @@
+F0.4 rebuild/ABI probe — 2026-12-14
+
+WORKDIR: argon/spikes/f0-04-sqlite
+PACKAGE: better-sqlite3 13.2.0; Electron 45.7.0
+
+COMMANDS EXECUTED:
+1. Get-Command cl.exe; Get-Command vswhere.exe; Get-Command msbuild.exe; Get-Command python.exe
+2. npm rebuild better-sqlite3 --runtime=electron --target=45.7.0 --build-from-source
+3. npm_config_runtime=electron npm_config_target=45.7.0 npm_config_build_from_source=true npm rebuild better-sqlite3 --foreground-scripts
+
+OBSERVED:
+- Python 3.12 is present.
+- cl.exe, vswhere.exe, msbuild.exe are absent.
+- The first npm command exited 0 but npm 11 reported the flags as unknown CLI config and did not provide compiler output.
+- The second npm command also exited 0 but npm 11 reported the env configs as unknown and did not provide compiler output.
+- The commands were initially run at the worktree root; the corrected probe confirmed the spike package and binding are under argon/spikes/f0-04-sqlite.
+
+RESULT: NOT_TESTED — no reproducible source rebuild or Electron ABI proof. Exit 0 from npm is not accepted as evidence because no compiler/build log was produced.
+DECISION: keep G-D1 NOT_TESTED; do not promote prebuilt smoke to rebuild/ABI PASS.
