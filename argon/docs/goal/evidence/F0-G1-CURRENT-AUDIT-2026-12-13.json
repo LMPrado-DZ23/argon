@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "item": "F0-G1-CURRENT-AUDIT",
-  "date": "2026-12-13T23:20:16-03:00",
+  "date": "2026-12-13T23:30:50-03:00",
   "status": "BLOCKED_PARTIAL",
   "command": "Get-Date; git rev-parse/status for F0 worktrees; gh pr view 15,16,17 --json headRefOid,state,isDraft",
   "result": {
@@ -9,23 +9,23 @@
     "pushes_or_merges_performed_in_this_audit": false,
     "heads": {
       "f0_1": {"branch":"argon/f0-01-adr-reconciliation", "head":"a9d134b", "status":"ACCEPTED_DOCUMENTARY_RUNTIME_PROOFS_PENDING"},
-      "product_removal": {"branch":"argon/f0-continuation", "head":"cd68cf9", "status":"PARTIAL", "remote_ci":"GREEN"},
+      "product_removal": {"branch":"argon/f0-continuation", "head":"2bbfe1d", "status":"PARTIAL", "remote_ci":"GREEN", "publication":"PR15 remote head"},
       "f0_2": {"branch":"argon/f0-02-electron", "head":"b8626fe", "status":"PARTIAL", "publication":"PR16 remote head"},
       "f0_3": {"branch":"argon/f0-03-path-jail", "head":"281b47c", "status":"PARTIAL", "publication":"local only"},
-      "f0_4": {"branch":"argon/f0-04-sqlite", "head":"11a4da9", "status":"PARTIAL", "publication":"local commit; PR17 remote head is b8626fe"},
+      "f0_4": {"branch":"argon/f0-04-sqlite", "head":"11a4da9", "status":"PARTIAL", "publication":"PR17 remote head"},
       "f0_5": {"branch":"argon/f0-05-isolation", "head":"7803f8d", "status":"PARTIAL", "publication":"local only; N6 host Job Object PASS_LIMITED 3x"},
       "f0_6": {"branch":"argon/f0-06-cli-protocol", "head":"f672029", "status":"PARTIAL", "publication":"local only"},
       "f0_7": {"branch":"argon/f0-07-benchmark", "head":"0ae4191", "status":"PARTIAL", "publication":"local only; synthetic review reconciled"},
       "f0_8": {"branch":"argon/f0-08-revalidation", "head":"7a25eb7", "status":"PARTIAL", "publication":"local only"}
     },
     "remote_prs": {
-      "15": {"head":"cd68cf9e602626b207a98f3b6038988f24f8d593", "state":"OPEN", "draft":true},
-      "16": {"head":"b8626feb5304e682f3971591e53a05a6562f52b6", "state":"OPEN", "draft":true},
-      "17": {"head":"11a4da92ce97bcacb8389fc95496552e4ab55f93", "state":"OPEN", "draft":true}
+      "15": {"head":"2bbfe1dde65ef755d872552de5ce4fd8730b5543", "state":"OPEN", "draft":true, "ci_run":49197908473, "ci":"PASS", "ci_evidence":"argon/docs/goal/evidence/F0-PR15-CURRENT-CHECK-2026-12-14.log"},
+      "16": {"head":"b8626feb5304e682f3971591e53a05a6562f52b6", "state":"OPEN", "draft":true, "ci_run":49167922163, "ci":"PASS", "ci_evidence":"argon/docs/goal/evidence/F0-PR16-CURRENT-CHECK-2026-12-13.log"},
+      "17": {"head":"11a4da92ce97bcacb8389fc95496552e4ab55f93", "state":"OPEN", "draft":true, "ci_run":49195912569, "ci":"PASS", "ci_evidence":"argon/docs/goal/evidence/F0-PR17-CURRENT-CHECK-2026-12-13.log"}
     }
   },
-  "independent_review": {"status":"G1_NOT_READY", "reviewer":"Aristotle", "evidence":"argon/docs/goal/evidence/F0-G1-INDEPENDENT-REVIEW-SNAPSHOT-2026-12-14.md"},
+  "independent_review": {"status":"REVISE", "reviewer":"Aristotle", "evidence":"pending new review after G1-001..003 reconciliation", "findings":["G1-001 publication state contradiction","G1-002 missing per-PR evidence artifacts","G1-003 source-head drift"], "prior_verdict":"G1_NOT_READY"},
   "verdict": "Do not close G1 or start F1: F0.1-F0.8 retain PARTIAL/NOT_TESTED/NOT_VERIFIED criteria and local-only heads require authorized publication plus green CI.",
   "publication_boundary": "Owner authorization currently covers normal pushes only to branches linked to PRs 15, 16 and 17; no push was made for local-only F0.3/F0.5/F0.6/F0.7/F0.8 heads.",
-  "next": "Obtain/confirm per-branch publication scope for local-only spike heads, publish only normal pushes with green CI, then request a fresh independent G1 review. No merge and no F1."
+  "next": "Reconcile this audit and state files with the verified PR15/16/17 heads and per-PR CI artifacts, then request a fresh independent G1 review. Local-only F0.3/F0.5/F0.6/F0.7/F0.8 remain unpublished; no merge and no F1."
 }
